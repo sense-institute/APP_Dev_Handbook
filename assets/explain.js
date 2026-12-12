@@ -37,7 +37,7 @@
     /* _shared/ in every sub-repo */
     "*:_shared/": E(
       L("The shared cupboard inside each sub-repo, filled by main: project intro, rules, the site map, notes and fake data for the shared tables. Use it; never change it.", "每个子仓库里的“公共资料柜”，由主仓库自动放进来：项目说明、规则、页面地图、共用表说明和假数据等。只能看和用，不能改。"),
-      L("A feature developer who wants to know “which slots does the home page have?” opens _shared/sitemap.md. To test with fake users, they use the data in _shared/core-mock/.", "功能开发想知道“首页有哪几个空位”，打开 _shared/sitemap.md 就行；要用假用户测试，直接用 _shared/core-mock/ 里的数据。")),
+      L("A feature developer who wants to know “which slots does the home page have?” opens _shared/html-layout/home.html. To test with fake users, they use the data in _shared/core-mock/.", "功能开发想知道“首页有哪几个空位”，打开 _shared/html-layout/home.html 就行；要用假用户测试，直接用 _shared/core-mock/ 里的数据。")),
 
     /* names that mean the same everywhere */
     "*:CLAUDE.md": E(
@@ -98,15 +98,12 @@
     "01/tokens/spacing.ts": E(L("Gaps between things, and how round the corners are.", "元素之间的距离和圆角的大小。"), L("16 px between cards; buttons with 8 px rounded corners.", "卡片之间隔 16 像素，按钮圆角 8 像素。")),
     "01/components/": E(L("Small parts that the frame itself uses.", "外框自己用的小零件。"), L("The menu in the top bar, the “are you sure you want to sign out?” box, the “saved” message.", "顶部导航里的菜单、“确定退出登录吗？”的确认框、“已保存”提示条。")),
     "01/layout/": E(
-      L("The shell around every page: top navigation bar, footer, side bar.", "每个页面都套着的“外壳”：顶部导航栏、页脚、侧边栏。"),
+      L("The real code of the frame and the page layouts: the shell around every page (navigation bar, footer, side bar) and each page's slots, built to match the html-layout/ templates.", "外框和页面布局的正式代码：每个页面都套着的“外壳”（导航栏、页脚、侧边栏），以及每页的空位，照着 html-layout/ 的样板写。"),
       L("Whichever page you open, the Growplora logo and menu are at the top and the contact details at the bottom. Those live here.", "不管打开哪一页，最上面都有 Growplora 的 Logo 和菜单，最下面都有联系方式——这些都在这里。")),
-    "01/page-layouts/": E(
-      L("A sketch of each page: how it is split into blocks and how big each block is, leaving slots for features to fill.", "每个页面的“版面草图”：页面分成几块、每块多大，留出空位给功能来填。"),
-      L("Home page: a banner across the top, then two columns below; the left one is slot home.left, the right one is slot home.right.", "首页版面：上面一整条横幅，下面左右两栏，左栏是空位 home.left，右栏是空位 home.right。")),
+    "01/html-layout/": E(
+      L("Page templates as plain HTML files, one per page. The web developer has Claude make them, so everyone can see roughly what the finished site will look like before building their part. They are sent to every team's _shared/html-layout/.", "每个页面一个 HTML 样板文件。网页开发让 Claude 做出来，让大家在动手之前就能看到网站最后大概的样子。它会推送到所有团队的 _shared/html-layout/。"),
+      L("home.html shows the Growplora home page: a banner at the top, and below it a grey box labelled “home.left · activity map” beside one labelled “home.right · this week's picks”. The activity-map developer opens it and sees exactly how much room their feature gets.", "home.html 是 Growplora 首页的样板：上面一条横幅，下面左边一个灰框写着“home.left · 活动地图”，右边一个写着“home.right · 本周推荐”。做活动地图的开发打开它，就知道自己的功能占多大地方、旁边是什么。")),
     "01/assets/": E(L("Pictures and other files the frame uses.", "外框用到的图片类素材。"), L("The logo, the small icon in the browser tab, the drawing shown when a list is empty.", "Logo 图片、浏览器标签上的小图标、列表为空时显示的插画。")),
-    "01/preview/": E(
-      L("A page for the team itself that lays out the frame and every page sketch at once, to check them.", "一个给自己看的预览页，把外框和所有页面版面一次摆出来，方便检查。"),
-      L("One screen shows the home, activity and profile page sketches, with every slot's name.", "打开预览页，一屏就能看到首页、活动页、个人页的版面，以及每个空位的名字。")),
 
     /* 02 login */
     "02/README.md": E(
@@ -203,7 +200,7 @@
     "07/scripts/backup.sh": E(L("Backs up the real database.", "备份正式数据库。"), L("A backup before every production release; the last 14 are kept, so a bad release can be undone.", "每次部署主站前自动备份一份，保留最近 14 份，出问题可以恢复。")),
     "07/.github/workflows/": E(L("Automatic jobs on GitHub: they run by themselves when their moment comes.", "GitHub 上的“自动任务”：条件一到就自己运行，不用人动手。"), L("Someone merges a change → sync runs → staging is deployed.", "有人合并了改动 → 自动同步 → 自动部署测试站。")),
     "07/.github/workflows/sync.yml": E(L("When a sub-repo merges something, bring it in, rebuild app/ and update the staging branch.", "子仓库一有合并，就自动拉取、重新生成 app/、更新测试站的分支。"), L("The login developer merges at 10:00; by 10:05 main has the new login/.", "登录开发 10:00 合并了改动，10:05 主仓库就有了最新的 login/。")),
-    "07/.github/workflows/push-shared.yml": E(L("When shared content changes, send it to every sub-repo's _shared/.", "共享内容一变，就自动推到所有子仓库的 _shared/。"), L("vis changes the site map; every feature repo's _shared/sitemap.md updates by itself.", "vis 改了页面地图，所有功能仓库的 _shared/sitemap.md 自动更新。")),
+    "07/.github/workflows/push-shared.yml": E(L("When shared content changes, send it to every sub-repo's _shared/.", "共享内容一变，就自动推到所有子仓库的 _shared/。"), L("The web developer updates home.html; every repo's _shared/html-layout/home.html updates by itself.", "网页开发更新了 home.html，所有仓库的 _shared/html-layout/home.html 自动更新。")),
     "07/.github/workflows/check.yml": E(L("Automatic checks: does the code build, do the smoke tests pass?", "自动检查：代码能不能打包成功、冒烟测试能不能通过。"), L("Someone deletes a file by mistake and the build breaks; this turns red.", "有人不小心删了一个文件导致报错，这里就会变红。")),
     "07/.github/workflows/notify.yml": E(L("When a check fails, opens an Issue (a to-do note) in the sub-repo at fault, so the right person hears about it.", "检查失败时，自动在出问题的子仓库开一个 Issue（问题单），通知对应的人。"), L("The activity list's test fails → an Issue “smoke test failed” appears in the activities repo.", "活动列表的测试没通过 → activities 仓库里自动出现一条“测试失败”的 Issue。")),
     "07/.github/workflows/deploy-staging.yml": E(L("Deploys the staging site automatically.", "自动部署测试站。"), L("A few minutes after main updates, staging runs the newest version and developers can check it there.", "主仓库一更新，几分钟后测试站就是最新版本，开发者可以上去检查。")),
