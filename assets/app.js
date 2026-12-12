@@ -1263,15 +1263,16 @@
     /* root */
     addRow("", `<b>${esc(M.root.n)}</b>`, { kind: "root", gid: "root", name: M.root.n, path: M.root.n, d: M.root.d, src: "main", owner: "pm", info: M.root.info }, "root");
     const G = M.GROUPS;
-    const walk = (items, prefix, gid, rel, g, lastAll) => {
+    const walk = (items, prefix, gid, rel, g, lastAll, over) => {
       items.forEach((k, i) => {
         const last = i === items.length - 1 && lastAll;
         const name = t(k.n);
         const path = rel + name;
-        const data = { kind: "item", name, rel: path, gid, path: "<app>-main/" + (g.folder || "") + path, d: k.d, src: g.src, owner: g.owner, sh: k.sh, copy: !!M.SRC[g.src].copy,
+        const o = over || {};
+        const data = { kind: "item", name, rel: path, gid: o.gid || gid, path: "<app>-main/" + (o.folder || g.folder || "") + path, d: k.d, src: o.src || g.src, owner: o.owner || g.owner, sh: k.sh, copy: !!M.SRC[o.src || g.src].copy,
           info: M.EXTRA[gid + "/" + path] || [], note: shortNote(k.d), group: g };
         addRow(prefix + (last ? "└── " : "├── "), esc(name), data, (k.c && k.c.length) || /\/$/.test(name) ? "dir" : "file");
-        if (k.c && k.c.length) walk(k.c, prefix + (last ? "    " : "│   "), gid, path, g, true);
+        if (k.c && k.c.length) walk(k.c, prefix + (last ? "    " : "│   "), gid, path, g, true, over);
       });
     };
     G.forEach((g, gi) => {
@@ -1279,7 +1280,7 @@
       curGid = g.id;
       addRow("│", "", null, "gap");
       const gdata = { kind: "group", name: t(g.title), path: "<app>-main/" + (g.folder || ""), d: g.d, src: g.src, owner: g.owner, info: g.info, group: g, note: t(M.SRC[g.src].tag), copy: !!M.SRC[g.src].copy };
-      addRow("│   ", `<span class="mp-gid">── ${g.id}</span> ${esc(t(g.title))} <span class="mp-rule"></span>`, gdata, "ghead");
+      addRow("│   ", `<span class="mp-gid">── ${g.no || g.id}</span> ${esc(t(g.title))} <span class="mp-rule"></span>`, gdata, "ghead");
       if (M.SRC[g.src].copy) {
         const repo = M.SRC[g.src].copy;
         addRow("├── ", "_shared/", { kind: "item", name: "_shared/", rel: "_shared/", gid: g.id, path: repo + "/_shared/", d: g.d, src: "shared", owner: "pm",
@@ -1288,6 +1289,12 @@
       if (g.folder) {
         addRow(lastGroup ? "└── " : "├── ", `<b>${esc(g.folder)}</b>`, Object.assign({}, gdata, { kind: "folder", name: g.folder, rel: g.folder, gid: g.id, note: shortNote(g.d) }), "dir top");
         walk(g.items, lastGroup ? "    " : "│   ", g.id, "", g, true);
+        if (g.extra) {
+          const x = g.extra;
+          addRow("├── ", `<b>${esc(x.folder)}</b>`, { kind: "folder", name: x.folder, rel: x.folder, gid: x.gid, exKey: "g" + x.gid, path: "<app>-main/" + x.folder,
+            d: x.d, src: x.src, owner: x.owner, info: x.info, group: g }, "dir top");
+          walk(x.items, "│   ", g.id, "", g, true, x);
+        }
       } else {
         walk(g.items, "", g.id, "", g, lastGroup);
       }
@@ -1307,7 +1314,7 @@
       const src = M.SRC[data.src];
       const X = HB.EXPLAIN || {};
       const ex = data.kind === "root" ? X.root
-        : data.kind === "group" || data.kind === "folder" ? X["g" + data.group.id]
+        : data.kind === "group" || data.kind === "folder" ? X[data.exKey || "g" + data.group.id]
         : X[`${data.gid}/${data.rel}`] || X[`${data.gid}:${data.name}`] || X[`*:${data.name}`] || null;
       const pin = mapPin && mapPin._data === data ? `<button type="button" class="mp-unpin">${esc(t(U.pinned))} · ${esc(t(U.clear))} ✕</button>` : "";
       panel.innerHTML = `<p class="mp-path">${esc(data.path)}</p>${pin}` +
@@ -1365,7 +1372,7 @@
       panel.innerHTML = "";
       panel.classList.remove("in"); void panel.offsetWidth; panel.classList.add("in");
       panel.insertAdjacentHTML("beforeend", `<p class="mp-path">${esc(t(U.team))}</p><h2>${esc(t(M.OWNER[tm.id]))}</h2>` +
-        `<div class="mp-chips">${tm.groups.filter((g) => g !== "root").map((g) => `<button type="button" class="mp-chip mp-jump" data-g="${g}">${g} · ${esc(t(G.find((x) => x.id === g).title))}</button>`).join("")}</div>`);
+        `<div class="mp-chips">${tm.groups.filter((g) => g !== "root").map((g) => `<button type="button" class="mp-chip mp-jump" data-g="${g}">${G.find((x) => x.id === g).no} · ${esc(t(G.find((x) => x.id === g).title))}</button>`).join("")}</div>`);
       tm.blocks.forEach((b) => panel.appendChild(block(b)));
       scrub(panel);
       const first = tree.querySelector(`.mp-row.ghead.team-on`) || tree.querySelector(".mp-row.root");

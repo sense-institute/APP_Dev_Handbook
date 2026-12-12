@@ -83,7 +83,7 @@
       L("This repo's description: what is in it and how it is organised.", "这个仓库的说明：里面有什么、怎么组织的。"),
       L("The first file to open in any repo.", "进入任何一个仓库，第一个要打开的文件。")),
 
-    /* 01 vis */
+    /* 01 siteframe_vis */
     "01/README.md": E(
       L("The visual repo's description: what the site frame looks like, which pages exist, what each slot is called.", "视觉仓库的说明：网站外框长什么样、有哪些页面、每个空位叫什么。"),
       L("A feature developer reads it to find out “on which page, and in which spot, will my feature appear?”", "功能开发想知道“我的功能会出现在哪一页、哪个位置”，看这里。")),
@@ -140,7 +140,7 @@
       L("Activity list: page /activities; goes into the home slot home.left; parents and organizers may see it.", "活动列表：页面 /activities；放进首页空位 home.left；家长和机构都能看。")),
     "03/design/": E(L("How the feature looks, designed by the feature developer. Only display.", "功能的界面和视觉，由功能开发自己设计，只负责显示。"), L("The activity cards, the filter bar, the activity details page.", "活动卡片、筛选栏、活动详情页的样子。")),
     "03/design/ui/": E(L("The feature's own small parts.", "这个功能自己的小零件。"), L("One activity card: cover picture, activity name, time, an age-range tag.", "一张活动卡片：封面图、活动名、时间、适合年龄的小标签。")),
-    "03/design/views/": E(L("The feature's whole screens, filling the slot vis left for it.", "这个功能的完整画面，填进 vis 留的空位。"), L("The activity list page = filter bar + a column of activity cards + page buttons.", "“活动列表”整页 = 筛选栏 + 一列活动卡片 + 翻页按钮。")),
+    "03/design/views/": E(L("The feature's whole screens, filling the slot siteframe_vis left for it.", "这个功能的完整画面，填进 siteframe_vis 留的空位。"), L("The activity list page = filter bar + a column of activity cards + page buttons.", "“活动列表”整页 = 筛选栏 + 一列活动卡片 + 翻页按钮。")),
     "03/design/styles.ts": E(L("The feature's own colors and type, not bound by the frame.", "这个功能自己的配色和字体，不受外框限制。"), L("The activity list uses warm orange as its accent and 18 px card titles.", "活动列表用暖橙色做强调色，卡片标题用 18 号字。")),
     "03/function/": E(L("The feature's logic: what happens, not what it looks like.", "功能的逻辑，只负责“怎么做”。"), L("Filter activities by age, sort them by distance, submit a sign-up.", "按年龄筛选活动、按距离排序、提交报名。")),
     "03/function/logic/": E(L("Pure rules and sums. Touches neither the screen nor the database.", "纯粹的规则和计算，不碰界面，也不碰数据库。"), L("“A 5-year-old only sees activities for ages 4–6”; “sort from nearest to farthest from home”.", "“5 岁孩子只显示适合 4–6 岁的活动”；“按离家距离从近到远排序”。")),
@@ -157,10 +157,10 @@
     "03/tests/smoke/": E(L("Smoke tests for this feature.", "这个功能的冒烟测试。"), L("The activity list shows up; pressing “Sign up” succeeds.", "活动列表能显示出来；点“报名”能成功提交。")),
 
     /* 04 app */
-    "04/layout.tsx": E(L("The outermost shell of the site: it wraps every page in the vis frame.", "网站最外层的壳，用 vis 做的外框把所有页面包起来。"), L("A few lines: put vis's navigation bar and footer around every page.", "只有几行：用 vis 的导航栏和页脚把每个页面包起来。")),
+    "04/layout.tsx": E(L("The outermost shell of the site: it wraps every page in the siteframe_vis frame.", "网站最外层的壳，用 siteframe_vis 做的外框把所有页面包起来。"), L("A few lines: put siteframe_vis's navigation bar and footer around every page.", "只有几行：用 siteframe_vis 的导航栏和页脚把每个页面包起来。")),
     "04/<page>/page.tsx": E(
       L("One file per address: which page sketch it uses, which feature goes in each slot, who may enter. A script writes it.", "一个网址一个文件：用哪个版面、每个空位放哪个功能、谁能进。由脚本自动写。"),
-      L("app/page.tsx (the home page) = vis's home sketch + the activity map on the left + this week's picks on the right.", "app/page.tsx（首页）= vis 的首页版面 + 左边放活动地图 + 右边放本周推荐。")),
+      L("app/page.tsx (the home page) = siteframe_vis's home sketch + the activity map on the left + this week's picks on the right.", "app/page.tsx（首页）= siteframe_vis 的首页版面 + 左边放活动地图 + 右边放本周推荐。")),
     "04/admin/": E(L("The door to the admin area, gathering every feature's admin pages.", "管理后台的入口，把各功能自带的管理页面汇集到一起。"), L("Under /admin: tabs for activities, organizations and users, each from a different feature.", "/admin 下有“活动管理”“机构管理”“用户管理”几个标签，分别来自不同的功能。")),
     "04/api/<feature>/": E(
       L("The front door of each feature's endpoints: the gatekeeper checks first, then the request goes to the feature's own code.", "各功能接口的总入口：先由门卫检查身份，通过后再交给功能自己的代码。"),
@@ -209,7 +209,7 @@
     g00: E(L("The first files everyone reads: what the project is, its rules, and the detailed notes.", "所有人最先读的文件：项目是什么、规则是什么，以及更详细的技术文档。"),
       L("A new developer joins Growplora: they read README to see the big picture, then RULES to know what they may and may not do.", "新开发者加入 Growplora：先读 README 了解全貌，再读 RULES 知道哪些能做、哪些不能做。")),
     g01: E(L("The site frame: which pages exist, how each page is split into slots, and the navigation bar and footer around them. The web developer builds it in <app>-vis; main gets a copy.", "网站的外框：有哪些页面、每页分成哪些空位，以及包在外面的导航栏和页脚。网页开发在 <app>-vis 里做，主仓库拿到的是复制品。"),
-      L("Like the floor plan of a shopping mall: vis decides where the shops are and builds the corridors; each feature runs its own shop inside.", "就像商场的平面图：vis 决定每家店在哪、修好走廊，每个功能在自己的店里开店。")),
+      L("Like the floor plan of a shopping mall: siteframe_vis decides where the shops are and builds the corridors; each feature runs its own shop inside.", "就像商场的平面图：siteframe_vis 决定每家店在哪、修好走廊，每个功能在自己的店里开店。")),
     g02: E(L("Who you are and what you may do: signing in, roles, the gatekeeper, and the tables about people. The login developer builds it in <app>-login; main gets a copy.", "“你是谁、你能做什么”：登录、角色、门卫，以及和“人”有关的数据表。登录开发在 <app>-login 里做，主仓库拿到的是复制品。"),
       L("Parent Wang signs in with Google, is recognised as a parent, can sign her child up for activities, but cannot open the admin pages.", "家长小王用 Google 登录，被认出是“家长”，可以给孩子报名活动，但进不了管理后台。")),
     g03: E(L("One feature: a small, standalone product with its own repo. Main copies each feature in as its own folder; features are never nested inside each other.", "一个功能：一个独立的小产品，有自己的仓库。主仓库把每个功能复制进来，各自一个文件夹，互不嵌套。"),
