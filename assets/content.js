@@ -80,15 +80,15 @@
           { n: "ops.md", src: "main", sh: "no", d: L("Servers, deploy and rollback, backup and restore, monitoring tools and who owns each account. Never shared.", "服务器、部署与回滚、备份与恢复、监控工具与账号归属。不共享。") },
         ] },
       ] },
-      { n: "vis/", hub: "VIS", g: "vis", label: L("01 VIS · visual", "01 VIS · 视觉"), src: "vis", d: L("Copy of the vis repo: the site frame, meaning the site map, page layouts with their slots, navigation and footer.", "视觉仓库的副本：全站外框，即页面地图、带板块位置的页面布局、导航栏和页脚。"), c: visBody() },
+      { n: "siteframe_vis/", hub: "VIS", g: "vis", label: L("01 VIS · visual", "01 VIS · 视觉"), src: "vis", d: L("Copy of the vis repo: the site frame, meaning the site map, page layouts with their slots, navigation and footer.", "视觉仓库的副本：全站外框，即页面地图、带板块位置的页面布局、导航栏和页脚。"), c: visBody() },
       { n: "login/", hub: "LOG", g: "login", label: L("02 Login", "02 登录"), src: "login", d: L("Copy of the login repo: who you are and what you may do.", "登录仓库的副本：负责“你是谁、你能做什么”。"), c: loginBody() },
       { n: "features/", hub: "FEA", g: "feat", label: L("03 Features", "03 功能"), src: "feature", d: L("Copies of every feature repo, one folder each, all with the same structure. Features never depend on each other.", "每个功能仓库的副本，一个功能一个文件夹，结构完全相同。功能之间互不依赖。"), c: [
         { n: "<feature-a>/", src: "feature", d: L("One feature = one team = one standalone product. Synced from <app>-feature-<feature-a>.", "一个功能 = 一个团队 = 一个独立的小产品。同步自 <app>-feature-<feature-a>。"), c: featureBody() },
         { n: "<feature-b>/", src: "feature", d: L("Team B. Same structure as <feature-a>.", "B 团队，结构与 <feature-a> 完全相同。") },
         { n: "<feature-c>/", src: "feature", d: L("Team C. Same structure as <feature-a>.", "C 团队，结构与 <feature-a> 完全相同。") },
       ] },
-      { n: "app/", hub: "APP", g: "app", label: L("04 app/ · site index", "04 app/ · 网站目录"), src: "gen", d: L("The site's index: which URLs exist, and for each one which vis layout, which feature screens and which roles. The real code stays in vis/, login/ and each feature's folder. Generated, never edited by hand.", "网站的目录：有哪些网址，每个网址用 vis 的哪个布局、放哪些功能的画面、哪些角色能进。真正的代码仍在 vis/、login/ 和各功能文件夹里。自动生成，不手动修改。"), c: [
-        { n: "layout.tsx", src: "gen", d: L("The site frame, using vis/layout/.", "全站外框，套用 vis/layout/。") },
+      { n: "app/", hub: "APP", g: "app", label: L("04 app/ · site index", "04 app/ · 网站目录"), src: "gen", d: L("The site's index: which URLs exist, and for each one which vis layout, which feature screens and which roles. The real code stays in siteframe_vis/, login/ and each feature's folder. Generated, never edited by hand.", "网站的目录：有哪些网址，每个网址用 vis 的哪个布局、放哪些功能的画面、哪些角色能进。真正的代码仍在 siteframe_vis/、login/ 和各功能文件夹里。自动生成，不手动修改。"), c: [
+        { n: "layout.tsx", src: "gen", d: L("The site frame, using siteframe_vis/layout/.", "全站外框，套用 siteframe_vis/layout/。") },
         { n: "<page>/page.tsx", src: "gen", d: L("One file per URL: a vis page layout with each feature's views placed in its slot.", "一个网址一个文件：vis 的页面布局，加上填入的各功能 design/views/。") },
         { n: "admin/", src: "gen", d: L("Admin console frame that gathers every feature's admin/ pages.", "管理后台外框，汇集各功能自带的 admin/ 页面。") },
         { n: "api/<feature>/", src: "gen", d: L("Entry to each feature's endpoints, with login's permission check in front.", "各功能接口的入口，前面加上 login 的权限检查。") },
@@ -140,9 +140,9 @@
       d: L("The rules everyone follows.", "所有人都要遵守的规则。") },
     { n: "FEATURES.md", from: ["<feature-a>/README.md"], how: L("script: the first paragraph of every feature's README, with its developer", "脚本：取每个功能 README 的第一段和负责人，合成一页"),
       d: L("One short paragraph per feature, so everyone sees what already exists and nobody builds the same thing twice.", "每个功能一小段介绍，让大家知道已经有哪些功能，避免重复开发。") },
-    { n: "sitemap.md", from: ["vis/sitemap.ts"], how: L("script: the code turned into a readable list", "脚本：把代码转成可读的清单"),
+    { n: "sitemap.md", from: ["siteframe_vis/sitemap.ts"], how: L("script: the code turned into a readable list", "脚本：把代码转成可读的清单"),
       d: L("Which pages exist, which slots each has, which feature sits in each slot.", "有哪些页面、每页有哪些空位、每个空位放哪个功能。") },
-    { n: "page-layouts/", from: ["vis/page-layouts/"], how: "copy",
+    { n: "page-layouts/", from: ["siteframe_vis/page-layouts/"], how: "copy",
       d: L("The page sketches with their slot names, so a feature developer sees exactly where their screens go.", "各页面的版面和空位名，让功能开发清楚自己的画面放在哪里。") },
     { n: "api-public.md", from: ["docs/api.md"], how: L("script: anything about keys removed", "脚本：去掉所有和密钥有关的内容"),
       d: L("Endpoints you may call, and who may call them.", "可以调用的接口，以及谁能调用。") },
@@ -663,7 +663,7 @@
     ] },
     { id: "2", title: L("Main repo", "主仓库"), intro: L("The whole project in one place. 2.1 shows all of it; the other chapters open the parts main owns itself.", "整个项目都在这里。2.1 看全貌，其余各章展开主仓库自己负责的部分。"), chapters: [
       { id: "2.1", who: ALL, title: L("Main repo at a glance", "主仓库全貌"), blocks: [
-        { p: L("Main holds eight parts. vis/, login/ and features/ are copies of sub-repos, and data/ is a copy of the shared data repo; Part 3 explains them. Everything else belongs to main itself and is covered in this Part.", "主仓库由八个部分组成：vis/、login/、features/ 是子仓库的副本，data/ 是共用数据仓库的副本，都在第 3 部分讲；其余内容属于主仓库自己，在本部分讲。") },
+        { p: L("Main holds eight parts. siteframe_vis/, login/ and features/ are copies of sub-repos, and data/ is a copy of the shared data repo; Part 3 explains them. Everything else belongs to main itself and is covered in this Part.", "主仓库由八个部分组成：siteframe_vis/、login/、features/ 是子仓库的副本，data/ 是共用数据仓库的副本，都在第 3 部分讲；其余内容属于主仓库自己，在本部分讲。") },
         { fig: "tree" },
         { h: L("The eight parts", "八个部分") },
         { parts: true },
@@ -685,7 +685,7 @@
         ] },
       ] },
       { id: "2.3", who: ["owner"], title: L("app/: the site index", "app/：网站目录"), blocks: [
-        { p: L("`app/` is the site's index. It holds almost no code of its own: each file only says which URL it serves, which vis layout to use, which feature screens to put in which slot, and which roles may enter. The real code stays in `vis/`, `login/` and each feature's folder.", "`app/` 是网站的目录。它自己几乎没有代码：每个文件只写明对应哪个网址、用 vis 的哪个布局、哪个空位放哪个功能的画面、哪些角色能进。真正的代码仍在 `vis/`、`login/` 和各功能文件夹里。") },
+        { p: L("`app/` is the site's index. It holds almost no code of its own: each file only says which URL it serves, which vis layout to use, which feature screens to put in which slot, and which roles may enter. The real code stays in `siteframe_vis/`, `login/` and each feature's folder.", "`app/` 是网站的目录。它自己几乎没有代码：每个文件只写明对应哪个网址、用 vis 的哪个布局、哪个空位放哪个功能的画面、哪些角色能进。真正的代码仍在 `siteframe_vis/`、`login/` 和各功能文件夹里。") },
         { tree: "MAIN", node: "app" },
         { h: L("How it is used", "它怎么被用到") },
         { ol: [
@@ -695,7 +695,7 @@
         ] },
         { h: L("Example: one page", "例子：一个页面") },
         { code: `// app/explore/page.tsx  (generated by sync/generate.ts, do not edit)
-import { TwoColumn } from "@/vis/page-layouts/TwoColumn";      // layout: vis
+import { TwoColumn } from "@/siteframe_vis/page-layouts/TwoColumn";      // layout: vis
 import { MapView } from "@/feature-a/design/views/MapView";    // content: feature A
 import { ListView } from "@/feature-b/design/views/ListView";  // content: feature B
 import { guard } from "@/login/function/guard";                // gatekeeper: login
@@ -706,14 +706,14 @@ export default guard(["user", "admin"], () => (
         { h: L("Why nobody writes it", "为什么不手写") },
         { p: L("Everything in it follows from two lists, so a script writes it:", "它的内容完全可以从两份清单推出来，所以由脚本生成：") },
         { ol: [
-          L("`vis/sitemap.ts`: which pages exist and which feature sits in each slot.", "`vis/sitemap.ts`：有哪些页面，每个空位放哪个功能。"),
+          L("`siteframe_vis/sitemap.ts`: which pages exist and which feature sits in each slot.", "`siteframe_vis/sitemap.ts`：有哪些页面，每个空位放哪个功能。"),
           L("Each `feature.config.ts`: the feature's pages, endpoints and allowed roles.", "各功能的 `feature.config.ts`：它的页面、接口和允许的角色。"),
           L("`sync/generate.ts` writes `app/` from both on every sync, putting login's permission check in front of every page and endpoint.", "每次同步时，`sync/generate.ts` 根据两者生成 `app/`，并在每个页面和接口前加上 login 的权限检查。"),
         ] },
         { note: L("When vis changes the site map or a feature changes its manifest, `app/` is rebuilt on the next sync. Adding a feature never means editing main by hand.", "vis 改了页面地图，或某个功能改了清单，下次同步时 `app/` 会重新生成。接入一个功能，不需要手动修改主仓库。") },
       ] },
       { id: "2.4", who: ["owner", "login", "feature"], title: L("Data and the data layer", "数据与数据层"), blocks: [
-        { p: L("Main's `data/` is an automatic copy of the shared data repo (chapter 3.5), like `vis/` and `login/`. The connection to the real database sits in External services (2.5). The rest of this chapter covers data across the whole project.", "主仓库的 `data/` 是共用数据仓库的自动复制（见 3.5），和 `vis/`、`login/` 一样。连接真实数据库的部分放在外部服务（见 2.5）。本章其余部分讲整个项目的数据规则。") },
+        { p: L("Main's `data/` is an automatic copy of the shared data repo (chapter 3.5), like `siteframe_vis/` and `login/`. The connection to the real database sits in External services (2.5). The rest of this chapter covers data across the whole project.", "主仓库的 `data/` 是共用数据仓库的自动复制（见 3.5），和 `siteframe_vis/`、`login/` 一样。连接真实数据库的部分放在外部服务（见 2.5）。本章其余部分讲整个项目的数据规则。") },
         { tree: "MAIN", node: "data" },
       ].concat(dataBlocks) },
       { id: "2.5", who: ["owner"], title: L("External services and the database connection", "外部服务与数据库连接"), blocks: [
@@ -777,7 +777,7 @@ export default guard(["user", "admin"], () => (
   const HUB_CHAPTER = { doc: "2.2", app: "2.3", data: "2.4", ext: "2.5", ops: "2.6", vis: "3.2", login: "3.3", feat: "3.4" };
   const PART_ROWS = [
     ["doc", "00", L("Project docs", "项目说明"), L("Front page, rules, reference docs", "项目首页、规则、详细文档"), L("main", "主仓库")],
-    ["vis", "01", "vis/", L("Copy of the vis repo", "视觉仓库的副本"), L("web developer team", "网页开发团队")],
+    ["vis", "01", "siteframe_vis/", L("Copy of the vis repo", "视觉仓库的副本"), L("web developer team", "网页开发团队")],
     ["login", "02", "login/", L("Copy of the login repo", "登录仓库的副本"), L("login team", "登录开发团队")],
     ["feat", "03", "features/", L("Copies of every feature repo", "各功能仓库的副本"), L("feature teams", "各功能开发团队")],
     ["app", "04", "app/", L("Site index, generated", "网站目录，自动生成"), L("script", "脚本")],

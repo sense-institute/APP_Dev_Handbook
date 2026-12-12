@@ -62,21 +62,21 @@
 
   const featureCopy = hub("features/");
   const GROUPS = [
-    { id: "00", title: L("Project docs", "项目说明"), src: "main", owner: "pm", d: L("The first files everyone reads.", "所有人最先看到的文件。"),
+    { id: "00", title: L("Main_docs", "Main_docs"), src: "main", owner: "pm", d: L("The first files everyone reads.", "所有人最先看到的文件。"),
       info: chap("2.2", [0]), items: hub("docs").c },
-    { id: "01", title: L("vis/ · site frame", "vis/ · 全站外框"), src: "vis", owner: "web", d: hub("vis/").d,
-      info: sec("vis", [0, 2]), folder: "vis/", items: copyOf(HB.TREES.VIS_REPO) },
-    { id: "02", title: L("login/ · who you are", "login/ · 登录与权限"), src: "login", owner: "login", d: hub("login/").d,
+    { id: "01", title: L("siteframe_vis/", "siteframe_vis/"), src: "vis", owner: "web", d: hub("siteframe_vis/").d,
+      info: sec("vis", [0, 2]), folder: "siteframe_vis/", items: copyOf(HB.TREES.VIS_REPO) },
+    { id: "02", title: L("login/", "login/"), src: "login", owner: "login", d: hub("login/").d,
       info: sec("login", [0, 2]), folder: "login/", items: copyOf(HB.TREES.LOGIN_REPO) },
-    { id: "03", title: L("<feature-a>/ · one feature", "<feature-a>/ · 一个功能"), src: "feature", owner: "feature", d: featureCopy.c[0].d,
+    { id: "03", title: L("<feature-a>/", "<feature-a>/"), src: "feature", owner: "feature", d: featureCopy.c[0].d,
       info: sec("feature", [0]), folder: "<feature-a>/", items: copyOf(HB.TREES.FEATURE_REPO) },
-    { id: "04", title: L("app/ · site index", "app/ · 网站目录"), src: "gen", owner: "script", d: hub("app/").d,
+    { id: "04", title: L("app-site", "app-site"), src: "gen", owner: "script", d: hub("app/").d,
       info: chap("2.3", [0, 2, 3, 4, 5, 6, 7, 8, 9]), folder: "app/", items: hub("app/").c },
-    { id: "05", title: L("data/ · shared tables", "data/ · 共用表"), src: "data", owner: "login", d: hub("data/").d,
+    { id: "05", title: L("data/", "data/"), src: "data", owner: "login", d: hub("data/").d,
       info: chap("3.5", [0, 2, 3, 4, 5, 6]).concat(sec("data", [5, 6, 7])), folder: "data/", items: copyOf(HB.TREES.DATA_REPO) },
     { id: "06", title: L("External services & database", "外部服务与数据库"), src: "main", owner: "pm", d: hub("external").d,
       info: chap("2.5", [0]), items: hub("external").c },
-    { id: "07", title: L("Release & automation", "上线与自动化"), src: "main", owner: "pm", d: hub("ops").d,
+    { id: "07", title: L("auto_workflow", "auto_workflow"), src: "main", owner: "pm", d: hub("ops").d,
       info: chap("2.6", [0]).concat(routeBlocks), items: hub("ops").c },
   ];
 
@@ -86,10 +86,10 @@
       { p: L("Runs the main repo: assembles every sub-repo into the full site and ships it. Only the project manager can see and change main.", "管理主仓库：把所有子仓库拼成完整的网站并负责上线。只有项目负责人能看到和修改主仓库。") },
       { h: L("Looks after", "负责") },
       { ul: [
-        L("00 Project docs: README, RULES and docs/.", "00 项目说明：README、RULES 和 docs/。"),
-        L("04 app/: written by a script; the project manager only maintains the script.", "04 app/：由脚本生成，项目负责人只维护生成脚本。"),
+        L("00 Main_docs: README, RULES and docs/.", "00 Main_docs：README、RULES 和 docs/。"),
+        L("04 app-site (the app/ folder): written by a script; the project manager only maintains the script.", "04 app-site（app/ 文件夹）：由脚本生成，项目负责人只维护生成脚本。"),
         L("06 External services and database: outside services, the database connection, every key.", "06 外部服务与数据库：外部服务、数据库连接、所有密钥。"),
-        L("07 Release and automation: sync, deploy, the daily staging copy, backups, monitoring.", "07 上线与自动化：同步、部署、测试站每日副本、备份、监控。"),
+        L("07 auto_workflow: sync, deploy, the daily staging copy, backups, monitoring.", "07 auto_workflow：同步、部署、测试站每日副本、备份、监控。"),
         L("GitHub teams and who can write where.", "GitHub 团队和各仓库的权限。"),
       ] },
       { h: L("Every week", "每周") },
@@ -99,10 +99,10 @@
       ] },
     ] },
     { id: "web", groups: ["01"], blocks: [
-      { p: L("Builds the site frame in the `<app>-vis` repo: which pages exist, where each slot sits, the navigation bar and footer. Main's `vis/` is an automatic copy of that repo.", "在 `<app>-vis` 仓库里做全站外框：有哪些页面、每页的板块位置、导航栏和页脚。主仓库的 `vis/` 是这个仓库的自动复制。") },
+      { p: L("Builds the site frame in the `<app>-vis` repo: which pages exist, where each slot sits, the navigation bar and footer. Main's `siteframe_vis/` is an automatic copy of that repo.", "在 `<app>-vis` 仓库里做全站外框：有哪些页面、每页的板块位置、导航栏和页脚。主仓库的 `siteframe_vis/` 是这个仓库的自动复制。") },
       { h: L("Looks after", "负责") },
       { ul: [
-        L("01 vis/: site map, page layouts and slots, frame parts, frame colors and type.", "01 vis/：页面地图、页面布局和板块位置、外框零件、外框的配色和字体。"),
+        L("01 siteframe_vis/: site map, page layouts and slots, frame parts, frame colors and type.", "01 siteframe_vis/：页面地图、页面布局和板块位置、外框零件、外框的配色和字体。"),
         L("Does not design feature screens: each feature developer designs inside their own slot.", "不设计功能内部的界面：功能开发在自己的板块里自行设计。"),
         L("Before renaming, moving or removing a slot, tell the feature developer who fills it.", "改名、移动或删除板块位置前，先通知填这个位置的功能开发。"),
       ] },
