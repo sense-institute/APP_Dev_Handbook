@@ -764,3 +764,7 @@ body.is-map .wrap { height: calc(100vh - var(--barh, 57px)); display: flex; flex
 .mp-tree.teamed .mp-row.team-on.ghead { background: rgba(255, 255, 255, .05); }
 .mp-panel .mp-chip { color: var(--text); }
 .mp-copyline { color: var(--muted); }
+.mp-eg { margin: 4px 0 18px; padding: 12px 14px; border-left: 2px solid var(--hi); background: rgba(255, 255, 255, .035); border-radius: 0 4px 4px 0; }
+.mp-eg b { display: block; margin-bottom: 4px; font: 600 11px/1.4 var(--mono); letter-spacing: .08em; color: var(--hi); }
+html[lang="zh-CN"] .mp-eg b { font-family: var(--sans); font-size: 12.5px; letter-spacing: .02em; }
+.mp-eg p { margin: 0 !important; font-size: 14px; line-height: 1.7; color: var(--strong); }

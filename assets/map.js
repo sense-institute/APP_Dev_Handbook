@@ -27,6 +27,7 @@
     login: { ink: "var(--accent)", tag: L("auto-copy ← <app>-login", "自动复制 ← <app>-login"), copy: "<app>-login" },
     feature: { ink: "var(--accent)", tag: L("auto-copy ← <app>-feature-*", "自动复制 ← <app>-feature-*"), copy: "<app>-feature-*" },
     data: { ink: "var(--accent)", tag: L("auto-copy ← <app>-data", "自动复制 ← <app>-data"), copy: "<app>-data" },
+    shared: { ink: "var(--accent)", tag: L("pushed by main · read-only", "主仓库推送 · 只读") },
   };
   const OWNER = {
     pm: L("Project manager", "项目负责人"), web: L("Web developer", "网页开发"), login: L("Login developer", "登录开发"),
@@ -39,11 +40,11 @@
     "00/README.md": chap("2.2", [2, 3]),
     "00/RULES.md": sec("rules", [0, 1]),
     "01/sitemap.ts": chap("2.3", [6, 7, 8]),
-    "03/<feature-a>/README.md": sec("feature", [7, 8]),
-    "03/<feature-a>/feature.config.ts": sec("feature", [5, 6]),
-    "03/<feature-a>/design/": sec("feature", [2, 3]),
-    "03/<feature-a>/function/": sec("feature", [2, 3]),
-    "03/<feature-a>/data/": sec("data", [5, 6, 7]),
+    "03/README.md": sec("feature", [7, 8]),
+    "03/feature.config.ts": sec("feature", [5, 6]),
+    "03/design/": sec("feature", [2, 3]),
+    "03/function/": sec("feature", [2, 3]),
+    "03/data/": sec("data", [5, 6, 7]),
     "05/tables.md": sec("data", [8, 9, 10]),
     "05/mock/": sec("data", [11, 12]),
     "05/migrations/": sec("data", [15, 16, 17]),
@@ -67,11 +68,8 @@
       info: sec("vis", [0, 2]), folder: "vis/", items: copyOf(HB.TREES.VIS_REPO) },
     { id: "02", title: L("login/ · who you are", "login/ · 登录与权限"), src: "login", owner: "login", d: hub("login/").d,
       info: sec("login", [0, 2]), folder: "login/", items: copyOf(HB.TREES.LOGIN_REPO) },
-    { id: "03", title: L("features/ · one folder per feature", "features/ · 每个功能一个文件夹"), src: "feature", owner: "feature", d: featureCopy.d,
-      info: sec("feature", [0]), folder: "features/", items: [
-        { n: "<feature-a>/", d: featureCopy.c[0].d, c: copyOf(HB.TREES.FEATURE_REPO) },
-        featureCopy.c[1], featureCopy.c[2],
-      ] },
+    { id: "03", title: L("<feature-a>/ · one feature", "<feature-a>/ · 一个功能"), src: "feature", owner: "feature", d: featureCopy.c[0].d,
+      info: sec("feature", [0]), folder: "<feature-a>/", items: copyOf(HB.TREES.FEATURE_REPO) },
     { id: "04", title: L("app/ · site index", "app/ · 网站目录"), src: "gen", owner: "script", d: hub("app/").d,
       info: chap("2.3", [0, 2, 3, 4, 5, 6, 7, 8, 9]), folder: "app/", items: hub("app/").c },
     { id: "05", title: L("data/ · shared tables", "data/ · 共用表"), src: "data", owner: "login", d: hub("data/").d,
@@ -122,7 +120,7 @@
       { ul: [
         L("Shared tables (05 data/): the login developer.", "共用表（05 data/）：登录开发负责。"),
         L("User tables (02 login/data/): the login developer.", "用户表（02 login/data/）：登录开发负责。"),
-        L("A feature's own tables (03 features/<feature>/data/): that feature's developer, in their own repo.", "某个功能自己的表（03 features/<功能>/data/）：那个功能的开发，在自己的仓库里负责。"),
+        L("A feature's own tables (03 <feature>/data/): that feature's developer, in their own repo.", "某个功能自己的表（03 <功能>/data/）：那个功能的开发，在自己的仓库里负责。"),
       ] },
       { h: L("When a feature needs new shared information", "功能需要新的共用信息时") },
       { ol: [
@@ -135,7 +133,7 @@
       { p: L("One feature, one repo, one small product: you design its screens and look, write its logic, and keep its own tables.", "一个功能一个仓库，就是一个独立的小产品：你自己设计界面和视觉，自己写逻辑，自己管数据表。") },
       { h: L("Looks after", "负责") },
       { ul: [
-        L("Your own folder in 03 features/, built in your `<app>-feature-x` repo; main copies it in.", "03 features/ 里你自己的那个文件夹，在你的 `<app>-feature-x` 仓库里开发，主仓库自动复制过来。"),
+        L("Your feature (03 <feature-a>/), built in your own `<app>-feature-x` repo. Main copies it in as one standalone folder; features are never nested inside each other.", "你的功能（03 <feature-a>/），在你自己的 `<app>-feature-x` 仓库里开发。主仓库把它复制过来，作为一个独立的文件夹；功能之间互不嵌套。"),
         L("Your own tables in your repo's `data/`, named after your feature; they never overlap with another feature's.", "你自己的表，放在你仓库的 `data/` 里，表名以功能名开头，和其他功能不交叉。"),
       ] },
       { h: L("Can read, never change", "可以读，不能改") },
@@ -150,6 +148,11 @@
 
   HB.MAP = {
     GROUPS, EXTRA, SRC, OWNER, copyNote, TEAMS,
+    sharedInfo: (repo) => [
+      { note: L(`This _shared/ lives in ${repo}, next to its own files. Main writes it on every sync; nobody in ${repo} changes it. It is not copied back into main, which already holds the originals.`, `这个 _shared/ 放在 ${repo} 仓库里，和它自己的文件放在一起。主仓库每次同步都会重写它，${repo} 里的人不能改。它不会被复制回主仓库，因为主仓库已经有原件。`) },
+      { h: L("What is inside (click to open)", "里面有什么（点击展开）") },
+      { shared: true },
+    ],
     root: {
       n: "<app>-main/", d: HB.TREES.MAIN.d,
       info: sec("overview", [0, 1, 3, 4, 5]).concat(sec("env", [0, 1, 2, 3, 4, 5, 6])),
@@ -171,6 +174,7 @@
       hint: L("Point at a line to explain it · click to pin · Esc to clear", "指向任意一行查看说明 · 点击固定 · Esc 取消"),
       team: L("I am", "我是"), teamClear: L("everyone", "全部"),
       teamOwns: L("Looks after", "负责的模块"),
+      eg: L("For example", "举个例子"),
       type: L("Type", "类型"),
       types: { root: L("repository", "仓库"), group: L("group", "分组"), dir: L("folder", "文件夹"), file: L("file", "文件") },
       source: L("Source", "来源"), owner: L("Looked after by", "负责"), shared: L("Sent to sub-repos", "推送给子仓库"),

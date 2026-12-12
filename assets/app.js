@@ -1260,14 +1260,14 @@
       return r;
     };
     /* root */
-    addRow("", `<b>${esc(M.root.n)}</b>`, { kind: "root", name: M.root.n, path: M.root.n, d: M.root.d, src: "main", owner: "pm", info: M.root.info }, "root");
+    addRow("", `<b>${esc(M.root.n)}</b>`, { kind: "root", gid: "root", name: M.root.n, path: M.root.n, d: M.root.d, src: "main", owner: "pm", info: M.root.info }, "root");
     const G = M.GROUPS;
     const walk = (items, prefix, gid, rel, g, lastAll) => {
       items.forEach((k, i) => {
         const last = i === items.length - 1 && lastAll;
         const name = t(k.n);
         const path = rel + name;
-        const data = { kind: "item", name, path: "<app>-main/" + (g.folder || "") + path, d: k.d, src: g.src, owner: g.owner, sh: k.sh, copy: !!M.SRC[g.src].copy,
+        const data = { kind: "item", name, rel: path, gid, path: "<app>-main/" + (g.folder || "") + path, d: k.d, src: g.src, owner: g.owner, sh: k.sh, copy: !!M.SRC[g.src].copy,
           info: M.EXTRA[gid + "/" + path] || [], note: shortNote(k.d), group: g };
         addRow(prefix + (last ? "└── " : "├── "), esc(name), data, (k.c && k.c.length) || /\/$/.test(name) ? "dir" : "file");
         if (k.c && k.c.length) walk(k.c, prefix + (last ? "    " : "│   "), gid, path, g, true);
@@ -1279,8 +1279,13 @@
       addRow("│", "", null, "gap");
       const gdata = { kind: "group", name: t(g.title), path: "<app>-main/" + (g.folder || ""), d: g.d, src: g.src, owner: g.owner, info: g.info, group: g, note: t(M.SRC[g.src].tag), copy: !!M.SRC[g.src].copy };
       addRow("│   ", `<span class="mp-gid">── ${g.id}</span> ${esc(t(g.title))} <span class="mp-rule"></span>`, gdata, "ghead");
+      if (M.SRC[g.src].copy) {
+        const repo = M.SRC[g.src].copy;
+        addRow("├── ", "_shared/", { kind: "item", name: "_shared/", rel: "_shared/", gid: g.id, path: repo + "/_shared/", d: g.d, src: "shared", owner: "pm",
+          info: M.sharedInfo(repo), group: g }, "dir");
+      }
       if (g.folder) {
-        addRow(lastGroup ? "└── " : "├── ", `<b>${esc(g.folder)}</b>`, Object.assign({}, gdata, { kind: "folder", name: g.folder, note: shortNote(g.d) }), "dir top");
+        addRow(lastGroup ? "└── " : "├── ", `<b>${esc(g.folder)}</b>`, Object.assign({}, gdata, { kind: "folder", name: g.folder, rel: g.folder, gid: g.id, note: shortNote(g.d) }), "dir top");
         walk(g.items, lastGroup ? "    " : "│   ", g.id, "", g, true);
       } else {
         walk(g.items, "", g.id, "", g, lastGroup);
@@ -1299,12 +1304,17 @@
         return;
       }
       const src = M.SRC[data.src];
+      const X = HB.EXPLAIN || {};
+      const ex = data.kind === "root" ? X.root
+        : data.kind === "group" || data.kind === "folder" ? X["g" + data.group.id]
+        : X[`${data.gid}/${data.rel}`] || X[`${data.gid}:${data.name}`] || X[`*:${data.name}`] || null;
       const pin = mapPin && mapPin._data === data ? `<button type="button" class="mp-unpin">${esc(t(U.pinned))} · ${esc(t(U.clear))} ✕</button>` : "";
       panel.innerHTML = `<p class="mp-path">${esc(data.path)}</p>${pin}` +
         `<h2 style="--ink:${src.ink}">${esc(data.name)}</h2>` +
         `<div class="mp-chips">` + chip(U.type, t(U.types[data.type || "file"])) + chip(U.source, t(src.tag), `--ink:${src.ink}`) + chip(U.owner, t(M.OWNER[data.owner])) +
         (data.sh ? chip(U.shared, t(U.sh[data.sh])) : "") + `</div>` +
-        `<p class="mp-desc">${md(t(data.d))}</p>`;
+        `<p class="mp-desc">${md(t(ex ? ex.say : data.d))}</p>` +
+        (ex && ex.eg ? `<div class="mp-eg"><b>${esc(t(U.eg))}</b><p>${md(t(ex.eg))}</p></div>` : "");
       if (data.copy && data.kind !== "item") panel.appendChild(block(M.copyNote(data.src)));
       else if (data.copy) panel.insertAdjacentHTML("beforeend", `<p class="mp-copyline" style="--ink:${src.ink}">⇠ ${esc(t(U.noteCopy))}</p>`);
       (data.info || []).forEach((b) => { if (b) panel.appendChild(block(b)); });
