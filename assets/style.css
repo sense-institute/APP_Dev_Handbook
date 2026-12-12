@@ -645,3 +645,4 @@ table.parts tr.iscopy td:nth-child(2) code { border-style: dashed; }
 .an-copy { fill: var(--ink); font-size: 10.5px; font-weight: 400; }
 .ad-copy { margin-top: 10px !important; padding: 8px 10px; border: 1px dashed color-mix(in srgb, var(--ink) 55%, transparent); color: var(--ink) !important; font-size: 13px !important; }
 .rt-copy { fill: var(--muted); font-size: .82em; }
+.tag[data-k="vis"], .tag[data-k="login"], .tag[data-k="feature"], .tag[data-k="data"] { border-style: dashed; }

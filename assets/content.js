@@ -190,10 +190,10 @@
   /* ---------- tags ---------- */
   const TAGS = {
     main: L("MAIN", "主仓库"),
-    vis: L("← VIS REPO", "← 视觉仓库"),
-    login: L("← LOGIN REPO", "← 登录仓库"),
-    feature: L("← FEATURE REPO", "← 功能仓库"),
-    data: L("← DATA REPO", "← 数据仓库"),
+    vis: L("AUTO-COPY ← VIS REPO", "自动复制 ← 视觉仓库"),
+    login: L("AUTO-COPY ← LOGIN REPO", "自动复制 ← 登录仓库"),
+    feature: L("AUTO-COPY ← FEATURE REPO", "自动复制 ← 功能仓库"),
+    data: L("AUTO-COPY ← DATA REPO", "自动复制 ← 数据仓库"),
     gen: L("GENERATED", "自动生成"),
     yes: L("SHARED", "共享"),
     part: L("PARTLY SHARED", "部分共享"),
