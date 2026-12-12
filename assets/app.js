@@ -575,6 +575,124 @@
     return f.length > cut ? f.slice(0, cut - 1) + "…" : f;
   };
 
+  /* ---------- pictograms: what an item is, drawn flat on the iso plate ---------- */
+  const PICTO_KIND = (name) => {
+    const n = String(name).toLowerCase().replace(/\/$/, "");
+    const base = n.split("/").pop();
+    const is = (...a) => a.includes(n) || a.includes(base);
+    if (is("claude.md")) return "ai";
+    if (is("_shared")) return "lock";
+    if (is("tables.md", "data-core.md", "data.md")) return "table";
+    if (is("schema.ts")) return "schema";
+    if (is("sitemap.ts", "sitemap.md")) return "sitemap";
+    if (is("page-layouts") || n.includes("page.tsx")) return "slots";
+    if (is("layout", "layout.tsx")) return "frame";
+    if (is("components", "ui")) return "ui";
+    if (is("tokens", "colors.ts", "styles.ts")) return "swatch";
+    if (is("typography.ts")) return "type";
+    if (is("spacing.ts")) return "spacing";
+    if (is("assets")) return "image";
+    if (is("preview")) return "grid";
+    if (n.includes("test") || n.includes("smoke")) return "check";
+    if (n.endsWith(".yml") || is(".github", "workflows", "sync")) return "pipeline";
+    if (is("mock", "core-mock")) return "cards";
+    if (is("migrations")) return "timeline";
+    if (is("access.ts")) return "gateway";
+    if (is("feature.config.ts")) return "form";
+    if (is("admin")) return "dash";
+    if (is("views", "design")) return "screens";
+    if (is("logic", "function")) return "flow";
+    if (is("state")) return "loop";
+    if (is("api") || n.startsWith("api/")) return "api";
+    if (is("providers")) return "buttons";
+    if (is("session.ts")) return "ticket";
+    if (is("roles.ts")) return "badges";
+    if (is("guard.ts")) return "gate";
+    if (is("playground")) return "play";
+    if (is("external")) return "cloud";
+    if (n.startsWith(".env")) return "key";
+    if (is("adapter")) return "plug";
+    if (is("pipeline")) return "conveyor";
+    if (is("export-shared.ts", "pull.ts", "push-shared.ts", "generate.ts")) return "export";
+    if (is("scripts") || /\.(sh)$/.test(n) || is("migrate.ts")) return "terminal";
+    if (is("docs")) return "docs";
+    if (n.endsWith(".md")) return "doc";
+    if (/\.(ts|tsx|js)$/.test(n)) return "code";
+    return "folder";
+  };
+
+  /* draw kind `k` into group g; local box is 290 x 170 */
+  function drawPicto(g, kind) {
+    let j = 0;
+    const add = (tag, a, cls) => { const e = S(tag, Object.assign({ class: "pk " + (cls || ""), style: `--j:${j++}` }, a)); g.appendChild(e); return e; };
+    const R = (x, y, w, h, cls, rx) => add("rect", { x, y, width: w, height: h, rx: rx || 3 }, cls);
+    const Ln = (x1, y1, x2, y2, cls) => add("line", { x1, y1, x2, y2, pathLength: 1 }, "pk-l " + (cls || ""));
+    const Pa = (d, cls) => add("path", { d, pathLength: 1 }, "pk-l " + (cls || ""));
+    const C = (cx, cy, r, cls) => add("circle", { cx, cy, r }, cls);
+    const T = (x, y, s, cls) => add("text", { x, y }, "pk-t " + (cls || "")).appendChild(document.createTextNode(s));
+    const lines = (x, y, w, n, gap) => { for (let i = 0; i < n; i++) Ln(x, y + i * gap, x + w * (i % 3 === 2 ? 0.55 : i % 2 ? 0.85 : 1), y + i * gap); };
+    const page = (x, y, w, h) => R(x, y, w, h, "pk-o");
+    const arrow = (x1, y1, x2, y2) => { Ln(x1, y1, x2, y2); const a = Math.atan2(y2 - y1, x2 - x1), s = 7; Pa(`M${x2 - s * Math.cos(a - 0.5)} ${y2 - s * Math.sin(a - 0.5)}L${x2} ${y2}L${x2 - s * Math.cos(a + 0.5)} ${y2 - s * Math.sin(a + 0.5)}`); };
+    const db = (cx, cy, w, h) => { add("ellipse", { cx, cy, rx: w / 2, ry: 7 }, "pk-o"); Pa(`M${cx - w / 2} ${cy}V${cy + h}A${w / 2} 7 0 0 0 ${cx + w / 2} ${cy + h}V${cy}`); };
+    switch (kind) {
+      case "doc": page(40, 0, 210, 170); R(62, 20, 90, 10, "pk-f"); lines(62, 52, 166, 6, 18); break;
+      case "docs": [[70, 0], [55, 12], [40, 24]].forEach(([x, y]) => page(x, y, 180, 146)); lines(62, 56, 136, 5, 18); break;
+      case "ai": page(10, 0, 160, 170); R(30, 20, 70, 10, "pk-f"); lines(30, 52, 118, 6, 18);
+        Pa("M190 40H280V110H232L214 128V110H190Z", "pk-o"); T(235, 82, "AI", "pk-big"); break;
+      case "table": R(10, 10, 270, 30, "pk-f"); for (let r = 0; r < 4; r++) R(10, 40 + r * 30, 270, 30, "pk-o", 0); Ln(100, 10, 100, 160); Ln(190, 10, 190, 160); break;
+      case "schema": R(10, 30, 270, 36, "pk-f"); [100, 190].forEach((x) => Ln(x, 30, x, 66)); for (let r = 0; r < 3; r++) R(10, 66 + r * 30, 270, 30, "pk-o pk-dash", 0); T(145, 20, "id · name · date", "pk-sm"); break;
+      case "lock": Pa("M20 30H110L125 46H270V160H20Z", "pk-o"); R(118, 82, 54, 44, "pk-f"); Pa("M128 82V68A17 17 0 0 1 162 68V82"); break;
+      case "sitemap": page(110, 0, 70, 46); [[20, 110], [110, 110], [200, 110]].forEach(([x, y]) => { page(x, y, 70, 46); Pa(`M145 46V78H${x + 35}V${y}`); }); break;
+      case "slots": page(10, 0, 270, 170); R(10, 0, 270, 22, "pk-f", 0); [[24, 36, 150, 120], [186, 36, 80, 56], [186, 100, 80, 56]].forEach(([x, y, w, h]) => R(x, y, w, h, "pk-dash")); break;
+      case "frame": page(10, 0, 270, 170); R(10, 0, 270, 24, "pk-f", 0); R(10, 24, 50, 122, "pk-f pk-soft", 0); R(10, 146, 270, 24, "pk-f", 0); R(74, 38, 192, 94, "pk-dash"); break;
+      case "ui": R(20, 20, 100, 34, "pk-f", 17); T(70, 42, "OK", "pk-inv"); R(150, 20, 120, 34, "pk-o"); Ln(162, 29, 162, 45);
+        R(20, 90, 70, 34, "pk-o", 17); C(73, 107, 12, "pk-f"); R(120, 90, 34, 34, "pk-o"); Pa("M127 107L135 115L148 98"); R(180, 90, 90, 60, "pk-o"); lines(190, 106, 70, 3, 14); break;
+      case "swatch": [0.9, 0.65, 0.45, 0.25, 0.12].forEach((o, i) => { const r = R(12 + i * 56, 14, 44, 70, "pk-f"); r.style.fillOpacity = o; }); T(60, 140, "Aa", "pk-huge"); lines(130, 112, 140, 3, 18); break;
+      case "type": T(70, 110, "Aa", "pk-huge"); [[150, 40, 5], [150, 80, 3], [150, 112, 2], [150, 140, 1]].forEach(([x, y, w]) => { const l = Ln(x, y, 270, y); l.style.strokeWidth = w; }); break;
+      case "spacing": [20, 115, 210].forEach((x) => R(x, 40, 60, 90, "pk-f pk-soft")); [[80, 115], [175, 210]].forEach(([a, b]) => { arrow(a + 4, 150, b - 2, 150); arrow(b - 4, 150, a + 2, 150); }); break;
+      case "image": [[10, 20], [105, 20], [200, 20]].forEach(([x, y]) => { page(x, y, 80, 120); Pa(`M${x + 6} ${y + 104}L${x + 30} ${y + 70}L${x + 48} ${y + 92}L${x + 58} ${y + 80}L${x + 74} ${y + 104}`); C(x + 58, y + 38, 9, "pk-o"); }); break;
+      case "grid": for (let r = 0; r < 2; r++) for (let c = 0; c < 3; c++) { page(10 + c * 95, 10 + r * 82, 80, 70); R(18 + c * 95, 18 + r * 82, 40, 8, "pk-f"); } break;
+      case "check": for (let r = 0; r < 3; r++) { R(30, 18 + r * 50, 30, 30, "pk-o"); Pa(`M37 ${33 + r * 50}L44 ${40 + r * 50}L55 ${25 + r * 50}`, "pk-ok"); Ln(80, 33 + r * 50, 250 - r * 30, 33 + r * 50); } break;
+      case "pipeline": [30, 110, 190, 265].forEach((x, i) => { C(x, 85, 20, i === 3 ? "pk-f" : "pk-o"); T(x, 90, "0" + (i + 1), i === 3 ? "pk-inv pk-sm" : "pk-sm"); if (i < 3) arrow(x + 22, 85, x + (i === 2 ? 53 : 58), 85); }); break;
+      case "cards": [[60, 40], [45, 25], [30, 10]].forEach(([x, y], i) => { R(x, y, 200, 110, i === 2 ? "pk-o" : "pk-o pk-dash"); }); T(130, 72, "{ }", "pk-big"); lines(60, 92, 130, 2, 16); break;
+      case "timeline": Ln(10, 100, 280, 100); [30, 100, 170, 240].forEach((x, i) => { C(x, 100, 8, i === 3 ? "pk-f" : "pk-o"); R(x - 24, 34, 48, 40, "pk-o"); T(x, 59, "0" + (i + 1), "pk-sm"); Ln(x, 74, x, 92); }); break;
+      case "gateway": [20, 70, 120].forEach((y) => R(10, y, 50, 30, "pk-o")); [35, 85, 135].forEach((y) => arrow(62, y, 108, 85)); R(110, 60, 70, 50, "pk-f"); T(145, 90, "get()", "pk-inv pk-sm"); arrow(182, 85, 218, 85); db(250, 55, 50, 60); break;
+      case "form": for (let r = 0; r < 5; r++) { R(20, 10 + r * 32, 60, 20, "pk-f pk-soft"); R(92, 10 + r * 32, 180 - (r % 2) * 50, 20, "pk-o"); } break;
+      case "dash": page(10, 0, 270, 170); [[40, 60], [80, 100], [120, 40], [160, 120], [200, 80]].forEach(([x, h]) => R(x, 150 - h, 26, h, "pk-f")); Pa("M30 60L90 40L150 70L250 20", "pk-ok"); break;
+      case "screens": page(10, 10, 150, 110); page(130, 50, 150, 110); R(140, 60, 130, 18, "pk-f"); R(140, 86, 60, 64, "pk-f pk-soft"); lines(210, 92, 56, 3, 18); break;
+      case "flow": R(10, 65, 60, 40, "pk-o"); arrow(72, 85, 108, 85); Pa("M145 50L180 85L145 120L110 85Z", "pk-o"); arrow(182, 85, 218, 60); arrow(182, 85, 218, 115); R(220, 40, 60, 36, "pk-f"); R(220, 98, 60, 36, "pk-o"); break;
+      case "loop": R(10, 55, 90, 60, "pk-o"); T(55, 90, "design", "pk-sm"); R(190, 55, 90, 60, "pk-f"); T(235, 90, "data", "pk-inv pk-sm"); arrow(104, 72, 186, 72); arrow(186, 100, 104, 100); break;
+      case "api": R(110, 50, 80, 70, "pk-f"); T(150, 90, "api", "pk-inv pk-sm"); arrow(10, 70, 106, 70); arrow(106, 100, 10, 100); T(55, 60, "GET", "pk-sm"); T(55, 122, "POST", "pk-sm"); arrow(194, 85, 250, 85); db(268, 60, 36, 50); break;
+      case "buttons": for (let r = 0; r < 3; r++) { R(50, 15 + r * 50, 190, 36, r === 0 ? "pk-f" : "pk-o", 18); C(74, 33 + r * 50, 8, r === 0 ? "pk-inv-f" : "pk-o"); Ln(96, 33 + r * 50, 200 - r * 20, 33 + r * 50, r === 0 ? "pk-invl" : ""); } break;
+      case "ticket": Pa("M30 40H260V70A15 15 0 0 0 260 100V130H30V100A15 15 0 0 0 30 70Z", "pk-o"); Ln(200, 40, 200, 130, "pk-dash"); lines(50, 66, 130, 3, 18); C(230, 85, 12, "pk-f"); break;
+      case "badges": [55, 145, 235].forEach((x, i) => { C(x, 55, 18, i === 2 ? "pk-f" : "pk-o"); Pa(`M${x - 32} 135A32 36 0 0 1 ${x + 32} 135`); }); break;
+      case "gate": R(100, 20, 22, 140, "pk-f"); R(180, 20, 22, 140, "pk-f"); Ln(122, 80, 180, 80); arrow(20, 60, 96, 60); Pa("M20 120L80 120"); Pa("M84 110L100 130M100 110L84 130", "pk-no"); arrow(206, 60, 280, 60); break;
+      case "play": page(30, 10, 230, 150); Pa("M125 50L180 85L125 120Z", "pk-o"); T(145, 148, "mock", "pk-sm"); break;
+      case "cloud": Pa("M80 80A30 30 0 0 1 130 50A40 40 0 0 1 205 70A25 25 0 0 1 205 120H90A20 20 0 0 1 80 80Z", "pk-o");
+        [[110, 125, 60, 160], [150, 125, 150, 160], [190, 125, 240, 160]].forEach(([a, b, c, d]) => { Ln(a, b, c, d); R(c - 18, d, 36, 6, "pk-f"); }); break;
+      case "key": C(80, 85, 34, "pk-o"); C(80, 85, 12, "pk-f"); Pa("M114 85H260M220 85V112M245 85V104"); break;
+      case "plug": R(10, 60, 80, 50, "pk-o"); T(50, 90, "code", "pk-sm"); Ln(90, 85, 130, 85); R(130, 65, 40, 40, "pk-f"); Ln(170, 75, 196, 75); Ln(170, 95, 196, 95); db(240, 55, 60, 60); break;
+      case "conveyor": [20, 70, 120].forEach((x, i) => { R(x, 30 + (i % 2) * 20, 34, 34, "pk-o"); arrow(x + 17, 70 + (i % 2) * 20, x + 70, 120); }); arrow(160, 125, 200, 125); db(240, 100, 60, 50); break;
+      case "export": R(10, 60, 70, 50, "pk-f"); [35, 85, 135].forEach((y) => { arrow(84, 85, 186, y); R(190, y - 15, 80, 30, "pk-o"); }); break;
+      case "terminal": page(10, 0, 270, 170); R(10, 0, 270, 22, "pk-f", 0); T(40, 60, ">_", "pk-big pk-left"); lines(40, 90, 200, 4, 20); break;
+      case "code": page(40, 0, 210, 170); T(80, 50, "</>", "pk-big"); lines(62, 80, 166, 5, 18); break;
+      default: Pa("M20 30H110L125 46H270V160H20Z", "pk-o"); lines(50, 76, 190, 4, 20);
+    }
+  }
+  /* readable label for each kind */
+  const PICTO_LABEL = {
+    doc: ["document", "文档"], docs: ["documents", "文档集"], ai: ["instructions for AI", "给 AI 的说明"], table: ["table notes", "表格说明"],
+    schema: ["table headers", "表头定义"], lock: ["read-only, shared", "只读共享"], sitemap: ["site map", "页面地图"], slots: ["page layout", "页面布局"],
+    frame: ["site frame", "全站外框"], ui: ["UI parts", "界面零件"], swatch: ["colors and styles", "配色样式"], type: ["type", "字体"],
+    spacing: ["spacing", "间距"], image: ["images and icons", "图片资源"], grid: ["preview", "预览"], check: ["tests", "测试"],
+    pipeline: ["automatic job", "自动任务"], cards: ["fake data", "假数据"], timeline: ["change log", "变更记录"], gateway: ["data entry point", "数据入口"],
+    form: ["settings list", "配置清单"], dash: ["admin pages", "管理页面"], screens: ["screens", "画面"], flow: ["logic", "逻辑"],
+    loop: ["connects display and data", "连接显示与数据"], api: ["endpoints", "接口"], buttons: ["sign-in methods", "登录方式"], ticket: ["sign-in token", "登录凭证"],
+    badges: ["roles", "角色"], gate: ["gatekeeper", "门卫"], play: ["runs alone", "独立运行"], cloud: ["outside services", "外部服务"],
+    key: ["keys", "密钥"], plug: ["database plug", "数据库转接"], conveyor: ["data collection", "数据采集"], export: ["copies and sends", "复制与推送"],
+    terminal: ["script", "脚本"], code: ["code", "代码"], folder: ["folder", "文件夹"],
+  };
+
   function figAnat(b) {
     let root, rowOf, inkOf;
     if (b.tree === "MAIN") {
@@ -655,7 +773,7 @@
         det.style.setProperty("--ink", ink);
         const cnt = sub.length ? ` · ${sub.length} ${esc(t(A.items))}` : "";
         det.innerHTML = `<div class="ad-head"><span class="ad-idx">${String(i + 1).padStart(2, "0")} / ${String(n).padStart(2, "0")}</span>` +
-          `<h4>${esc(nameOf(k))}<span>${isDir(k) ? esc(t(A.folder)) : esc(t(A.file))}${cnt}</span></h4>` +
+          `<h4>${esc(nameOf(k))}<span>${esc((PICTO_LABEL[PICTO_KIND(t(k.n))] || PICTO_LABEL.folder)[LANG === "zh" ? 1 : 0])}${cnt}</span></h4>` +
           `<p>${md(t(k.d))}</p></div>`;
         /* enlarged plate */
         const PW = 330, PD = 210, PT = isDir(k) ? 16 : 6;
@@ -668,24 +786,14 @@
         const ps = S("svg", { class: "ad-plate", viewBox: `0 0 ${Math.round(ox + PW * ISO.c + 20)} ${Math.round(vh)}` });
         ps.appendChild(isoBox(Q, 0, 0, 0, PW, PD, PT, "ad-base"));
         const items = [];
-        if (!sub.length && isDir(k)) {
-          /* a folder whose contents are not listed: an open tray */
-          const rim = 22, x0 = 34, y0 = 28, w = PW - 68, d = PD - 56;
-          const tr = S("g", { class: "ad-block ad-tray", style: "--j:0" });
-          tr.appendChild(isoBox(Q, x0, y0, PT, w, d, 2, "ad-tray-floor"));
-          [[x0, y0, w, 4], [x0, y0, 4, d]].forEach(([x, y, ww, dd]) => tr.appendChild(isoBox(Q, x, y, PT, ww, dd, rim, "ad-wall")));
-          [[x0, y0 + d - 4, w, 4], [x0 + w - 4, y0, 4, d]].forEach(([x, y, ww, dd]) => tr.appendChild(isoBox(Q, x, y, PT, ww, dd, rim, "ad-wall front")));
-          ps.appendChild(tr);
-        } else if (!sub.length) {
-          /* a file: a sheet with lines of text */
-          const sh = isoBox(Q, 40, 34, PT, PW - 80, PD - 68, 3, "ad-block file");
-          for (let r = 0; r < 7; r++) {
-            const y = 54 + r * 16, x0 = 60, x1 = PW - 60 - (r % 3 === 2 ? 70 : r % 2 ? 24 : 0);
-            const a = Q(x0, y, PT + 3), c = Q(x1, y, PT + 3);
-            sh.appendChild(S("line", { class: "ad-line", x1: a[0], y1: a[1], x2: c[0], y2: c[1], style: `--j:${r}` }));
-          }
-          sh.style.setProperty("--j", 0);
-          ps.appendChild(sh);
+        if (!sub.length) {
+          /* nothing listed inside: draw what the item does, flat on the plate */
+          const file = !isDir(k), z = PT + (file ? 3 : 0);
+          if (file) ps.appendChild(isoBox(Q, 14, 12, PT, PW - 28, PD - 24, 3, "ad-sheet"));
+          const [ex, ey] = Q(0, 0, z);
+          const pg = S("g", { class: "ad-picto", transform: `matrix(${ISO.c} ${ISO.s} ${-ISO.c} ${ISO.s} ${ex} ${ey}) translate(20 20)` });
+          drawPicto(pg, PICTO_KIND(t(k.n)));
+          ps.appendChild(pg);
         } else {
           const pad = 22, gx = 14, gy = 14;
           const cw = (PW - pad * 2 - gx * (cols - 1)) / cols, cd = (PD - pad * 2 - gy * (rows - 1)) / rows;
@@ -694,19 +802,20 @@
           const order = sub.map((c, j) => j).sort((a, b) => depth(a) - depth(b));
           order.forEach((j) => {
             const c = sub[j], x = pad + (j % cols) * (cw + gx), y = pad + Math.floor(j / cols) * (cd + gy);
-            const dir = isDir(c), h = dir ? 26 : 5;
+            const dir = isDir(c), h = dir ? 16 : 5;
             const gb = isoBox(Q, x, y, PT, cw, cd, h, "ad-block" + (dir ? "" : " file"));
             gb.style.setProperty("--j", j);
-            /* grandchildren as small tiles on top */
-            const gc = (c.c || []).slice(0, 6);
-            if (gc.length) {
-              const gp = 6, gw = (cw - gp * 2 - 4 * (gc.length - 1)) / gc.length;
-              gc.forEach((_, q) => gb.appendChild(isoBox(Q, x + gp + q * (gw + 4), y + cd / 2 - 6, PT + h, gw, 12, 4, "ad-gc")));
-            }
-            const [bx, by] = Q(x + cw / 2, y + cd / 2, PT + h + (gc.length ? 4 : 0));
+            /* a small pictogram of what the child does, on its top face */
+            const sc = Math.min((cw - 10) / 290, (cd - 10) / 170);
+            const [mx, my] = Q(x + (cw - 290 * sc) / 2, y + (cd - 170 * sc) / 2, PT + h);
+            const mini = S("g", { class: "ad-picto mini", transform: `matrix(${ISO.c} ${ISO.s} ${-ISO.c} ${ISO.s} ${mx} ${my}) scale(${sc.toFixed(3)})` });
+            drawPicto(mini, PICTO_KIND(t(c.n)));
+            gb.appendChild(mini);
+            /* number badge at the front corner */
+            const [bx, by] = Q(x + cw - 2, y + cd - 2, PT + h);
             const badge = S("g", { class: "ad-badge" });
-            badge.appendChild(S("circle", { cx: bx, cy: by - 1, r: 9 }));
-            badge.appendChild(S("text", { x: bx, y: by }, String(j + 1)));
+            badge.appendChild(S("circle", { cx: bx, cy: by + 2, r: 9 }));
+            badge.appendChild(S("text", { x: bx, y: by + 3 }, String(j + 1)));
             gb.appendChild(badge);
             gb._j = j;
             ps.appendChild(gb);
