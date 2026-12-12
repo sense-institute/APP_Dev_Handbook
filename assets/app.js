@@ -227,6 +227,7 @@
           const [lx, ly] = P(n.a, 404);
           const c = Math.cos(n.a), s = Math.sin(n.a);
           n.group = S("text", { class: txtCls("rt-group"), x: lx, y: ly + (s > 0.6 ? 12 : s < -0.6 ? -2 : 4), "text-anchor": c > 0.25 ? "start" : c < -0.25 ? "end" : "middle" }, t(n.label));
+          if (HB.COPY_OF[n.g]) n.group.appendChild(S("tspan", { class: "rt-copy", dx: 6 }, "⇠ " + t(HB.UI.copyTag)));
           gGroups.appendChild(n.group);
         } else {
           const leaf = !n.c || !n.c.length;
@@ -755,7 +756,9 @@
         lab.appendChild(S("circle", { class: "an-pin", cx: ax, cy: ay, r: 2.6 }));
         lab.appendChild(S("path", { class: "an-lead", d: `M${ax + 4} ${ay}H${LX - 6}` }));
         lab.appendChild(S("text", { class: "an-idx", x: LX, y: ay }, String(i + 1).padStart(2, "0")));
-        lab.appendChild(S("text", { class: txtCls("an-name"), x: LX + 24, y: ay }, nameOf(k)));
+        const nm = S("text", { class: txtCls("an-name"), x: LX + 24, y: ay }, nameOf(k));
+        if (root.depth === 0 && b.tree === "MAIN" && HB.COPY_OF[k.g]) nm.appendChild(S("tspan", { class: txtCls("an-copy"), dx: 8 }, "⇠ " + t(HB.UI.copyTag)));
+        lab.appendChild(nm);
         g.appendChild(lab);
         g._k = k; g._i = i;
         return g;
@@ -774,7 +777,8 @@
         const cnt = sub.length ? ` · ${sub.length} ${esc(t(A.items))}` : "";
         det.innerHTML = `<div class="ad-head"><span class="ad-idx">${String(i + 1).padStart(2, "0")} / ${String(n).padStart(2, "0")}</span>` +
           `<h4>${esc(nameOf(k))}<span>${esc((PICTO_LABEL[PICTO_KIND(t(k.n))] || PICTO_LABEL.folder)[LANG === "zh" ? 1 : 0])}${cnt}</span></h4>` +
-          `<p>${md(t(k.d))}</p></div>`;
+          `<p>${md(t(k.d))}</p>` +
+          (b.tree === "MAIN" && !b.node && HB.COPY_OF[k.g] ? `<p class="ad-copy">⇠ ${esc(t(k.g === "data" ? HB.UI.copyFromData : HB.UI.copyFrom).replace("{repo}", HB.COPY_OF[k.g]))}</p>` : "") + `</div>`;
         /* enlarged plate */
         const PW = 330, PD = 210, PT = isDir(k) ? 16 : 6;
         const cols = sub.length ? Math.min(4, Math.max(1, Math.ceil(Math.sqrt(sub.length * 1.5)))) : 0;
@@ -1079,10 +1083,13 @@
       const wrap = el("div", { class: "tbl" });
       const rows = HB.PART_ROWS.map(([g, num, name, holds, owner]) => {
         const ch = HB.HUB_CHAPTER[g];
-        return `<tr><td><span class="pdot" style="background:var(--g-${g})"></span><span class="mono">${num}</span></td>` +
-          `<td><code>${esc(t(name))}</code></td><td>${esc(t(holds))}</td><td>${esc(t(owner))}</td><td><a href="#/${ch}">${ch} →</a></td></tr>`;
+        const cp = HB.COPY_OF[g];
+        const src = cp ? `<span class="copytag" style="--ink:var(--g-${g})">${esc(t(HB.UI.copyTag))}${g === "data" ? " · core/" : ""} ← ${esc(cp)}</span>`
+          : `<span class="srcown">${esc(t(g === "app" ? HB.UI.srcGen : HB.UI.srcMain))}</span>`;
+        return `<tr${cp ? ' class="iscopy"' : ""}><td><span class="pdot" style="background:var(--g-${g})"></span><span class="mono">${num}</span></td>` +
+          `<td><code>${esc(t(name))}</code></td><td>${src}</td><td>${esc(t(holds))}</td><td>${esc(t(owner))}</td><td><a href="#/${ch}">${ch} →</a></td></tr>`;
       }).join("");
-      const head = [L0("#", "#"), L0("Part", "部分"), L0("Holds", "内容"), L0("Owned by", "负责"), L0("Chapter", "章节")].map((h) => `<th>${esc(t(h))}</th>`).join("");
+      const head = [L0("#", "#"), L0("Part", "部分"), HB.UI.srcCol, L0("Holds", "内容"), L0("Owned by", "负责"), L0("Chapter", "章节")].map((h) => `<th>${esc(t(h))}</th>`).join("");
       wrap.innerHTML = `<table class="parts"><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table>`;
       return wrap;
     }
