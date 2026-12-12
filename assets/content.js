@@ -335,9 +335,7 @@
       [L("Feature A team", "功能 A 团队"), "—", "—", "—", "—", "Write", "—"],
     ] } },
     { ul: [
-      L("Team-based access needs a GitHub Organization; the free plan is enough.", "按团队分配仓库权限需要 GitHub Organization，免费版即可。"),
       L("Every key (API keys, sign-in secrets, server login) lives only in main's GitHub Secrets and the server's `.env.local`.", "所有密钥（API key、第三方登录密钥、服务器登录）只存在主仓库的 GitHub Secrets 和服务器的 `.env.local` 中。"),
-      L("Keep at least two Admins, so one absence never locks the project.", "Admin 至少保持两人，避免只有一个人能操作。"),
     ] },
   ] });
 
