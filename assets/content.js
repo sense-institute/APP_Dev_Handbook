@@ -93,31 +93,29 @@
         { n: "admin/", src: "gen", d: L("Admin console frame that gathers every feature's admin/ pages.", "管理后台外框，汇集各功能自带的 admin/ 页面。") },
         { n: "api/<feature>/", src: "gen", d: L("Entry to each feature's endpoints, with login's permission check in front.", "各功能接口的入口，前面加上 login 的权限检查。") },
       ] },
-      { n: "data/", hub: "DAT", g: "data", label: L("05 Data", "05 数据"), src: "main", d: L("A copy of the shared data repo, plus main's tools that connect it to the real database.", "共用数据仓库的副本，以及主仓库把它接到真实数据库的工具。"), c: [
-        { n: "core/", src: "data", d: L("Copy of the <app>-data repo: shared tables more than one feature uses, for example organizations. The login team changes them there, never here.", "共用数据仓库 <app>-data 的副本：不止一个功能要用的表，例如组织。由登录团队在那个仓库里修改，不在这里改。"), c: [
-          { n: "tables.md", src: "data", sh: "yes", d: L("Notes on each core table. Shared as _shared/data-core.md.", "核心表说明，以 _shared/data-core.md 的形式共享。") },
-          { n: "schema.ts", src: "data", d: L("Code definition of the core tables.", "核心表的代码定义。") },
-          { n: "migrations/", src: "data", d: L("Change log of the core tables. Generated.", "核心表的变更记录，自动生成。") },
-          { n: "mock/", src: "data", sh: "yes", d: L("Fake core data, one JSON per table. Shared as _shared/core-mock/.", "核心表的假数据，每张表一个 JSON，以 _shared/core-mock/ 的形式共享。") },
-        ] },
-        { n: "adapter/", src: "main", d: L("Real-data adapter. It connects to the server database and stands behind every access.ts on staging and production.", "真实数据适配器。连接服务器上的数据库，在测试站和主站替换各功能 access.ts 背后的数据来源。") },
-        { n: "export-shared.ts", src: "main", d: L("Builds the core-table notes and fake data that go to the sub-repos.", "生成推送给子仓库的核心表说明和核心假数据。") },
-        { n: "pipeline/", src: "main", d: L("Automatic data collection, if the app has any. Writes into core tables.", "自动采集数据的程序（如有），把结果写入核心表。") },
+      { n: "data/", hub: "DAT", g: "data", label: L("05 Data", "05 数据"), src: "data", d: L("Automatic copy of the <app>-data repo: shared tables more than one feature uses, for example organizations. The login team changes them there, never here.", "从共用数据仓库 <app>-data 自动复制过来：不止一个功能要用的表，例如组织。由登录团队在那个仓库里修改，不在这里改。"), c: [
+        { n: "tables.md", src: "data", sh: "yes", d: L("Notes on each shared table. Shared as _shared/data-core.md.", "共用表说明，以 _shared/data-core.md 的形式共享。") },
+        { n: "schema.ts", src: "data", d: L("Code definition of the shared tables.", "共用表的代码定义。") },
+        { n: "migrations/", src: "data", d: L("Change log of the shared tables. Generated.", "共用表的变更记录，自动生成。") },
+        { n: "access.ts", src: "data", d: L("Read functions for the shared tables.", "共用表的读取函数。") },
+        { n: "mock/", src: "data", sh: "yes", d: L("Fake data, one JSON per table. Shared as _shared/core-mock/.", "共用表的假数据，每张表一个 JSON，以 _shared/core-mock/ 的形式共享。") },
       ] },
-      { n: "external", hub: "EXT", g: "ext", label: L("06 External services", "06 外部服务"), virtual: true, src: "main", d: L("Outside services and their keys. Nothing here is shared.", "外部服务和密钥，这里的内容都不共享。"), c: [
+      { n: "external", hub: "EXT", g: "ext", label: L("06 External services & database", "06 外部服务与数据库"), virtual: true, src: "main", d: L("Outside services, the database connection and their keys. Nothing here is shared.", "外部服务、数据库连接和密钥，这里的内容都不共享。"), c: [
         { n: "external/", src: "main", sh: "no", d: L("Code that calls outside services such as maps, AI, email and file storage. One file per service; keys come from environment variables.", "调用外部服务的代码，例如地图、AI、邮件、图片存储。每个服务一个文件，统一从环境变量读取密钥。") },
+        { n: "database/", src: "main", sh: "no", d: L("Connects every access.ts to the real database on the server, on staging and production. Standalone runs use fake data instead.", "把各处的 access.ts 接到服务器上的真实数据库，用于测试站和主站。独立运行时用假数据代替。") },
         { n: ".env.example", src: "main", d: L("Name and note for every key, with no real values. Real values live only in GitHub Secrets and on the server.", "所有密钥的名称和说明，不含真实值。真实值只在 GitHub Secrets 和服务器上。") },
       ] },
       { n: "ops", hub: "OPS", g: "ops", label: L("07 Release & automation", "07 上线与自动化"), virtual: true, src: "main", d: L("Sync, deploy and automatic checks.", "同步、部署和自动检查。"), c: [
         { n: "sync/", src: "main", d: L("Sync scripts between main and the sub-repos.", "主仓库与子仓库之间的同步脚本。"), c: [
           { n: "pull.ts", src: "main", d: L("Upstream: pull the newest code of vis, login, the data repo and every feature.", "上行：拉取 vis、login、数据仓库和各功能仓库的最新代码。") },
           { n: "generate.ts", src: "main", d: L("Build app/ from the site map and feature manifests; merge docs/data.md.", "根据页面地图和功能清单生成 app/，并汇总 docs/data.md。") },
-          { n: "push-shared.ts", src: "main", d: L("Downstream: build each sub-repo's _shared/ and push it.", "下行：生成每个子仓库的 _shared/ 并推送过去。") },
+          { n: "push-shared.ts", src: "main", d: L("Downstream: build each sub-repo's _shared/, including the shared table notes and fake data, and push it.", "下行：生成每个子仓库的 _shared/（包括共用表说明和假数据）并推送过去。") },
         ] },
         { n: "scripts/", src: "main", d: L("Server scripts.", "服务器脚本。"), c: [
           { n: "deploy.sh", src: "main", d: L("Back up the database, update code, run table changes, build, restart, check health. Any failed step rolls back.", "部署：备份数据库 → 更新代码 → 执行数据表变更 → 构建 → 重启 → 检查网站是否正常；任何一步失败自动回滚。") },
           { n: "migrate.ts", src: "main", d: L("Run core and feature table changes in order.", "依次执行核心表和各功能表的变更。") },
           { n: "copy-to-staging.sh", src: "main", d: L("Every day, replace the staging database with a fresh copy of the production database.", "每天用正式数据库的最新副本替换测试数据库。") },
+          { n: "collect/", src: "main", d: L("Automatic data collection, if the app has any (for example a weekly activity collection). Optional.", "自动采集数据的程序，如果有的话（例如每周自动采集活动信息）。可选。") },
           { n: "backup.sh", src: "main", d: L("Back up the production database.", "备份正式数据库。") },
         ] },
         { n: ".github/workflows/", src: "main", d: L("Automatic jobs run by GitHub.", "GitHub 自动运行的任务。"), c: [
@@ -260,8 +258,8 @@
       code: L("feature code", "功能代码"),
       targets: {
         standalone: { t: L("JSON fake data", "JSON 假数据"), s: "data/mock/ + _shared/core-mock/", by: L("feature repo's mock adapter", "功能仓库自带的模拟适配器") },
-        staging: { t: L("Copy of production", "正式数据库副本"), s: L("copied every day", "每天复制一次"), by: L("main's data/adapter/", "主仓库的 data/adapter/") },
-        prod: { t: L("Production database", "正式数据库"), s: L("real data", "真实数据"), by: L("main's data/adapter/", "主仓库的 data/adapter/") },
+        staging: { t: L("Copy of production", "正式数据库副本"), s: L("copied every day", "每天复制一次"), by: L("main's external database/", "主仓库的 database/ 连接") },
+        prod: { t: L("Production database", "正式数据库"), s: L("real data", "真实数据"), by: L("main's external database/", "主仓库的 database/ 连接") },
       },
       readout: L("served by", "提供者") },
     pipe: { fig: L("FIG. 5", "图 5"), title: L("DAILY DEVELOPMENT", "日常开发流程"),
@@ -419,7 +417,7 @@
     { h: L("Who owns which tables", "数据表的归属") },
     { table: { head: [L("Kind", "类型"), L("Names", "命名"), L("Defined in", "定义在哪"), L("Changes structure and writes", "谁能改结构和写入"), L("Reads", "谁能读")], rows: [
       [L("User core tables", "用户类核心表"), "`users`, `roles`, `profiles`…", L("login repo `data/`", "login 仓库的 `data/`"), L("Login team", "登录团队"), L("Every feature", "所有功能")],
-      [L("Shared tables", "共用表"), L("Business data more than one feature uses", "不止一个功能要用的业务数据"), L("the `<app>-data` repo, copied to main `data/core/`", "`<app>-data` 仓库，同步到主仓库的 `data/core/`"), L("Login team", "登录团队"), L("Every feature", "所有功能")],
+      [L("Shared tables", "共用表"), L("Business data more than one feature uses", "不止一个功能要用的业务数据"), L("the `<app>-data` repo, copied to main `data/`", "`<app>-data` 仓库，同步到主仓库的 `data/`"), L("Login team", "登录团队"), L("Every feature", "所有功能")],
       [L("Feature tables", "功能表"), L("Start with the feature name, e.g. `feature_a_items`", "以功能名开头，如 `feature_a_items`"), L("the feature repo `data/`", "各功能仓库的 `data/`"), L("That feature's team", "该功能的团队"), L("That feature only", "只有这个功能")],
     ] } },
     { p: L("Features never read each other's tables. Data two features both need moves into the shared data repo.", "功能之间不能读取对方的表。两个功能都需要的数据，就移到共用数据仓库里。") },
@@ -654,7 +652,7 @@
     ] },
     { id: "2", title: L("Main repo", "主仓库"), intro: L("The whole project in one place. 2.1 shows all of it; the other chapters open the parts main owns itself.", "整个项目都在这里。2.1 看全貌，其余各章展开主仓库自己负责的部分。"), chapters: [
       { id: "2.1", who: ALL, title: L("Main repo at a glance", "主仓库全貌"), blocks: [
-        { p: L("Main holds eight parts. vis/, login/ and features/ are copies of sub-repos, and data/core/ is a copy of the shared data repo; Part 3 explains them. Everything else belongs to main itself and is covered in this Part.", "主仓库由八个部分组成：vis/、login/、features/ 是子仓库的副本，data/core/ 是共用数据仓库的副本，都在第 3 部分讲；其余内容属于主仓库自己，在本部分讲。") },
+        { p: L("Main holds eight parts. vis/, login/ and features/ are copies of sub-repos, and data/ is a copy of the shared data repo; Part 3 explains them. Everything else belongs to main itself and is covered in this Part.", "主仓库由八个部分组成：vis/、login/、features/ 是子仓库的副本，data/ 是共用数据仓库的副本，都在第 3 部分讲；其余内容属于主仓库自己，在本部分讲。") },
         { fig: "tree" },
         { h: L("The eight parts", "八个部分") },
         { parts: true },
@@ -704,11 +702,11 @@ export default guard(["user", "admin"], () => (
         { note: L("When vis changes the site map or a feature changes its manifest, `app/` is rebuilt on the next sync. Adding a feature never means editing main by hand.", "vis 改了页面地图，或某个功能改了清单，下次同步时 `app/` 会重新生成。接入一个功能，不需要手动修改主仓库。") },
       ] },
       { id: "2.4", who: ["owner", "login", "feature"], title: L("Data and the data layer", "数据与数据层"), blocks: [
-        { p: L("Main's `data/` holds a copy of the shared data repo in `core/` and the tools that connect code to the real database. The rest of this chapter covers data across the whole project.", "主仓库的 `data/` 在 `core/` 里放着共用数据仓库的副本，以及把代码接到真实数据库的工具。本章其余部分讲整个项目的数据规则。") },
+        { p: L("Main's `data/` is an automatic copy of the shared data repo (chapter 3.5), like `vis/` and `login/`. The connection to the real database sits in External services (2.5). The rest of this chapter covers data across the whole project.", "主仓库的 `data/` 是共用数据仓库的自动复制（见 3.5），和 `vis/`、`login/` 一样。连接真实数据库的部分放在外部服务（见 2.5）。本章其余部分讲整个项目的数据规则。") },
         { tree: "MAIN", node: "data" },
       ].concat(dataBlocks) },
-      { id: "2.5", who: ["owner"], title: L("External services", "外部服务"), blocks: [
-        { p: L("Every outside service (maps, AI, email, file storage) is called from main's `external/`, and every key lives only in GitHub Secrets and on the server. Sub-repos never see either; their mock adapters stand in during standalone runs.", "所有外部服务（地图、AI、邮件、图片存储）都从主仓库的 `external/` 调用，所有密钥只存在 GitHub Secrets 和服务器上。子仓库看不到这两样东西；独立运行时由模拟适配器代替。") },
+      { id: "2.5", who: ["owner"], title: L("External services and the database connection", "外部服务与数据库连接"), blocks: [
+        { p: L("Every outside service (maps, AI, email, file storage) is called from main's `external/`, the real database is reached through main's `database/`, and every key lives only in GitHub Secrets and on the server. Sub-repos never see either; their mock adapters stand in during standalone runs.", "所有外部服务（地图、AI、邮件、图片存储）都从主仓库的 `external/` 调用，真实数据库通过主仓库的 `database/` 连接，所有密钥只存在 GitHub Secrets 和服务器上。子仓库看不到这两样东西；独立运行时由模拟适配器代替。") },
         { tree: "MAIN", node: "external" },
       ] },
       { id: "2.6", who: ["owner"], title: L("Release, automation and monitoring", "上线、自动化与监控"), blocks: [
@@ -723,7 +721,7 @@ export default guard(["user", "admin"], () => (
       { id: "3.3", who: ["login"], title: L("Login repo: login", "登录仓库 login"), blocks: byId("login") },
       { id: "3.4", who: ["feature"], title: L("Feature repo: one team, one product", "功能仓库：一个团队，一个产品"), blocks: byId("feature") },
       { id: "3.5", who: ["login", "feature"], title: L("Shared data repo: data", "共用数据仓库 data"), blocks: [
-        { p: L("Tables that more than one feature uses live in their own repo, `<app>-data`. The login team owns it: only the login team changes these tables and writes data into them, including the screens that collect that data. Feature teams only read. Main copies the repo into `data/core/`, the same way it copies vis and login.", "不止一个功能要用的表，放在单独的仓库 `<app>-data` 里，由登录团队负责：只有登录团队能修改这些表、往里写数据，收集这些数据的界面也由登录团队设计。功能团队只能读。主仓库把它同步到 `data/core/`，和同步 vis、login 一样。") },
+        { p: L("Tables that more than one feature uses live in their own repo, `<app>-data`. The login team owns it: only the login team changes these tables and writes data into them, including the screens that collect that data. Feature teams only read. Main copies the repo into `data/`, the same way it copies vis and login.", "不止一个功能要用的表，放在单独的仓库 `<app>-data` 里，由登录团队负责：只有登录团队能修改这些表、往里写数据，收集这些数据的界面也由登录团队设计。功能团队只能读。主仓库把它同步到 `data/`，和同步 vis、login 一样。") },
         { tree: "DATA_REPO" },
         { h: L("Who does what", "分工") },
         { table: { head: [L("Team", "团队"), L("Tables", "数据表"), L("Can do", "能做什么")], rows: [
@@ -734,7 +732,7 @@ export default guard(["user", "admin"], () => (
         { ol: [
           L("The feature team asks the login team for it: what information, and why.", "功能团队向登录团队提出需求：需要什么信息、为什么需要。"),
           L("The login team adds the column or table in `<app>-data`, updates `tables.md` and `mock/`, and adds the field to its collection screens.", "登录团队在 `<app>-data` 里加列或加表，更新 `tables.md` 和 `mock/`，并在收集界面上加上这一项。"),
-          L("After the merge, main pulls it into `data/core/` like any other sub-repo.", "合并后，主仓库像同步其他子仓库一样把它拉进 `data/core/`。"),
+          L("After the merge, main pulls it into `data/` like any other sub-repo.", "合并后，主仓库像同步其他子仓库一样把它拉进 `data/`。"),
           L("The new notes and fake data reach every repo's `_shared/`, and the feature team starts reading the new field.", "新的表说明和假数据同步到每个仓库的 `_shared/`，功能团队开始读取新的信息。"),
         ] },
         { note: L("Shared tables are only added to, never deleted or renamed, so features already reading them keep working. Rows collected before a new column existed get an empty value or a default.", "共用表只能新增，不能删除或改名，这样已经在读的功能不受影响。新列加上之前收集的旧数据，这一列留空或填默认值。") },
@@ -760,7 +758,6 @@ export default guard(["user", "admin"], () => (
   const COPY_OF = { vis: "<app>-vis", login: "<app>-login", feat: "<app>-feature-*", data: "<app>-data" };
   UI.copyTag = L("AUTO-COPY", "自动复制");
   UI.copyFrom = L("Automatic copy of {repo}. Change it there, never here.", "从 {repo} 自动复制过来，在那边修改，不在这里改。");
-  UI.copyFromData = L("Its core/ folder is an automatic copy of {repo}; change those tables there, never here.", "其中 core/ 是从 {repo} 自动复制过来的，这些表在那边修改，不在这里改。");
   UI.srcCol = L("Source", "来源");
   UI.srcMain = L("main's own", "主仓库自有");
   UI.srcGen = L("generated by script", "脚本生成");
@@ -773,8 +770,8 @@ export default guard(["user", "admin"], () => (
     ["login", "02", "login/", L("Copy of the login repo", "登录仓库的副本"), L("login team", "登录团队")],
     ["feat", "03", "features/", L("Copies of every feature repo", "各功能仓库的副本"), L("feature teams", "各功能团队")],
     ["app", "04", "app/", L("Site index, generated", "网站目录，自动生成"), L("script", "脚本")],
-    ["data", "05", "data/", L("Copy of the data repo, plus the database bridge", "数据仓库的副本，加上数据库连接"), L("login team + main", "登录团队 + 主仓库")],
-    ["ext", "06", "external/", L("Outside services and keys", "外部服务与密钥"), L("main", "主仓库")],
+    ["data", "05", "data/", L("Copy of the shared data repo", "共用数据仓库的副本"), L("login team", "登录团队")],
+    ["ext", "06", "external/ · database/", L("Outside services, database connection, keys", "外部服务、数据库连接、密钥"), L("main", "主仓库")],
     ["ops", "07", "sync/ · scripts/ · .github/", L("Sync, deploy, automatic checks", "同步、部署、自动检查"), L("main", "主仓库")],
   ];
 

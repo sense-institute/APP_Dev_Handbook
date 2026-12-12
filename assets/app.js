@@ -612,8 +612,8 @@
     if (is("playground")) return "play";
     if (is("external")) return "cloud";
     if (n.startsWith(".env")) return "key";
-    if (is("adapter")) return "plug";
-    if (is("pipeline")) return "conveyor";
+    if (is("adapter", "database")) return "plug";
+    if (is("pipeline", "collect")) return "conveyor";
     if (is("export-shared.ts", "pull.ts", "push-shared.ts", "generate.ts")) return "export";
     if (is("scripts") || /\.(sh)$/.test(n) || is("migrate.ts")) return "terminal";
     if (is("docs")) return "docs";
@@ -778,7 +778,7 @@
         det.innerHTML = `<div class="ad-head"><span class="ad-idx">${String(i + 1).padStart(2, "0")} / ${String(n).padStart(2, "0")}</span>` +
           `<h4>${esc(nameOf(k))}<span>${esc((PICTO_LABEL[PICTO_KIND(t(k.n))] || PICTO_LABEL.folder)[LANG === "zh" ? 1 : 0])}${cnt}</span></h4>` +
           `<p>${md(t(k.d))}</p>` +
-          (b.tree === "MAIN" && !b.node && HB.COPY_OF[k.g] ? `<p class="ad-copy">⇠ ${esc(t(k.g === "data" ? HB.UI.copyFromData : HB.UI.copyFrom).replace("{repo}", HB.COPY_OF[k.g]))}</p>` : "") + `</div>`;
+          (b.tree === "MAIN" && !b.node && HB.COPY_OF[k.g] ? `<p class="ad-copy">⇠ ${esc(t(HB.UI.copyFrom).replace("{repo}", HB.COPY_OF[k.g]))}</p>` : "") + `</div>`;
         /* enlarged plate */
         const PW = 330, PD = 210, PT = isDir(k) ? 16 : 6;
         const cols = sub.length ? Math.min(4, Math.max(1, Math.ceil(Math.sqrt(sub.length * 1.5)))) : 0;
@@ -1084,7 +1084,7 @@
       const rows = HB.PART_ROWS.map(([g, num, name, holds, owner]) => {
         const ch = HB.HUB_CHAPTER[g];
         const cp = HB.COPY_OF[g];
-        const src = cp ? `<span class="copytag" style="--ink:var(--g-${g})">${esc(t(HB.UI.copyTag))}${g === "data" ? " · core/" : ""} ← ${esc(cp)}</span>`
+        const src = cp ? `<span class="copytag" style="--ink:var(--g-${g})">${esc(t(HB.UI.copyTag))} ← ${esc(cp)}</span>`
           : `<span class="srcown">${esc(t(g === "app" ? HB.UI.srcGen : HB.UI.srcMain))}</span>`;
         return `<tr${cp ? ' class="iscopy"' : ""}><td><span class="pdot" style="background:var(--g-${g})"></span><span class="mono">${num}</span></td>` +
           `<td><code>${esc(t(name))}</code></td><td>${src}</td><td>${esc(t(holds))}</td><td>${esc(t(owner))}</td><td><a href="#/${ch}">${ch} →</a></td></tr>`;
