@@ -101,7 +101,6 @@
           { n: "mock/", src: "data", sh: "yes", d: L("Fake core data, one JSON per table. Shared as _shared/core-mock/.", "核心表的假数据，每张表一个 JSON，以 _shared/core-mock/ 的形式共享。") },
         ] },
         { n: "adapter/", src: "main", d: L("Real-data adapter. It connects to the server database and stands behind every access.ts on staging and production.", "真实数据适配器。连接服务器上的数据库，在测试站和主站替换各功能 access.ts 背后的数据来源。") },
-        { n: "seed/", src: "main", d: L("Staging data: all core mock plus every feature's mock, loaded on each staging deploy.", "测试站假数据：核心 mock 加所有功能的 mock，每次部署测试站时灌入。") },
         { n: "export-shared.ts", src: "main", d: L("Builds the core-table notes and fake data that go to the sub-repos.", "生成推送给子仓库的核心表说明和核心假数据。") },
         { n: "pipeline/", src: "main", d: L("Automatic data collection, if the app has any. Writes into core tables.", "自动采集数据的程序（如有），把结果写入核心表。") },
       ] },
@@ -118,6 +117,7 @@
         { n: "scripts/", src: "main", d: L("Server scripts.", "服务器脚本。"), c: [
           { n: "deploy.sh", src: "main", d: L("Back up the database, update code, run table changes, build, restart, check health. Any failed step rolls back.", "部署：备份数据库 → 更新代码 → 执行数据表变更 → 构建 → 重启 → 检查网站是否正常；任何一步失败自动回滚。") },
           { n: "migrate.ts", src: "main", d: L("Run core and feature table changes in order.", "依次执行核心表和各功能表的变更。") },
+          { n: "copy-to-staging.sh", src: "main", d: L("Every day, replace the staging database with a fresh copy of the production database.", "每天用正式数据库的最新副本替换测试数据库。") },
           { n: "backup.sh", src: "main", d: L("Back up the production database.", "备份正式数据库。") },
         ] },
         { n: ".github/workflows/", src: "main", d: L("Automatic jobs run by GitHub.", "GitHub 自动运行的任务。"), c: [
@@ -125,7 +125,7 @@
           { n: "push-shared.yml", src: "main", d: L("Shared content changed → push it to every sub-repo.", "共享内容有变化 → 下行同步到所有子仓库。") },
           { n: "check.yml", src: "main", d: L("Build check plus the smoke tests of vis, login and every feature.", "编译检查，加上 vis、login 和所有功能的冒烟测试。") },
           { n: "notify.yml", src: "main", d: L("A test fails → open an Issue in the sub-repo at fault.", "测试失败 → 在出问题的子仓库里自动开 Issue。") },
-          { n: "deploy-staging.yml", src: "main", d: L("dev passes → deploy staging and rebuild its database from seed.", "dev 检查通过 → 部署测试站，并用 seed 重建测试数据库。") },
+          { n: "deploy-staging.yml", src: "main", d: L("dev updated → deploy staging and apply new table changes to its copy of the database.", "dev 更新 → 部署测试站，并把新的表结构变更执行在测试站的数据库副本上。") },
           { n: "deploy-prod.yml", src: "main", d: L("main updated → owner approves → deploy production.", "main 更新 → 负责人批准 → 部署主站。") },
         ] },
       ] },
@@ -240,7 +240,7 @@
         data: { t: "<app>-data", s: L("all teams · by PR", "所有团队 · 通过 PR"), d: L("Shared tables more than one feature uses. Every team can change them by PR; the owner reviews.", "不止一个功能要用的共用表。所有团队都可以通过 PR 修改，负责人审核。") },
         fb: { t: "<app>-feature-b", s: L("team B", "功能 B 团队"), d: L("Same structure as feature A, built by another team. The two never depend on each other.", "与功能 A 结构相同，由另一个团队开发，二者互不依赖。") },
         main: { t: "<app>-main", s: L("owner · assembles everything · keys · data bridge · deploy · monitoring", "负责人 · 汇总全部代码 · 密钥 · 数据连接 · 部署 · 监控"), d: L("The only complete project. Pulls every sub-repo, runs all smoke tests, deploys, and opens an Issue in the sub-repo at fault when a test fails.", "唯一完整的项目。拉取所有子仓库，运行全部冒烟测试，负责部署；测试失败时在出问题的子仓库自动开 Issue。") },
-        staging: { t: L("Staging", "测试站"), s: L("dev branch · fake data", "dev 分支 · 假数据"), d: L("Rebuilt from seed data on every deploy. The team checks results here.", "每次部署都用 seed 假数据重建，团队在这里检查效果。") },
+        staging: { t: L("Staging", "测试站"), s: L("dev branch · daily copy of real data", "dev 分支 · 真实数据的每日副本"), d: L("Runs on a copy of the production database made every day, so the team sees real results. Nothing done here touches production.", "使用每天复制的正式数据库副本，团队能看到真实效果；在这里的任何操作都不会影响主站。") },
         prod: { t: L("Production", "主站"), s: L("main branch · real data", "main 分支 · 真实数据"), d: L("Real users. Deployed only after the owner approves; features switch to real data on their own.", "真实用户使用。负责人批准后才部署；功能自动切换到真实数据。") },
       },
       up: L("solid: code up to main", "实线：代码汇总到主仓库"), down: L("dashed: _shared/ back down", "虚线：_shared/ 推送回子仓库"), approve: L("owner approves", "负责人批准"),
@@ -260,7 +260,7 @@
       code: L("feature code", "功能代码"),
       targets: {
         standalone: { t: L("JSON fake data", "JSON 假数据"), s: "data/mock/ + _shared/core-mock/", by: L("feature repo's mock adapter", "功能仓库自带的模拟适配器") },
-        staging: { t: L("Test database", "测试数据库"), s: L("rebuilt from seed", "由 seed 重建"), by: L("main's data/adapter/", "主仓库的 data/adapter/") },
+        staging: { t: L("Copy of production", "正式数据库副本"), s: L("copied every day", "每天复制一次"), by: L("main's data/adapter/", "主仓库的 data/adapter/") },
         prod: { t: L("Production database", "正式数据库"), s: L("real data", "真实数据"), by: L("main's data/adapter/", "主仓库的 data/adapter/") },
       },
       readout: L("served by", "提供者") },
@@ -322,9 +322,10 @@
     { p: L("The same feature code runs in three places. Only the data behind it changes.", "同一份功能代码在三个地方运行，区别只在于背后接的数据。") },
     { table: { head: [L("Environment", "环境"), L("Runs on", "在哪运行"), L("Code", "对应代码"), L("Data", "数据"), L("Seen by", "谁会看到")], rows: [
       [L("Standalone", "独立运行"), L("The sub-repo itself, run by Claude or CI", "子仓库自己，由 Claude 或自动检查运行"), L("sub-repo main", "子仓库的 main"), L("Fake data files in the repo", "仓库里的假数据文件"), L("Its team", "开发团队")],
-      [L("Staging", "测试站"), L("Server", "服务器"), L("main repo, dev branch", "主仓库 dev 分支"), L("Test database (fake data)", "测试数据库（假数据）"), L("All teams", "全体团队")],
+      [L("Staging", "测试站"), L("Server", "服务器"), L("main repo, dev branch", "主仓库 dev 分支"), L("Daily copy of the production database (real data)", "正式数据库的每日副本（真实数据）"), L("All teams", "全体团队")],
       [L("Production", "主站"), L("Server", "服务器"), L("main repo, main branch", "主仓库 main 分支"), L("Production database (real data)", "正式数据库（真实数据）"), L("Real users", "真实用户")],
     ] } },
+    { note: L("Staging shows real user data. Only team members can sign in to it, and what you see there stays inside the team.", "测试站上显示的是真实用户数据。只有团队成员能登录测试站，在上面看到的内容不外传。") },
     { h: L("Who can write where", "谁能改哪里") },
     { p: L("Access is granted per GitHub Team. Each team writes only to its own repo, can open PRs to the shared data repo, and cannot see main or any other team's repo; what it needs to know arrives through `_shared/`.", "权限按 GitHub Team 分配。每个团队只能写自己的仓库，可以向共用数据仓库提 PR，看不到主仓库和其他团队的仓库；需要了解的信息通过 `_shared/` 获得。") },
     { table: { head: [L("GitHub Team", "GitHub Team"), "main", "vis", "login", "data", "feature-a", L("other features", "其他功能")], rows: [
@@ -416,7 +417,7 @@
     ] } },
     { h: L("Storage on the server", "服务器上的存储结构") },
     { tree: "SERVER" },
-    { p: L("The two databases are fully separate, so nothing done on staging can touch real data. Exact paths are recorded in main's `docs/ops.md`.", "两个数据库完全隔离，测试站的任何操作都不会影响真实数据。具体路径记录在主仓库的 `docs/ops.md`。") },
+    { p: L("Staging runs on real data, but on its own copy: every day the staging database is replaced with a fresh copy of production. Anything done on staging stays in the copy and never reaches real data. Exact paths are recorded in main's `docs/ops.md`.", "测试站用的是真实数据，但是一份副本：每天用正式数据库的最新副本替换测试数据库。在测试站上的任何操作都只改动副本，不会影响真实数据。具体路径记录在主仓库的 `docs/ops.md`。") },
     { h: L("Who owns which tables", "数据表的归属") },
     { table: { head: [L("Kind", "类型"), L("Names", "命名"), L("Defined in", "定义在哪"), L("Changes structure and writes", "谁能改结构和写入"), L("Reads", "谁能读")], rows: [
       [L("User core tables", "用户类核心表"), "`users`, `roles`, `profiles`…", L("login repo `data/`", "login 仓库的 `data/`"), L("Login team", "登录团队"), L("Every feature", "所有功能")],
@@ -441,7 +442,7 @@
     { ol: [
       L("The team edits `schema.ts`, generates the change in `migrations/`, and updates `tables.md` and `mock/` together.", "团队修改 `schema.ts`，生成 `migrations/` 里的变更记录，同时更新 `tables.md` 和 `mock/`。"),
       L("After the merge, main pulls the code and checks that the change is valid.", "合并后，主仓库拉取代码，自动检查变更记录是否合法。"),
-      L("Staging deploys rebuild the test database with the new structure and seed data.", "部署测试站时，用新结构和 seed 假数据重建测试数据库。"),
+      L("Staging deploys apply the change to staging's copy of the database first, so it is tried on real data before production.", "部署测试站时，先在测试站的数据库副本上执行变更，在真实数据上试过之后才到主站。"),
       L("Production deploys back up the database first, then apply the change; a failure restores the backup.", "部署主站时，先备份正式数据库，再执行变更；失败则自动恢复到备份。"),
     ] },
     { note: L("Tables and columns may only be added. Deleting or renaming one needs an Issue and the owner's agreement, because real data could be lost.", "数据表只能新增表和栏位，不能直接删除或改名。确实要删，先开 Issue 和负责人确认，因为已有的真实数据可能会丢失。") },
@@ -538,7 +539,7 @@
       [L("Mock sign-in", "模拟登录"), L("Pretending to be a role without a real sign-in", "不经过真实登录，直接假装成某个角色")],
       [L("Adapter", "适配器（adapter）"), L("The plug that connects `access.ts` to fake files, the test database or the production database", "把 `access.ts` 接到假数据文件、测试数据库或正式数据库的“插头”")],
       [L("Migration", "数据表变更记录（migration）"), L("A record of how the table structure changed, run in order on deploy", "记录表结构怎么变了的文件，部署时按顺序执行")],
-      ["seed", L("Fake data loaded into the staging database", "给测试站数据库灌入的假数据")],
+      [L("Daily copy", "每日副本"), L("The production database copied to staging every day", "每天把正式数据库复制一份给测试站使用")],
       [L("Slot", "板块位置（slot）"), L("An empty place in a vis page layout that a feature fills", "vis 在页面布局里留出的空位，由功能来填")],
       [L("Tokens", "设计基础值（tokens）"), L("Standard values for color, type and spacing; vis keeps them for the site frame, each feature keeps its own", "配色、字体、间距等标准值；vis 管外框的，各功能管自己的")],
       [L("Key / secret", "密钥"), L("A password for an outside service or the server; kept only in GitHub Secrets and on the server", "调用外部服务或登录服务器用的密码，只放在 GitHub Secrets 和服务器上")],
@@ -574,7 +575,7 @@
       { n: ".env.local", d: L("Production keys.", "主站密钥。") },
     ] },
     { n: L("<staging folder>/", "<测试站目录>/"), d: L("Staging, deployed from main's dev branch.", "测试站，来自主仓库 dev 分支。"), c: [
-      { n: "data/app.db", d: L("Test database: rebuilt from seed fake data on every deploy.", "测试数据库：每次部署用 seed 假数据重建。") },
+      { n: "data/app.db", d: L("Staging database: a copy of the production database, replaced every day.", "测试数据库：正式数据库的副本，每天替换一次。") },
       { n: ".env.local", d: L("Staging keys.", "测试站密钥。") },
     ] },
     { n: L("<backup folder>/", "<备份目录>/"), d: L("Production backups: one before every deploy, 14 kept.", "正式数据库备份：每次部署前自动备份，保留 14 份。") },
