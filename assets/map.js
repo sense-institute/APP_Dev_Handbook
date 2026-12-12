@@ -192,9 +192,7 @@
         { legendMap: true },
       ]).concat(routeBlocks).concat([
         { h: L("Glossary", "术语") },
-      ]).concat(sec("glossary", [0])).concat([
-        { h: L("Worked example: Growplora", "示例：Growplora") },
-      ]).concat(sec("example", [0, 1, 2, 3])),
+      ]).concat(sec("glossary", [0])),
     },
     UI: {
       kicker: L("Sense Institute · Multi-repo template", "Sense Institute · 多仓库协作模板"),

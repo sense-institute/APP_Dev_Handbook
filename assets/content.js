@@ -531,8 +531,6 @@
       [L("Repo", "仓库（repo）"), L("The place on GitHub that holds a project's files and their full history", "GitHub 上存放一个项目全部文件和修改历史的地方")],
       [L("Branch", "分支（branch）"), L("An independent line of changes. main is the official version, dev feeds staging, others are personal workspaces", "仓库里的一条独立修改线。main 是正式版本，dev 对应测试站，其他分支是个人的临时工作区")],
       ["PR (Pull Request)", L("“Please review and merge my changes”: brings a branch into main", "“请审阅并合并我的修改”，把一个分支的改动合进 main")],
-      ["Issue", L("A task or problem ticket in a repo; it can be assigned and sends email", "仓库里的任务单或问题单，可以指派给人，会发邮件通知")],
-      ["GitHub Team", L("A list of people used to grant repo access in one go", "一份人员名单，用来统一分配仓库权限")],
       [L("CI (automatic checks)", "自动检查（CI）"), L("Checks GitHub runs on every PR or merge", "每次提 PR 或合并时，GitHub 自动运行的检查")],
       ["workflow", L("An automatic job defined in `.github/workflows/`", "写在 `.github/workflows/` 里的自动任务")],
       [L("Smoke test", "冒烟测试"), L("A small program that acts like a user, walks the key steps and checks the result", "假装用户走一遍关键操作、检查结果对不对的小程序")],
