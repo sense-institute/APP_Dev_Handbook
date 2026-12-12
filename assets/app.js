@@ -1228,16 +1228,19 @@
     return f.length > cut ? f.slice(0, cut - 1) + "…" : f;
   };
 
-  let mapPin = null;
+  let mapPin = null, mapTeam = null;
   function renderMap() {
     const M = HB.MAP, U = M.UI;
     const app = $("#app");
     app.className = "map";
+    document.body.classList.add("is-map");
+    const bar = $(".bar");
+    if (bar) document.documentElement.style.setProperty("--barh", bar.offsetHeight + "px");
     app.innerHTML = `
       <header class="mp-head">
-        <p class="kicker">${esc(t(U.kicker))}</p>
-        <h1>${esc(t(HB.UI.title))}</h1>
-        <p class="mp-lede">${md(t(HB.UI.lede))}</p>
+        <div><p class="kicker">${esc(t(U.kicker))}</p><h1>${esc(t(HB.UI.title))}</h1></div>
+        <div class="mp-teams" role="group" aria-label="${esc(t(U.team))}"><span class="mp-tl">${esc(t(U.team))}</span>` +
+          M.TEAMS.map((tm) => `<button type="button" data-team="${tm.id}" aria-pressed="false">${esc(t(M.OWNER[tm.id]))}</button>`).join("") + `</div>
       </header>
       <div class="mp-grid">
         <aside class="mp-panel"><div class="mp-panel-in" aria-live="polite"></div></aside>
@@ -1245,16 +1248,18 @@
       </div>`;
     const panel = $(".mp-panel-in", app), tree = $(".mp-tree", app);
     const rows = [];
+    let curGid = "root";
     const addRow = (glyph, label, data, cls) => {
       const r = el("div", { class: "mp-row " + (cls || ""), tabindex: data ? 0 : null, role: data ? "treeitem" : null, style: data ? `--ink:${M.SRC[data.src].ink}` : null });
-      r.innerHTML = `<span class="mp-gn"><span class="mp-g">${esc(glyph)}</span><span class="mp-n">${label}</span></span>` + (data && data.note ? `<span class="mp-d">${esc(data.note)}</span>` : "");
+      r.innerHTML = `<span class="mp-g">${esc(glyph)}</span><span class="mp-n">${label}</span>`;
       r._data = data;
+      r._gid = curGid;
       tree.appendChild(r);
       if (data) rows.push(r);
       return r;
     };
     /* root */
-    addRow("", `<b>${esc(M.root.n)}</b>`, { kind: "root", name: M.root.n, path: M.root.n, d: M.root.d, src: "main", owner: "owner", info: M.root.info, note: shortNote(M.root.d) }, "root");
+    addRow("", `<b>${esc(M.root.n)}</b>`, { kind: "root", name: M.root.n, path: M.root.n, d: M.root.d, src: "main", owner: "pm", info: M.root.info }, "root");
     const G = M.GROUPS;
     const walk = (items, prefix, gid, rel, g, lastAll) => {
       items.forEach((k, i) => {
@@ -1269,6 +1274,7 @@
     };
     G.forEach((g, gi) => {
       const lastGroup = gi === G.length - 1;
+      curGid = g.id;
       addRow("│", "", null, "gap");
       const gdata = { kind: "group", name: t(g.title), path: "<app>-main/" + (g.folder || ""), d: g.d, src: g.src, owner: g.owner, info: g.info, group: g, note: t(M.SRC[g.src].tag), copy: !!M.SRC[g.src].copy };
       addRow("│   ", `<span class="mp-gid">── ${g.id}</span> ${esc(t(g.title))} <span class="mp-rule"></span>`, gdata, "ghead");
@@ -1286,7 +1292,7 @@
       panel.innerHTML = "";
       panel.classList.remove("in"); void panel.offsetWidth; panel.classList.add("in");
       if (!data) {
-        panel.innerHTML = `<p class="mp-path">${esc(t(U.kicker))}</p><h2>${esc(t(HB.UI.title))}</h2>`;
+        panel.innerHTML = `<p class="mp-path">${esc(t(U.kicker))}</p><h2>${esc(t(HB.UI.title))}</h2><p class="mp-desc">${md(t(HB.UI.lede))}</p>`;
         M.idle.blocks.forEach((b) => panel.appendChild(b.legendMap ? legendMap() : block(b)));
         scrub(panel);
         return;
@@ -1305,7 +1311,7 @@
     }
     function legendMap() {
       const box = el("div", { class: "mp-legend" });
-      box.innerHTML = Object.keys(M.SRC).map((k) => `<span style="--ink:${M.SRC[k].ink}"><i></i>${esc(t(M.SRC[k].tag))}</span>`).join("");
+      box.innerHTML = Object.keys(M.SRC).map((k) => `<span><i>${M.SRC[k].copy ? "⇠" : k === "gen" ? "⚙" : "■"}</i>${esc(t(M.SRC[k].tag))}</span>`).join("");
       return box;
     }
     const current = () => (mapPin ? mapPin._data : null);
@@ -1320,20 +1326,54 @@
       });
       r.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); r.click(); } });
     });
-    tree.addEventListener("mouseleave", () => { if (!mapPin) { mark(null); show(null); } });
+    tree.addEventListener("mouseleave", () => { if (!mapPin) { mark(null); if (mapTeam) showTeam(mapTeam, true); else show(null); } });
     panel.addEventListener("click", (e) => { if (e.target.closest(".mp-unpin")) { mapPin.classList.remove("pin"); mapPin = null; mark(null); show(null); } });
     if (!renderMap._esc) {
       renderMap._esc = true;
       document.addEventListener("keydown", (e) => { if (e.key === "Escape" && mapPin) { mapPin.classList.remove("pin"); mapPin = null; document.querySelectorAll(".mp-row.on").forEach((x) => x.classList.remove("on")); renderMap._show(null); } });
     }
     renderMap._show = show;
+
+    /* teams */
+    const wrapEl = $(".mp-tree-wrap", app);
+    const scrollTreeTo = (r) => {
+      const top = r.getBoundingClientRect().top - wrapEl.getBoundingClientRect().top + wrapEl.scrollTop - 44;
+      wrapEl.scrollTo({ top: Math.max(0, top), behavior: REDUCED ? "auto" : "smooth" });
+    };
+    function showTeam(id, noScroll) {
+      const tm = M.TEAMS.find((x) => x.id === id);
+      app.querySelectorAll("[data-team]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.team === id ? "true" : "false"));
+      tree.classList.toggle("teamed", !!tm);
+      rows.concat(Array.from(tree.querySelectorAll(".mp-row.gap"))).forEach((r) => r.classList.toggle("team-on", !!tm && tm.groups.includes(r._gid)));
+      if (mapPin) { mapPin.classList.remove("pin"); mapPin = null; }
+      mark(null);
+      if (!tm) { show(null); return; }
+      panel.innerHTML = "";
+      panel.classList.remove("in"); void panel.offsetWidth; panel.classList.add("in");
+      panel.insertAdjacentHTML("beforeend", `<p class="mp-path">${esc(t(U.team))}</p><h2>${esc(t(M.OWNER[tm.id]))}</h2>` +
+        `<div class="mp-chips">${tm.groups.filter((g) => g !== "root").map((g) => `<button type="button" class="mp-chip mp-jump" data-g="${g}">${g} · ${esc(t(G.find((x) => x.id === g).title))}</button>`).join("")}</div>`);
+      tm.blocks.forEach((b) => panel.appendChild(block(b)));
+      scrub(panel);
+      const first = tree.querySelector(`.mp-row.ghead.team-on`) || tree.querySelector(".mp-row.root");
+      if (first && !noScroll) scrollTreeTo(first);
+      mapTeam = id;
+    }
+    app.querySelectorAll("[data-team]").forEach((b) => b.addEventListener("click", () => {
+      const id = b.dataset.team === mapTeam ? null : b.dataset.team;
+      mapTeam = id; showTeam(id);
+    }));
+    panel.addEventListener("click", (e) => {
+      const j = e.target.closest(".mp-jump"); if (!j) return;
+      const h = Array.from(tree.querySelectorAll(".mp-row.ghead")).find((r) => r._gid === j.dataset.g);
+      if (h) scrollTreeTo(h);
+    });
     /* keep a pin across a language switch */
     if (mapPin) {
       const p = mapPin._data.path, k = mapPin._data.kind;
       mapPin = rows.find((r) => r._data.path === p && r._data.kind === k) || null;
       if (mapPin) { mapPin.classList.add("pin"); mark(mapPin); }
     }
-    show(current());
+    if (mapTeam && !mapPin) showTeam(mapTeam); else show(current());
   }
 
   function route() {
