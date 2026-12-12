@@ -160,6 +160,7 @@ svg.trace .rt-group.on { fill: var(--strong); }
 .tag[data-k="vis"] { color: var(--g-vis); border-color: color-mix(in srgb, var(--g-vis) 45%, transparent); }
 .tag[data-k="login"] { color: var(--g-login); border-color: color-mix(in srgb, var(--g-login) 45%, transparent); }
 .tag[data-k="feature"] { color: var(--g-feat); border-color: color-mix(in srgb, var(--g-feat) 45%, transparent); }
+.tag[data-k="data"] { color: var(--g-data); border-color: color-mix(in srgb, var(--g-data) 45%, transparent); }
 .tag[data-k="gen"] { color: var(--g-app); border-color: color-mix(in srgb, var(--g-app) 45%, transparent); }
 .tag[data-k="yes"] { color: var(--page); background: var(--hi); border-color: var(--hi); }
 .tag[data-k="part"] { color: var(--hi); border-style: dashed; border-color: var(--hi); }

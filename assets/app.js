@@ -305,8 +305,8 @@
       const lines = S("g"), boxes = S("g");
       svg.appendChild(lines); svg.appendChild(boxes);
       const items = {};
-      const top = [["vis", 20], ["login", 250], ["fa", 480], ["fb", 710]];
-      const W = 190, TY = 18, TH = 62, MY = 186, MH = 74, BY = 370, BH = 62;
+      const top = [["vis", 20], ["login", 200], ["data", 380], ["fa", 560], ["fb", 740]];
+      const W = 160, TY = 18, TH = 62, MY = 186, MH = 74, BY = 370, BH = 62;
       const line = (d, cls, keys) => { const l = S("path", { class: "fx-line " + cls, d, "marker-end": "url(#mk-map)" }); l._keys = keys; lines.appendChild(l); return l; };
       top.forEach(([k, x]) => {
         const cx = x + W / 2;
@@ -325,8 +325,8 @@
       svg.appendChild(S("text", { class: txtCls("fx-lab"), x: 290, y: 322 }, "dev"));
       svg.appendChild(S("text", { class: txtCls("fx-lab"), x: 650, y: 322 }, "main"));
       svg.appendChild(S("text", { class: txtCls("fx-lab"), x: 459, y: BY + BH / 2 - 10, "text-anchor": "middle" }, t(f.approve)));
-      svg.appendChild(S("text", { class: txtCls("fx-lab"), x: 230, y: 118, "text-anchor": "middle" }, t(f.up)));
-      svg.appendChild(S("text", { class: txtCls("fx-lab"), x: 230, y: 138, "text-anchor": "middle" }, t(f.down)));
+      svg.appendChild(S("text", { class: txtCls("fx-lab"), x: 190, y: 118, "text-anchor": "middle" }, t(f.up)));
+      svg.appendChild(S("text", { class: txtCls("fx-lab"), x: 190, y: 138, "text-anchor": "middle" }, t(f.down)));
       p.appendChild(svg);
       const allLines = Array.from(lines.children);
       const base = t(f.caption);
@@ -500,12 +500,12 @@
     /* row geometry */
     const CW = 132, CY = 336, CH = 96;
     const cards = [["vis", 35, "var(--g-vis)", "3.2"], ["login", 177, "var(--g-login)", "3.3"], ["feature", 319, "var(--g-feat)", "3.4"],
-      ["data", 491, "var(--g-data)", "2.4"], ["release", 633, "var(--g-ops)", "2.6"]];
+      ["data", 461, "var(--g-data)", "3.5"], ["release", 633, "var(--g-ops)", "2.6"]];
     /* lines first (drawn under nodes) */
     line("M400 86V142", ["overview", "main"]);
     cards.forEach(([k, x], i) => {
       const cx = x + CW / 2, mx = 400 + (cx - 400) * 0.5;
-      const sub = i < 3;
+      const sub = i < 4;
       line(`M${mx} 236C${mx} 290 ${cx} 282 ${cx} ${CY - (k === "feature" ? 10 : 2)}`, ["main", k], sub ? "up" : "");
       line(`M${cx} ${CY + CH}C${cx} ${CY + CH + 60} 400 ${CY + CH + 40} 400 538`, [k, "collab"]);
     });
@@ -517,8 +517,8 @@
       g.appendChild(S("text", { class: txtCls(""), x: (x0 + x1) / 2, y: 298 }, t(label)));
       gNodes.appendChild(g);
     };
-    bracket(35, 451, C.subs);
-    bracket(491, 765, C.own);
+    bracket(35, 593, C.subs);
+    bracket(633, 765, C.own);
     /* nodes */
     node("overview", 230, 22, 340, 64, { n: C.overview, num: "01", ch: "1.1", ink: "var(--strong)" });
     node("main", 140, 142, 520, 94, { n: C.main, num: "02", ch: "2.1", ink: "var(--lit)", cls: "cm-main" });
@@ -528,7 +528,7 @@
     /* code travelling up from the team repos */
     if (!REDUCED) gLines.querySelectorAll(".cm-line.up").forEach((l, i) => {
       const begin = `${1.6 + i * 0.5}s`;
-      const dot = S("circle", { class: "cm-pulse", r: 3.2, visibility: "hidden", style: `--ink:${["var(--g-vis)", "var(--g-login)", "var(--g-feat)"][i]}` });
+      const dot = S("circle", { class: "cm-pulse", r: 3.2, visibility: "hidden", style: `--ink:${["var(--g-vis)", "var(--g-login)", "var(--g-feat)", "var(--g-data)"][i]}` });
       dot.appendChild(S("set", { attributeName: "visibility", to: "visible", begin }));
       dot.appendChild(S("animateMotion", { dur: "2.8s", begin, repeatCount: "indefinite", keyPoints: "1;0", keyTimes: "0;1", calcMode: "linear", path: l.getAttribute("d") }));
       gLines.appendChild(dot);
@@ -584,9 +584,9 @@
       inkOf = (k) => `var(--g-${k.g && k.g !== "root" ? k.g : "root"})`;
     } else {
       root = decorate(HB.TREES[b.tree], null, null);
-      const pre = { SHARED: "sh-", VIS_REPO: "vis-", LOGIN_REPO: "login-", FEATURE_REPO: "feat-" }[b.tree];
+      const pre = { SHARED: "sh-", VIS_REPO: "vis-", LOGIN_REPO: "login-", FEATURE_REPO: "feat-", DATA_REPO: "data-" }[b.tree];
       rowOf = (k) => pre + slug(relOf(k, root));
-      const ink = { SHARED: "var(--strong)", VIS_REPO: "var(--g-vis)", LOGIN_REPO: "var(--g-login)", FEATURE_REPO: "var(--g-feat)" }[b.tree];
+      const ink = { SHARED: "var(--strong)", VIS_REPO: "var(--g-vis)", LOGIN_REPO: "var(--g-login)", FEATURE_REPO: "var(--g-feat)", DATA_REPO: "var(--g-data)" }[b.tree];
       inkOf = () => ink;
     }
     const kids = root.c || [];
@@ -955,14 +955,14 @@
         if (b.node) return folderTree(hubByName(b.node), { srcTags: true, mainIds: true });
         return folderTree(root, { srcTags: true, mainIds: true, maxDepth: b.depth, hubLinks: true });
       }
-      const pre = { SHARED: "sh-", VIS_REPO: "vis-", LOGIN_REPO: "login-", FEATURE_REPO: "feat-", SERVER: "srv-" }[b.tree];
+      const pre = { SHARED: "sh-", VIS_REPO: "vis-", LOGIN_REPO: "login-", FEATURE_REPO: "feat-", DATA_REPO: "data-", SERVER: "srv-" }[b.tree];
       const root = decorate(HB.TREES[b.tree], null, null);
       return folderTree(root, { prefix: pre, openDepth: b.tree === "SERVER" || b.tree === "SHARED" ? 9 : 1 });
     }
     if (b.shared) return sharedCards();
     if (b.legend) {
       const Lg = el("div", { class: "legend" });
-      Lg.innerHTML = `<div class="lk">${esc(t(HB.UI.legendSource))}</div><div class="row">${["main", "vis", "login", "feature", "gen"].map(tagHTML).join("")}</div>` +
+      Lg.innerHTML = `<div class="lk">${esc(t(HB.UI.legendSource))}</div><div class="row">${["main", "vis", "login", "feature", "data", "gen"].map(tagHTML).join("")}</div>` +
         `<div class="lk">${esc(t(HB.UI.legendShare))}</div><div class="row">${["yes", "part", "no"].map(tagHTML).join("")}</div>`;
       return Lg;
     }

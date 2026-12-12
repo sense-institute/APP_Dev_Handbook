@@ -93,12 +93,12 @@
         { n: "admin/", src: "gen", d: L("Admin console frame that gathers every feature's admin/ pages.", "管理后台外框，汇集各功能自带的 admin/ 页面。") },
         { n: "api/<feature>/", src: "gen", d: L("Entry to each feature's endpoints, with login's permission check in front.", "各功能接口的入口，前面加上 login 的权限检查。") },
       ] },
-      { n: "data/", hub: "DAT", g: "data", label: L("05 Core data", "05 核心数据"), src: "main", d: L("Core data: tables every feature reads, plus the bridge to the real database.", "核心数据：所有功能都要读的表，以及连接真实数据库的工具。"), c: [
-        { n: "core/", src: "main", d: L("Shared business tables owned by main, for example organizations.", "主仓库负责的共享业务表，例如组织。"), c: [
-          { n: "tables.md", src: "main", sh: "yes", d: L("Notes on each core table. Shared as _shared/data-core.md.", "核心表说明，以 _shared/data-core.md 的形式共享。") },
-          { n: "schema.ts", src: "main", d: L("Code definition of the core tables.", "核心表的代码定义。") },
-          { n: "migrations/", src: "main", d: L("Change log of the core tables. Generated.", "核心表的变更记录，自动生成。") },
-          { n: "mock/", src: "main", sh: "yes", d: L("Fake core data, one JSON per table. Shared as _shared/core-mock/.", "核心表的假数据，每张表一个 JSON，以 _shared/core-mock/ 的形式共享。") },
+      { n: "data/", hub: "DAT", g: "data", label: L("05 Data", "05 数据"), src: "main", d: L("A copy of the shared data repo, plus main's tools that connect it to the real database.", "共用数据仓库的副本，以及主仓库把它接到真实数据库的工具。"), c: [
+        { n: "core/", src: "data", d: L("Copy of the <app>-data repo: shared tables more than one feature uses, for example organizations. Every team changes them there by PR, never here.", "共用数据仓库 <app>-data 的副本：不止一个功能要用的表，例如组织。各团队在那个仓库里通过 PR 修改，不在这里改。"), c: [
+          { n: "tables.md", src: "data", sh: "yes", d: L("Notes on each core table. Shared as _shared/data-core.md.", "核心表说明，以 _shared/data-core.md 的形式共享。") },
+          { n: "schema.ts", src: "data", d: L("Code definition of the core tables.", "核心表的代码定义。") },
+          { n: "migrations/", src: "data", d: L("Change log of the core tables. Generated.", "核心表的变更记录，自动生成。") },
+          { n: "mock/", src: "data", sh: "yes", d: L("Fake core data, one JSON per table. Shared as _shared/core-mock/.", "核心表的假数据，每张表一个 JSON，以 _shared/core-mock/ 的形式共享。") },
         ] },
         { n: "adapter/", src: "main", d: L("Real-data adapter. It connects to the server database and stands behind every access.ts on staging and production.", "真实数据适配器。连接服务器上的数据库，在测试站和主站替换各功能 access.ts 背后的数据来源。") },
         { n: "seed/", src: "main", d: L("Staging data: all core mock plus every feature's mock, loaded on each staging deploy.", "测试站假数据：核心 mock 加所有功能的 mock，每次部署测试站时灌入。") },
@@ -111,7 +111,7 @@
       ] },
       { n: "ops", hub: "OPS", g: "ops", label: L("07 Release & automation", "07 上线与自动化"), virtual: true, src: "main", d: L("Sync, deploy and automatic checks.", "同步、部署和自动检查。"), c: [
         { n: "sync/", src: "main", d: L("Sync scripts between main and the sub-repos.", "主仓库与子仓库之间的同步脚本。"), c: [
-          { n: "pull.ts", src: "main", d: L("Upstream: pull the newest code of vis, login and every feature.", "上行：拉取 vis、login 和各功能仓库的最新代码。") },
+          { n: "pull.ts", src: "main", d: L("Upstream: pull the newest code of vis, login, the data repo and every feature.", "上行：拉取 vis、login、数据仓库和各功能仓库的最新代码。") },
           { n: "generate.ts", src: "main", d: L("Build app/ from the site map and feature manifests; merge docs/data.md.", "根据页面地图和功能清单生成 app/，并汇总 docs/data.md。") },
           { n: "push-shared.ts", src: "main", d: L("Downstream: build each sub-repo's _shared/ and push it.", "下行：生成每个子仓库的 _shared/ 并推送过去。") },
         ] },
@@ -138,11 +138,11 @@
     { n: "RULES.md", d: L("From main's RULES.md. The rules every team follows.", "来自主仓库的 RULES.md，所有团队必须遵守。") },
     { n: "FEATURES.md", d: L("The first paragraph of every feature README, with its team. Shows the whole picture and avoids duplicate work.", "每个功能 README 的第一段和负责团队。了解全貌，避免重复开发。") },
     { n: "sitemap.md", d: L("From vis/sitemap.ts: pages, slots, and which feature sits where.", "来自 vis/sitemap.ts：有哪些页面、哪些板块位置、每个位置放哪个功能。") },
-    { n: "data-core.md", d: L("From data/core/tables.md and login's tables: which core tables exist and their columns.", "来自 data/core/tables.md 和 login 的表说明：有哪些核心表、每张表有哪些栏位。") },
+    { n: "data-core.md", d: L("From the data repo's tables.md and login's tables: which core tables exist and their columns.", "来自数据仓库的 tables.md 和 login 的表说明：有哪些核心表、每张表有哪些栏位。") },
     { n: "api-public.md", d: L("From docs/api.md, without key details: endpoints you may call and who may call them.", "来自 docs/api.md，去掉密钥相关部分：可以调用的接口和谁能调用。") },
     { n: "vis/", d: L("From vis/: the page layouts and slot names, so a team knows where its feature sits.", "来自 vis/：页面布局和板块位置名，让团队知道自己的功能放在哪里。") },
     { n: "login/", d: L("From login's roles.ts and mock/: role definitions, mock sign-in, fake users.", "来自 login 的 roles.ts 和 mock/：角色定义、模拟登录、假用户。") },
-    { n: "core-mock/", d: L("From data/core/mock/ and login's data/mock/: fake core data for standalone runs and tests.", "来自 data/core/mock/ 和 login 的 data/mock/：独立运行和测试时用的核心假数据。") },
+    { n: "core-mock/", d: L("From the data repo's mock/ and login's data/mock/: fake core data for standalone runs and tests.", "来自数据仓库的 mock/ 和 login 的 data/mock/：独立运行和测试时用的核心假数据。") },
   ] };
 
   const repoExtras = {
@@ -171,6 +171,17 @@
     claude: L("Every change here needs the owner's review.", "这里的每个改动都需要负责人审核。"),
     playground: L("the login flow", "登录流程"),
   });
+  const DATA_REPO = withExtras("<app>-data/", L("Shared data repo: tables more than one feature uses. Every team can change it by PR; the owner reviews each change.", "共用数据仓库：不止一个功能要用的表。所有团队都可以通过 PR 修改，负责人审核每次改动。"), [
+    { n: "README.md", d: L("Which shared tables exist, which features use each one, and how to propose a change.", "有哪些共用表、每张表被哪些功能使用，以及怎么提出修改。") },
+    { n: "tables.md", d: L("Notes on each shared table, written with the table template (chapter 2.4). Shared as _shared/data-core.md.", "每张共用表的说明，按数据表说明模板写（见 2.4）。以 _shared/data-core.md 的形式共享。") },
+    { n: "schema.ts", d: L("Code definition of the shared tables: the header row of a spreadsheet.", "共用表的代码定义，相当于 Excel 的表头。") },
+    { n: "migrations/", d: L("Log of every structure change. Generated by a tool, never edited by hand.", "表结构的变更记录，由工具自动生成，不手动修改。") },
+    { n: "access.ts", d: L("Read functions for the shared tables. Features read shared data only through here.", "共用表的读取函数。各功能只通过这里读取共用数据。") },
+    { n: "mock/", d: L("Fake data, one JSON file per table. Shared as _shared/core-mock/.", "假数据，每张表一个 JSON 文件。以 _shared/core-mock/ 的形式共享。") },
+    { n: "tests/smoke/", d: L("Every table in schema.ts has notes in tables.md and fake data in mock/.", "schema.ts 里的每张表在 tables.md 里都有说明，在 mock/ 里都有假数据。") },
+  ], {
+    claude: L("Every feature reads these tables: describe each change in tables.md and update mock/ in the same PR.", "所有功能都会读这些表：每次改动都要在同一个 PR 里更新 tables.md 和 mock/。"),
+  });
   const FEATURE_REPO = withExtras("<app>-feature-<name>/", L("One feature repo. Every feature repo has this exact structure.", "一个功能仓库，所有功能仓库结构完全相同。"), featureBody(), {
     claude: L("Then list notes specific to this feature.", "再列出这个功能的注意事项。"),
     playground: L("this feature", "这个功能"),
@@ -182,6 +193,7 @@
     vis: L("← VIS REPO", "← 视觉仓库"),
     login: L("← LOGIN REPO", "← 登录仓库"),
     feature: L("← FEATURE REPO", "← 功能仓库"),
+    data: L("← DATA REPO", "← 数据仓库"),
     gen: L("GENERATED", "自动生成"),
     yes: L("SHARED", "共享"),
     part: L("PARTLY SHARED", "部分共享"),
@@ -225,8 +237,9 @@
         vis: { t: "<app>-vis", s: L("visual team", "可视化团队"), d: L("The site frame: site map, page layouts with their slots, navigation and footer.", "全站外框：页面地图、带板块位置的页面布局、导航栏和页脚。") },
         login: { t: "<app>-login", s: L("login team", "登录团队"), d: L("Sign-in, sessions, roles, user profiles and access rules.", "登录注册、会话、角色、用户资料、访问规则。") },
         fa: { t: "<app>-feature-a", s: L("team A", "功能 A 团队"), d: L("A standalone product: its own screens, logic, endpoints, tables, fake data and tests.", "独立的小产品：自己的界面、逻辑、接口、数据表、假数据和测试。") },
+        data: { t: "<app>-data", s: L("all teams · by PR", "所有团队 · 通过 PR"), d: L("Shared tables more than one feature uses. Every team can change them by PR; the owner reviews.", "不止一个功能要用的共用表。所有团队都可以通过 PR 修改，负责人审核。") },
         fb: { t: "<app>-feature-b", s: L("team B", "功能 B 团队"), d: L("Same structure as feature A, built by another team. The two never depend on each other.", "与功能 A 结构相同，由另一个团队开发，二者互不依赖。") },
-        main: { t: "<app>-main", s: L("owner · assembles everything · keys · core data · deploy · monitoring", "负责人 · 汇总全部代码 · 密钥 · 核心数据 · 部署 · 监控"), d: L("The only complete project. Pulls every sub-repo, runs all smoke tests, deploys, and opens an Issue in the sub-repo at fault when a test fails.", "唯一完整的项目。拉取所有子仓库，运行全部冒烟测试，负责部署；测试失败时在出问题的子仓库自动开 Issue。") },
+        main: { t: "<app>-main", s: L("owner · assembles everything · keys · data bridge · deploy · monitoring", "负责人 · 汇总全部代码 · 密钥 · 数据连接 · 部署 · 监控"), d: L("The only complete project. Pulls every sub-repo, runs all smoke tests, deploys, and opens an Issue in the sub-repo at fault when a test fails.", "唯一完整的项目。拉取所有子仓库，运行全部冒烟测试，负责部署；测试失败时在出问题的子仓库自动开 Issue。") },
         staging: { t: L("Staging", "测试站"), s: L("dev branch · fake data", "dev 分支 · 假数据"), d: L("Rebuilt from seed data on every deploy. The team checks results here.", "每次部署都用 seed 假数据重建，团队在这里检查效果。") },
         prod: { t: L("Production", "主站"), s: L("main branch · real data", "main 分支 · 真实数据"), d: L("Real users. Deployed only after the owner approves; features switch to real data on their own.", "真实用户使用。负责人批准后才部署；功能自动切换到真实数据。") },
       },
@@ -289,10 +302,11 @@
   S.push({ id: "overview", num: "01", title: L("Overview", "总览"), blocks: [
     { p: L("Each repo has one team. The main repo is the only complete project; the sub-repos are workspaces split by job.", "每个仓库由一个团队负责。主仓库是唯一完整的项目，子仓库是按分工划出的工作区。") },
     { table: { head: [L("Repo", "仓库"), L("Job", "作用"), L("Team", "团队")], rows: [
-      ["`<app>-main`", L("Assembles every sub-repo; holds login keys, core data, outside services, deploy and monitoring", "汇总所有子仓库；管理登录密钥、核心数据、外部服务、部署和监控"), L("Owner", "负责人")],
+      ["`<app>-main`", L("Assembles every sub-repo; holds keys, the bridge to the real database, outside services, deploy and monitoring", "汇总所有子仓库；管理密钥、真实数据库的连接、外部服务、部署和监控"), L("Owner", "负责人")],
       ["`<app>-vis`", L("Site frame: site map, page layouts and slots, navigation, footer", "全站外框：页面地图、页面布局和板块位置、导航栏、页脚"), L("Visual team", "可视化团队")],
       ["`<app>-login`", L("Sign-in, sessions, roles, user profiles, access rules", "登录注册、会话、角色、用户资料、访问规则"), L("Login team", "登录团队")],
       ["`<app>-feature-<name>`", L("One feature per repo: a standalone product that runs on fake data alone", "每个功能一个仓库：用假数据就能单独运行的独立小产品"), L("One team per feature", "每个功能一个团队")],
+      ["`<app>-data`", L("Shared tables more than one feature uses; every team changes them by PR", "不止一个功能要用的共用表；所有团队通过 PR 修改"), L("All teams; the owner reviews", "所有团队；负责人审核")],
       ["`<app>-feature-template`", L("Blank feature repo, copied for each new feature", "功能模板，新建功能时从它复制"), L("Owner", "负责人")],
     ] } },
     { fig: "map" },
@@ -312,12 +326,12 @@
       [L("Production", "主站"), L("Server", "服务器"), L("main repo, main branch", "主仓库 main 分支"), L("Production database (real data)", "正式数据库（真实数据）"), L("Real users", "真实用户")],
     ] } },
     { h: L("Who can write where", "谁能改哪里") },
-    { p: L("Access is granted per GitHub Team. Each team writes only to its own repo and cannot see main or any other team's repo; what it needs to know arrives through `_shared/`.", "权限按 GitHub Team 分配。每个团队只能写自己的仓库，看不到主仓库和其他团队的仓库；需要了解的信息通过 `_shared/` 获得。") },
-    { table: { head: [L("GitHub Team", "GitHub Team"), "main", "vis", "login", "feature-a", L("other features", "其他功能")], rows: [
-      [L("Owner + one backup", "负责人 + 一名备份"), "Admin", "Admin", "Admin", "Admin", "Admin"],
-      [L("Visual team", "可视化团队"), "—", "Write", "—", "—", "—"],
-      [L("Login team", "登录团队"), "—", "—", "Write", "—", "—"],
-      [L("Feature A team", "功能 A 团队"), "—", "—", "—", "Write", "—"],
+    { p: L("Access is granted per GitHub Team. Each team writes only to its own repo, can open PRs to the shared data repo, and cannot see main or any other team's repo; what it needs to know arrives through `_shared/`.", "权限按 GitHub Team 分配。每个团队只能写自己的仓库，可以向共用数据仓库提 PR，看不到主仓库和其他团队的仓库；需要了解的信息通过 `_shared/` 获得。") },
+    { table: { head: [L("GitHub Team", "GitHub Team"), "main", "vis", "login", "data", "feature-a", L("other features", "其他功能")], rows: [
+      [L("Owner + one backup", "负责人 + 一名备份"), "Admin", "Admin", "Admin", "Admin", "Admin", "Admin"],
+      [L("Visual team", "可视化团队"), "—", "Write", "—", L("PR", "PR"), "—", "—"],
+      [L("Login team", "登录团队"), "—", "—", "Write", L("PR", "PR"), "—", "—"],
+      [L("Feature A team", "功能 A 团队"), "—", "—", "—", L("PR", "PR"), "Write", "—"],
     ] } },
     { ul: [
       L("Team-based access needs a GitHub Organization; the free plan is enough.", "按团队分配仓库权限需要 GitHub Organization，免费版即可。"),
@@ -406,10 +420,10 @@
     { h: L("Who owns which tables", "数据表的归属") },
     { table: { head: [L("Kind", "类型"), L("Names", "命名"), L("Defined in", "定义在哪"), L("Changes structure and writes", "谁能改结构和写入"), L("Reads", "谁能读")], rows: [
       [L("User core tables", "用户类核心表"), "`users`, `roles`, `profiles`…", L("login repo `data/`", "login 仓库的 `data/`"), L("Login team", "登录团队"), L("Every feature", "所有功能")],
-      [L("Other core tables", "其他核心表"), L("Business data every feature shares", "所有功能共用的业务数据"), L("main `data/core/`", "主仓库的 `data/core/`"), L("Owner", "负责人"), L("Every feature", "所有功能")],
+      [L("Shared tables", "共用表"), L("Business data more than one feature uses", "不止一个功能要用的业务数据"), L("the `<app>-data` repo, copied to main `data/core/`", "`<app>-data` 仓库，同步到主仓库的 `data/core/`"), L("Any team by PR; the owner reviews", "任何团队通过 PR 修改，负责人审核"), L("Every feature", "所有功能")],
       [L("Feature tables", "功能表"), L("Start with the feature name, e.g. `feature_a_items`", "以功能名开头，如 `feature_a_items`"), L("the feature repo `data/`", "各功能仓库的 `data/`"), L("That feature's team", "该功能的团队"), L("That feature only", "只有这个功能")],
     ] } },
-    { p: L("Features never read each other's tables. Data two features both need is promoted to a core table.", "功能之间不能读取对方的表。两个功能都需要的数据，就提升为核心表。") },
+    { p: L("Features never read each other's tables. Data two features both need moves into the shared data repo.", "功能之间不能读取对方的表。两个功能都需要的数据，就移到共用数据仓库里。") },
     { h: L("Table template", "数据表说明模板") },
     { p: L("Write every table in `tables.md` like this:", "每张表在 `tables.md` 里按这个格式写：") },
     { code: "## feature_a_items\n\n{PURPOSE}\n{OWNER}: feature-a\n{ACCESS}\n\n| column     | type | required | meaning          | example              |\n| ---------- | ---- | -------- | ---------------- | -------------------- |\n| id         | text | yes      | unique id        | i_01J8X...           |\n| user_id    | text | yes      | users.id         | u_01J7A...           |\n| title      | text | yes      | item title       | {TITLEX}             |\n| status     | text | yes      | draft/published  | published            |\n| created_at | time | yes      | created at       | 2026-12-01T10:00:00Z |\n\n{REL}",
@@ -419,7 +433,7 @@
       L("Columns match `tables.md` exactly.", "栏位与 `tables.md` 完全一致。"),
       L("At least 20 rows per table, covering normal and edge cases: empty values, very long text, expired records.", "每张表至少 20 条，覆盖常见情况和边界情况：空值、很长的文字、过期的数据。"),
       L("No real personal information, ever.", "不包含任何真实的个人信息。"),
-      L("Core fake data comes from main and login through `_shared/core-mock/`; feature repos use it as is.", "核心表的假数据由主仓库和 login 提供，同步到 `_shared/core-mock/`，功能仓库直接使用。"),
+      L("Core fake data comes from the data repo and login through `_shared/core-mock/`; feature repos use it as is.", "核心表的假数据由数据仓库和 login 提供，同步到 `_shared/core-mock/`，功能仓库直接使用。"),
     ] },
     { h: L("Switching between fake and real data", "假数据和真实数据怎么切换") },
     { fig: "switch" },
@@ -449,7 +463,7 @@
       ] },
       { h: L("Data", "数据"), items: [
         L("Read and write data only through `data/access.ts`; never connect to the database directly.", "读写数据只通过 `data/access.ts`，不直接连数据库。"),
-        L("Write only your own tables; core tables are read-only. To change one, open a `data-request` Issue.", "只能读写自己的表；核心表只能读。需要改核心表，开 `data-request` Issue。"),
+        L("Write only your own tables. To add or change a shared table, open a PR in `<app>-data`.", "只能读写自己的表；要新增或修改共用表，到 `<app>-data` 提 PR。"),
         L("Tables are only added, never deleted or renamed directly.", "数据表只能新增，不能直接删除或改名。"),
         L("Fake data never contains real personal information.", "假数据不能包含真实的个人信息。"),
       ] },
@@ -536,7 +550,7 @@
     { table: { head: [L("Template slot", "模板位置"), L("Growplora today", "Growplora 对应的内容")], rows: [
       ["vis", L("Shared UI parts, navigation bar, color and spacing config, global styles, fonts", "通用零件、导航栏、配色和间距配置、全局样式、字体")],
       ["login", L("Google sign-in, invite codes, access requests, admin roles, child profiles and onboarding", "Google 登录、邀请码、访问申请、管理员角色、孩子资料和新用户引导")],
-      [L("core data", "核心数据"), L("Users and children (login); activities and organizations (main)", "用户和孩子（login 负责）；活动、组织（主仓库负责）")],
+      [L("core data", "核心数据"), L("Users and children (login); activities and organizations (data repo)", "用户和孩子（login 负责）；活动、组织（数据仓库）")],
       [L("feature: event map", "功能：活动地图"), L("Map, filter bar, activity details, AI search", "地图、筛选栏、活动详情、AI 搜索")],
       [L("feature: calendar", "功能：日历"), L("Calendar page, export to phone calendars", "日历页、导出到手机日历")],
       [L("feature: community events", "功能：社区活动"), L("Events posted by parents", "家长发布的社区活动")],
@@ -613,7 +627,7 @@
     vis: { t: "vis", s: L("visual repo", "视觉仓库"), d: L("Visual repo: the site frame, meaning the site map, page layouts with their slots, navigation and footer.", "视觉仓库：全站外框，即页面地图、带板块位置的页面布局、导航栏和页脚。") },
     login: { t: "login", s: L("login repo", "登录仓库"), d: L("Login repo: sign-in, sessions, roles, user profiles and access rules.", "登录仓库：登录注册、会话、角色、用户资料、访问规则。") },
     feature: { t: "feature", s: L("feature repos", "功能仓库"), d: L("Feature repos: one team, one standalone product, all with the same structure.", "功能仓库：一个团队一个独立产品，结构完全相同。") },
-    data: { t: "data", s: L("core data", "核心数据"), d: L("Core tables every feature reads, and the bridge to the real database.", "所有功能都要读的核心表，以及连接真实数据库的适配器。") },
+    data: { t: "data", s: L("shared tables", "共用数据"), d: L("Shared data repo: tables more than one feature uses. Every team can change them by PR.", "共用数据仓库：不止一个功能要用的表，所有团队都可以通过 PR 修改。") },
     release: { t: "release", s: L("deploy · monitor", "上线 · 监控"), d: L("Sync, automatic checks, deploy to staging and production, and monitoring.", "同步、自动检查、部署到测试站和主站，以及监控。") },
     collab: { t: L("Working together", "如何协作"), s: L("rules · daily development · _shared/", "规则 · 日常开发 · _shared/"), d: L("The rules every team follows, and the route a change takes from your own repo to production every Friday.", "所有团队遵守的规则，以及一个改动从自己的仓库到每周五上线主站的路线。") },
     appendix: { t: L("Appendix", "附录"), s: L("glossary · worked example", "术语表 · 示例"), d: L("Terms, and a check of the template against Growplora.", "术语表，以及用 Growplora 检验模板。") },
@@ -641,7 +655,7 @@
     ] },
     { id: "2", title: L("Main repo", "主仓库"), intro: L("The whole project in one place. 2.1 shows all of it; the other chapters open the parts main owns itself.", "整个项目都在这里。2.1 看全貌，其余各章展开主仓库自己负责的部分。"), chapters: [
       { id: "2.1", who: ALL, title: L("Main repo at a glance", "主仓库全貌"), blocks: [
-        { p: L("Main holds eight parts. Three are copies of the sub-repos, explained in Part 3. The other five belong to main itself and each has a chapter in this Part.", "主仓库由八个部分组成：其中三个是子仓库的副本，在第 3 部分讲；另外五个属于主仓库自己，在本部分各有一章。") },
+        { p: L("Main holds eight parts. vis/, login/ and features/ are copies of sub-repos, and data/core/ is a copy of the shared data repo; Part 3 explains them. Everything else belongs to main itself and is covered in this Part.", "主仓库由八个部分组成：vis/、login/、features/ 是子仓库的副本，data/core/ 是共用数据仓库的副本，都在第 3 部分讲；其余内容属于主仓库自己，在本部分讲。") },
         { fig: "tree" },
         { h: L("The eight parts", "八个部分") },
         { parts: true },
@@ -690,8 +704,8 @@ export default guard(["user", "admin"], () => (
         ] },
         { note: L("When vis changes the site map or a feature changes its manifest, `app/` is rebuilt on the next sync. Adding a feature never means editing main by hand.", "vis 改了页面地图，或某个功能改了清单，下次同步时 `app/` 会重新生成。接入一个功能，不需要手动修改主仓库。") },
       ] },
-      { id: "2.4", who: ["owner", "login", "feature"], title: L("Core data and the data layer", "核心数据与数据层"), blocks: [
-        { p: L("Main's `data/` holds the tables every feature reads and the adapter that connects code to the real database. The rest of this chapter covers data across the whole project.", "主仓库的 `data/` 存放所有功能都要读的核心表，以及把代码接到真实数据库的适配器。本章其余部分讲整个项目的数据规则。") },
+      { id: "2.4", who: ["owner", "login", "feature"], title: L("Data and the data layer", "数据与数据层"), blocks: [
+        { p: L("Main's `data/` holds a copy of the shared data repo in `core/` and the tools that connect code to the real database. The rest of this chapter covers data across the whole project.", "主仓库的 `data/` 在 `core/` 里放着共用数据仓库的副本，以及把代码接到真实数据库的工具。本章其余部分讲整个项目的数据规则。") },
         { tree: "MAIN", node: "data" },
       ].concat(dataBlocks) },
       { id: "2.5", who: ["owner"], title: L("External services", "外部服务"), blocks: [
@@ -709,6 +723,24 @@ export default guard(["user", "admin"], () => (
       { id: "3.2", who: ["vis"], title: L("Visual repo: vis", "视觉仓库 vis"), blocks: byId("vis") },
       { id: "3.3", who: ["login"], title: L("Login repo: login", "登录仓库 login"), blocks: byId("login") },
       { id: "3.4", who: ["feature"], title: L("Feature repo: one team, one product", "功能仓库：一个团队，一个产品"), blocks: byId("feature") },
+      { id: "3.5", who: ALL, title: L("Shared data repo: data", "共用数据仓库 data"), blocks: [
+        { p: L("Tables that more than one feature uses live in their own repo, `<app>-data`. No single team owns them: every team can propose a change by PR, and the owner reviews it because every feature reads these tables. Main copies the repo into `data/core/`, the same way it copies vis and login.", "不止一个功能要用的表，放在单独的仓库 `<app>-data` 里。它不属于某一个团队：所有团队都可以通过 PR 提出修改；因为所有功能都会读这些表，每次改动由负责人审核。主仓库把它同步到 `data/core/`，和同步 vis、login 一样。") },
+        { tree: "DATA_REPO" },
+        { h: L("Which tables go where", "哪些表放在哪里") },
+        { ul: [
+          L("Only one feature uses it: the feature's own `data/`.", "只有一个功能用：放在这个功能自己的 `data/`。"),
+          L("More than one feature uses it: `<app>-data`.", "不止一个功能用：放在 `<app>-data`。"),
+          L("Users, roles and profiles: login's `data/`.", "用户、角色、个人资料：放在 login 的 `data/`。"),
+        ] },
+        { h: L("Changing a shared table", "修改共用表") },
+        { ol: [
+          L("Open a PR in `<app>-data` that changes `tables.md`, `schema.ts` and `mock/` together.", "在 `<app>-data` 提一个 PR，同时修改 `tables.md`、`schema.ts` 和 `mock/`。"),
+          L("The owner reviews it and checks which features read the table.", "负责人审核，确认哪些功能会读到这张表。"),
+          L("After the merge, main pulls it into `data/core/` like any other sub-repo; the structure change runs on the next deploy.", "合并后，主仓库像同步其他子仓库一样把它拉进 `data/core/`；表结构变更在下次部署时执行。"),
+          L("The new notes and fake data reach every repo's `_shared/` on their own.", "新的表说明和假数据自动同步到每个仓库的 `_shared/`。"),
+        ] },
+        { note: L("Tables are only added, never deleted or renamed directly; features already reading a column would break.", "共用表只能新增，不能直接删除或改名，否则已经在读这一列的功能会出错。") },
+      ] },
     ] },
     { id: "4", title: L("Working together", "协作"), intro: L("The rules everyone follows and the routines that keep the repos in step.", "所有人遵守的规则，以及让各仓库保持同步的日常流程。"), chapters: [
       { id: "4.1", who: ALL, title: L("Project rules: RULES.md", "项目规则 RULES.md"), blocks: byId("rules") },
@@ -734,10 +766,10 @@ export default guard(["user", "admin"], () => (
     ["login", "02", "login/", L("Copy of the login repo", "登录仓库的副本"), L("login team", "登录团队")],
     ["feat", "03", "features/", L("Copies of every feature repo", "各功能仓库的副本"), L("feature teams", "各功能团队")],
     ["app", "04", "app/", L("Site index, generated", "网站目录，自动生成"), L("script", "脚本")],
-    ["data", "05", "data/", L("Core tables and the database bridge", "核心表与数据库连接"), L("main", "主仓库")],
+    ["data", "05", "data/", L("Copy of the data repo, plus the database bridge", "数据仓库的副本，加上数据库连接"), L("all teams + main", "所有团队 + 主仓库")],
     ["ext", "06", "external/", L("Outside services and keys", "外部服务与密钥"), L("main", "主仓库")],
     ["ops", "07", "sync/ · scripts/ · .github/", L("Sync, deploy, automatic checks", "同步、部署、自动检查"), L("main", "主仓库")],
   ];
 
-  window.HB = { UI, TAGS, FIGS, SECTIONS: S, PARTS, HUB_CHAPTER, PART_ROWS, TREES: { MAIN, SHARED, VIS_REPO, LOGIN_REPO, FEATURE_REPO, SERVER } };
+  window.HB = { UI, TAGS, FIGS, SECTIONS: S, PARTS, HUB_CHAPTER, PART_ROWS, TREES: { MAIN, SHARED, VIS_REPO, LOGIN_REPO, FEATURE_REPO, DATA_REPO, SERVER } };
 })();
