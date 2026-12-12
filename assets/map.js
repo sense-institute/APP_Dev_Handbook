@@ -148,6 +148,8 @@
 
   HB.MAP = {
     GROUPS, EXTRA, SRC, OWNER, copyNote, TEAMS,
+    /* source path in main -> where it lands in every sub-repo's _shared/ */
+    SHARE_OF: HB.TREES.SHARED.c.reduce((m, k) => { (k.from || []).forEach((f) => { m[f] = { n: k.n, how: k.how }; }); return m; }, {}),
     sharedInfo: (repo) => [
       { note: L(`This _shared/ lives in ${repo}, next to its own files. Main writes it on every sync; nobody in ${repo} changes it. It is not copied back into main, which already holds the originals.`, `这个 _shared/ 放在 ${repo} 仓库里，和它自己的文件放在一起。主仓库每次同步都会重写它，${repo} 里的人不能改。它不会被复制回主仓库，因为主仓库已经有原件。`) },
       { h: L("What is inside (click to open)", "里面有什么（点击展开）") },
@@ -175,6 +177,8 @@
       team: L("I am", "我是"), teamClear: L("everyone", "全部"),
       teamOwns: L("Looks after", "负责的模块"),
       eg: L("For example", "举个例子"),
+      copied: L("copied as is", "原样复制"),
+      pushedTo: L("Also sent to every sub-repo as", "也会推送到每个子仓库："),
       type: L("Type", "类型"),
       types: { root: L("repository", "仓库"), group: L("group", "分组"), dir: L("folder", "文件夹"), file: L("file", "文件") },
       source: L("Source", "来源"), owner: L("Looked after by", "负责"), shared: L("Sent to sub-repos", "推送给子仓库"),

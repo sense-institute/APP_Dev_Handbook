@@ -15,7 +15,7 @@
   /* ---------- feature repo body (used in main and in the feature repo) ---------- */
   const featureBody = () => [
     { n: "README.md", d: L("Product description, written with the feature README outline (chapter 3.4).", "产品说明，按功能 README 的结构写（见 3.4）。") },
-    { n: "CLAUDE.md", d: L("Points Claude to README, _shared/PROJECT.md and _shared/RULES.md, then lists notes for this feature.", "让 Claude 先读 README、_shared/PROJECT.md、_shared/RULES.md，再列出这个功能的注意事项。") },
+    { n: "CLAUDE.md", d: L("Points Claude to README, _shared/README.md and _shared/RULES.md, then lists notes for this feature.", "让 Claude 先读 README、_shared/README.md、_shared/RULES.md，再列出这个功能的注意事项。") },
     { n: "feature.config.ts", d: L("Feature manifest. Main reads it and plugs the feature into the site on its own.", "功能清单。主仓库读取它，把功能自动接入网站。") },
     { n: "design/", d: L("How the feature looks, designed by the feature team. It only displays.", "功能的界面和视觉，由功能开发团队自己设计，只负责显示。"), c: [
       { n: "ui/", d: L("The feature's own parts, designed by the feature team. Data comes in from outside; a part never fetches or decides.", "功能自己的界面零件，由功能开发团队自己设计。数据由外部传入，零件自己不取数据、不做判断。") },
@@ -131,16 +131,27 @@
   };
 
   /* ---------- _shared/ ---------- */
+  /* _shared/: what main puts into every sub-repo. `from` lists the exact source paths in main;
+     `how` is "copy" (copied as is) or a short note on what the script does. */
   const SHARED = { n: "_shared/", d: L("Pushed by main into every sub-repo. Read-only; overwritten on each sync.", "由主仓库推送到每个子仓库，只读，每次同步都会被覆盖。"), c: [
-    { n: "PROJECT.md", d: L("From main's README.md: intro, repo map, roles, how to contribute. To understand the whole project.", "来自主仓库的 README.md：项目介绍、仓库地图、角色总览、怎么参与。用来了解整个项目。") },
-    { n: "RULES.md", d: L("From main's RULES.md. The rules every team follows.", "来自主仓库的 RULES.md，所有团队必须遵守。") },
-    { n: "FEATURES.md", d: L("The first paragraph of every feature README, with its team. Shows the whole picture and avoids duplicate work.", "每个功能 README 的第一段和负责团队。了解全貌，避免重复开发。") },
-    { n: "sitemap.md", d: L("From vis/sitemap.ts: pages, slots, and which feature sits where.", "来自 vis/sitemap.ts：有哪些页面、哪些板块位置、每个位置放哪个功能。") },
-    { n: "data-core.md", d: L("From the data repo's tables.md and login's tables: which core tables exist and their columns.", "来自数据仓库的 tables.md 和 login 的表说明：有哪些核心表、每张表有哪些栏位。") },
-    { n: "api-public.md", d: L("From docs/api.md, without key details: endpoints you may call and who may call them.", "来自 docs/api.md，去掉密钥相关部分：可以调用的接口和谁能调用。") },
-    { n: "vis/", d: L("From vis/: the page layouts and slot names, so a team knows where its feature sits.", "来自 vis/：页面布局和板块位置名，让团队知道自己的功能放在哪里。") },
-    { n: "login/", d: L("From login's roles.ts and mock/: role definitions, mock sign-in, fake users.", "来自 login 的 roles.ts 和 mock/：角色定义、模拟登录、假用户。") },
-    { n: "core-mock/", d: L("From the data repo's mock/ and login's data/mock/: fake core data for standalone runs and tests.", "来自数据仓库的 mock/ 和 login 的 data/mock/：独立运行和测试时用的核心假数据。") },
+    { n: "README.md", from: ["README.md"], how: "copy",
+      d: L("The project's front page: what the app is, which repos exist, who looks after what, how to start.", "项目首页说明：这个 App 是什么、有哪些仓库、谁负责什么、怎么开始。") },
+    { n: "RULES.md", from: ["RULES.md"], how: "copy",
+      d: L("The rules everyone follows.", "所有人都要遵守的规则。") },
+    { n: "FEATURES.md", from: ["<feature-a>/README.md"], how: L("script: the first paragraph of every feature's README, with its developer", "脚本：取每个功能 README 的第一段和负责人，合成一页"),
+      d: L("One short paragraph per feature, so everyone sees what already exists and nobody builds the same thing twice.", "每个功能一小段介绍，让大家知道已经有哪些功能，避免重复开发。") },
+    { n: "sitemap.md", from: ["vis/sitemap.ts"], how: L("script: the code turned into a readable list", "脚本：把代码转成可读的清单"),
+      d: L("Which pages exist, which slots each has, which feature sits in each slot.", "有哪些页面、每页有哪些空位、每个空位放哪个功能。") },
+    { n: "page-layouts/", from: ["vis/page-layouts/"], how: "copy",
+      d: L("The page sketches with their slot names, so a feature developer sees exactly where their screens go.", "各页面的版面和空位名，让功能开发清楚自己的画面放在哪里。") },
+    { n: "api-public.md", from: ["docs/api.md"], how: L("script: anything about keys removed", "脚本：去掉所有和密钥有关的内容"),
+      d: L("Endpoints you may call, and who may call them.", "可以调用的接口，以及谁能调用。") },
+    { n: "data-core.md", from: ["data/tables.md", "login/data/tables.md"], how: L("script: the two merged into one page", "脚本：两份合并成一页"),
+      d: L("Notes on every table more than one part of the app reads: the shared tables and the user tables.", "所有共用表和用户表的说明：有哪些表、每张表有哪些列。") },
+    { n: "core-mock/", from: ["data/mock/", "login/data/mock/"], how: "copy",
+      d: L("Fake data for the shared tables and the user tables, for development and tests.", "共用表和用户表的假数据，开发和测试时用。") },
+    { n: "login/", from: ["login/function/roles.ts", "login/mock/"], how: "copy",
+      d: L("The list of roles and the pretend sign-in, so every repo can run on its own as any fake user.", "角色清单和模拟登录，让每个仓库都能以任意假用户的身份独立运行。") },
   ] };
 
   const repoExtras = {

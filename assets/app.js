@@ -1016,19 +1016,20 @@
   /* ---------- _shared/ contents as cards that open for detail ---------- */
   function sharedCards() {
     const root = decorate(HB.TREES.SHARED, null, null);
+    const U = HB.MAP ? HB.MAP.UI : null;
     const box = el("div", { class: "shcards" });
     (root.c || []).forEach((k) => {
-      const d = t(k.d);
-      const cut = d.search(/[:：]/);
-      const src = cut > 0 ? d.slice(0, cut) : "";
-      const body = cut > 0 ? d.slice(cut + 1).trim() : d;
+      const from = (k.from || []).map((f) => `<code>&lt;app&gt;-main/${esc(f)}</code>`).join(" + ");
+      const how = k.how === "copy" ? t(U ? U.copied : L0("copied as is", "原样复制")) : k.how ? t(k.how) : "";
       const card = el("details", { class: "shcard" });
-      card.innerHTML = `<summary><span class="shn">${esc(t(k.n))}</span>${src ? `<span class="shs">${md(src)}</span>` : ""}<span class="shx" aria-hidden="true"></span></summary>` +
-        `<div class="shb"><p>${md(body)}</p><p class="shro">${esc(t(HB.UI.sharedOpen))}</p></div>`;
+      card.innerHTML = `<summary><span class="shn">_shared/${esc(t(k.n))}</span>` +
+        (from ? `<span class="shs">← ${from}<br><em>${esc(how)}</em></span>` : "") + `<span class="shx" aria-hidden="true"></span></summary>` +
+        `<div class="shb"><p>${md(t(k.d))}</p><p class="shro">${esc(t(HB.UI.sharedOpen))}</p></div>`;
       box.appendChild(card);
     });
     return box;
   }
+
 
   const FIGS = { release: figRelease, tree: () => figTree("full"), map: figMap, flow: figFlow, switch: figSwitch, pipe: figPipe };
 
@@ -1312,9 +1313,11 @@
       panel.innerHTML = `<p class="mp-path">${esc(data.path)}</p>${pin}` +
         `<h2 style="--ink:${src.ink}">${esc(data.name)}</h2>` +
         `<div class="mp-chips">` + chip(U.type, t(U.types[data.type || "file"])) + chip(U.source, t(src.tag), `--ink:${src.ink}`) + chip(U.owner, t(M.OWNER[data.owner])) +
-        (data.sh ? chip(U.shared, t(U.sh[data.sh])) : "") + `</div>` +
+        `</div>` +
         `<p class="mp-desc">${md(t(ex ? ex.say : data.d))}</p>` +
         (ex && ex.eg ? `<div class="mp-eg"><b>${esc(t(U.eg))}</b><p>${md(t(ex.eg))}</p></div>` : "");
+      const to = M.SHARE_OF[data.path.replace(/^<app>-main\//, "")];
+      if (to) panel.insertAdjacentHTML("beforeend", `<p class="mp-pushed">→ ${esc(t(U.pushedTo))} <code>_shared/${esc(to.n)}</code> · ${esc(to.how === "copy" ? t(U.copied) : t(to.how))}</p>`);
       if (data.copy && data.kind !== "item") panel.appendChild(block(M.copyNote(data.src)));
       else if (data.copy) panel.insertAdjacentHTML("beforeend", `<p class="mp-copyline" style="--ink:${src.ink}">⇠ ${esc(t(U.noteCopy))}</p>`);
       (data.info || []).forEach((b) => { if (b) panel.appendChild(block(b)); });
