@@ -45,7 +45,7 @@
     { n: "page-layouts/", d: L("Each page's slot layout: position and size of every slot, left empty for a feature to fill.", "每个页面的板块布局：定好每个板块的位置和大小，留出空位给功能来填。") },
     { n: "assets/", d: L("Logo, icons, illustrations and font files.", "Logo、图标、插画、字体文件。") },
     { n: "preview/", d: L("One page that shows the frame, every page layout and its slots.", "外框预览页：一页列出外框、所有页面布局和板块位置。") },
-    { n: "tests/smoke/", d: L("Smoke tests: every part renders and no part name has changed.", "冒烟测试：零件能正常显示，零件名没有被改掉。") },
+    { n: "tests/smoke/", d: L("Smoke tests: the site frame and every page layout render.", "冒烟测试：外框和每个页面布局都能正常显示。") },
   ];
 
   const loginBody = () => [
@@ -124,7 +124,7 @@
           { n: "check.yml", src: "main", d: L("Build check plus the smoke tests of vis, login and every feature.", "编译检查，加上 vis、login 和所有功能的冒烟测试。") },
           { n: "notify.yml", src: "main", d: L("A test fails → open an Issue in the sub-repo at fault.", "测试失败 → 在出问题的子仓库里自动开 Issue。") },
           { n: "deploy-staging.yml", src: "main", d: L("dev updated → deploy staging and apply new table changes to its copy of the database.", "dev 更新 → 部署测试站，并把新的表结构变更执行在测试站的数据库副本上。") },
-          { n: "deploy-prod.yml", src: "main", d: L("main updated → owner approves → deploy production.", "main 更新 → 负责人批准 → 部署主站。") },
+          { n: "deploy-prod.yml", src: "main", d: L("Every Friday on a schedule → deploy production.", "每周五定时 → 部署主站。") },
         ] },
       ] },
     ],
@@ -204,8 +204,8 @@
     title: L("APP Development Handbook", "App 多仓库协作开发手册"),
     kicker: L("SENSE INSTITUTE · MULTI-REPO TEMPLATE", "SENSE INSTITUTE · 多仓库协作模板"),
     lede: L(
-      "One app, built by several teams. A main repo assembles everything and ships it; the visual layer, login and every feature are each built by one team in its own repo. This is a general template for any web app. Growplora is the worked example at the end.",
-      "一个 App，由多个团队共同开发：主仓库汇总所有内容并负责上线，视觉、登录和每个功能各由一个团队在自己的仓库里开发。本手册是通用模板，任何网页应用都可以套用；最后一节以 Growplora 为例检验。"
+      "One app, built by several teams. A main repo assembles everything and ships it; the visual layer, login and every feature are each built by one team in its own repo. This is a general template for any web app; below is everything in the main repo.",
+      "一个 App，由多个团队共同开发：主仓库汇总所有内容并负责上线，视觉、登录和每个功能各由一个团队在自己的仓库里开发。本手册是通用模板，任何网页应用都可以套用；下面就是主仓库里的全部内容。"
     ),
     placeholders: L("<app> stands for the project name, <feature-a> for a feature name.", "<app> 代表项目名，<feature-a> 等代表功能名。"),
     contents: L("CONTENTS", "目录"),

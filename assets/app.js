@@ -1212,6 +1212,130 @@
     window.scrollTo(0, 0);
   }
 
+  /* ---------- single page: the main repo tree with an explanation panel ---------- */
+  const CH_REF = [/\s*\((?:see )?(?:chapter|Chapter|ch\.) ?[\dA]+(?:\.\d+)?(?:[–-][\d.]+)?\)/g, /\s*（见\s*[\dA]+(?:\.\d+)?(?:[–-][\d.]+)?）/g, /（[\dA]\.\d）/g];
+  function scrub(node) {
+    const w = document.createTreeWalker(node, NodeFilter.SHOW_TEXT);
+    const list = [];
+    while (w.nextNode()) list.push(w.currentNode);
+    list.forEach((n) => { let s = n.nodeValue; CH_REF.forEach((r) => { s = s.replace(r, ""); }); if (s !== n.nodeValue) n.nodeValue = s; });
+  }
+  const shortNote = (d) => {
+    const s = t(d).replace(/\*\*|`/g, "");
+    let f = s.split(/(?<=\.)\s+|(?<=。)/)[0].replace(/[.。]$/, "");
+    CH_REF.forEach((r) => { f = f.replace(r, ""); });
+    const cut = LANG === "zh" ? 30 : 62;
+    return f.length > cut ? f.slice(0, cut - 1) + "…" : f;
+  };
+
+  let mapPin = null;
+  function renderMap() {
+    const M = HB.MAP, U = M.UI;
+    const app = $("#app");
+    app.className = "map";
+    app.innerHTML = `
+      <header class="mp-head">
+        <p class="kicker">${esc(t(U.kicker))}</p>
+        <h1>${esc(t(HB.UI.title))}</h1>
+        <p class="mp-lede">${md(t(HB.UI.lede))}</p>
+      </header>
+      <div class="mp-grid">
+        <aside class="mp-panel"><div class="mp-panel-in" aria-live="polite"></div></aside>
+        <div class="mp-tree-wrap"><p class="mp-hint">${esc(t(U.hint))}</p><div class="mp-tree" role="tree"></div></div>
+      </div>`;
+    const panel = $(".mp-panel-in", app), tree = $(".mp-tree", app);
+    const rows = [];
+    const addRow = (glyph, label, data, cls) => {
+      const r = el("div", { class: "mp-row " + (cls || ""), tabindex: data ? 0 : null, role: data ? "treeitem" : null, style: data ? `--ink:${M.SRC[data.src].ink}` : null });
+      r.innerHTML = `<span class="mp-gn"><span class="mp-g">${esc(glyph)}</span><span class="mp-n">${label}</span></span>` + (data && data.note ? `<span class="mp-d">${esc(data.note)}</span>` : "");
+      r._data = data;
+      tree.appendChild(r);
+      if (data) rows.push(r);
+      return r;
+    };
+    /* root */
+    addRow("", `<b>${esc(M.root.n)}</b>`, { kind: "root", name: M.root.n, path: M.root.n, d: M.root.d, src: "main", owner: "owner", info: M.root.info, note: shortNote(M.root.d) }, "root");
+    const G = M.GROUPS;
+    const walk = (items, prefix, gid, rel, g, lastAll) => {
+      items.forEach((k, i) => {
+        const last = i === items.length - 1 && lastAll;
+        const name = t(k.n);
+        const path = rel + name;
+        const data = { kind: "item", name, path: "<app>-main/" + (g.folder || "") + path, d: k.d, src: g.src, owner: g.owner, sh: k.sh, copy: !!M.SRC[g.src].copy,
+          info: M.EXTRA[gid + "/" + path] || [], note: shortNote(k.d), group: g };
+        addRow(prefix + (last ? "└── " : "├── "), esc(name), data, (k.c && k.c.length) || /\/$/.test(name) ? "dir" : "file");
+        if (k.c && k.c.length) walk(k.c, prefix + (last ? "    " : "│   "), gid, path, g, true);
+      });
+    };
+    G.forEach((g, gi) => {
+      const lastGroup = gi === G.length - 1;
+      addRow("│", "", null, "gap");
+      const gdata = { kind: "group", name: t(g.title), path: "<app>-main/" + (g.folder || ""), d: g.d, src: g.src, owner: g.owner, info: g.info, group: g, note: t(M.SRC[g.src].tag), copy: !!M.SRC[g.src].copy };
+      addRow("│   ", `<span class="mp-gid">── ${g.id}</span> ${esc(t(g.title))} <span class="mp-rule"></span>`, gdata, "ghead");
+      if (g.folder) {
+        addRow(lastGroup ? "└── " : "├── ", `<b>${esc(g.folder)}</b>`, Object.assign({}, gdata, { kind: "folder", name: g.folder, note: shortNote(g.d) }), "dir top");
+        walk(g.items, lastGroup ? "    " : "│   ", g.id, "", g, true);
+      } else {
+        walk(g.items, "", g.id, "", g, lastGroup);
+      }
+    });
+
+    /* panel */
+    const chip = (label, value, style) => `<span class="mp-chip"${style ? ` style="${style}"` : ""}><i>${esc(t(label))}</i>${esc(value)}</span>`;
+    function show(data) {
+      panel.innerHTML = "";
+      panel.classList.remove("in"); void panel.offsetWidth; panel.classList.add("in");
+      if (!data) {
+        panel.innerHTML = `<p class="mp-path">${esc(t(U.kicker))}</p><h2>${esc(t(HB.UI.title))}</h2>`;
+        M.idle.blocks.forEach((b) => panel.appendChild(b.legendMap ? legendMap() : block(b)));
+        scrub(panel);
+        return;
+      }
+      const src = M.SRC[data.src];
+      const pin = mapPin && mapPin._data === data ? `<button type="button" class="mp-unpin">${esc(t(U.pinned))} · ${esc(t(U.clear))} ✕</button>` : "";
+      panel.innerHTML = `<p class="mp-path">${esc(data.path)}</p>${pin}` +
+        `<h2 style="--ink:${src.ink}">${esc(data.name)}</h2>` +
+        `<div class="mp-chips">` + chip(U.source, t(src.tag), `--ink:${src.ink}`) + chip(U.owner, t(M.OWNER[data.owner])) +
+        (data.sh ? chip(U.shared, t(U.sh[data.sh])) : "") + `</div>` +
+        `<p class="mp-desc">${md(t(data.d))}</p>`;
+      if (data.copy && data.kind !== "item") panel.appendChild(block(M.copyNote(data.src)));
+      else if (data.copy) panel.insertAdjacentHTML("beforeend", `<p class="mp-copyline" style="--ink:${src.ink}">⇠ ${esc(t(U.noteCopy))}</p>`);
+      (data.info || []).forEach((b) => { if (b) panel.appendChild(block(b)); });
+      scrub(panel);
+    }
+    function legendMap() {
+      const box = el("div", { class: "mp-legend" });
+      box.innerHTML = Object.keys(M.SRC).map((k) => `<span style="--ink:${M.SRC[k].ink}"><i></i>${esc(t(M.SRC[k].tag))}</span>`).join("");
+      return box;
+    }
+    const current = () => (mapPin ? mapPin._data : null);
+    const mark = (r) => rows.forEach((x) => x.classList.toggle("on", x === r));
+    rows.forEach((r) => {
+      r.addEventListener("mouseenter", () => { if (!mapPin) { mark(r); show(r._data); } });
+      r.addEventListener("focus", () => { if (!mapPin) { mark(r); show(r._data); } });
+      r.addEventListener("click", () => {
+        if (mapPin === r) { mapPin = null; r.classList.remove("pin"); show(r._data); return; }
+        if (mapPin) mapPin.classList.remove("pin");
+        mapPin = r; r.classList.add("pin"); mark(r); show(r._data);
+      });
+      r.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); r.click(); } });
+    });
+    tree.addEventListener("mouseleave", () => { if (!mapPin) { mark(null); show(null); } });
+    panel.addEventListener("click", (e) => { if (e.target.closest(".mp-unpin")) { mapPin.classList.remove("pin"); mapPin = null; mark(null); show(null); } });
+    if (!renderMap._esc) {
+      renderMap._esc = true;
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape" && mapPin) { mapPin.classList.remove("pin"); mapPin = null; document.querySelectorAll(".mp-row.on").forEach((x) => x.classList.remove("on")); renderMap._show(null); } });
+    }
+    renderMap._show = show;
+    /* keep a pin across a language switch */
+    if (mapPin) {
+      const p = mapPin._data.path, k = mapPin._data.kind;
+      mapPin = rows.find((r) => r._data.path === p && r._data.kind === k) || null;
+      if (mapPin) { mapPin.classList.add("pin"); mark(mapPin); }
+    }
+    show(current());
+  }
+
   function route() {
     const h = location.hash.replace(/^#\/?/, "");
     const [id, rowId] = h.split("/");
@@ -1220,12 +1344,9 @@
     $("#bar-title").textContent = t(HB.UI.title);
     $("#foot-l").textContent = HB.UI.licenseText + " · " + t(HB.UI.title);
     $("#foot-r").textContent = t(HB.UI.top);
-    if (!id) { document.title = t(HB.UI.title) + " · Sense Institute"; renderCover(); window.scrollTo(0, 0); }
-    else {
-      const c = chapterById(id);
-      document.title = (c ? c.id + " " + t(c.title) + " · " : "") + t(HB.UI.title);
-      renderChapter(id, rowId);
-    }
+    /* one page: every old chapter link lands on the map */
+    document.title = t(HB.UI.title) + " · Sense Institute";
+    renderMap();
   }
 
   function setLang(l) {
