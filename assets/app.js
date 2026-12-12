@@ -1254,6 +1254,7 @@
       r.innerHTML = `<span class="mp-g">${esc(glyph)}</span><span class="mp-n">${label}</span>`;
       r._data = data;
       r._gid = curGid;
+      if (data) data.type = /\broot\b/.test(cls || "") ? "root" : /\bghead\b/.test(cls || "") ? "group" : /\bdir\b/.test(cls || "") ? "dir" : "file";
       tree.appendChild(r);
       if (data) rows.push(r);
       return r;
@@ -1301,7 +1302,7 @@
       const pin = mapPin && mapPin._data === data ? `<button type="button" class="mp-unpin">${esc(t(U.pinned))} · ${esc(t(U.clear))} ✕</button>` : "";
       panel.innerHTML = `<p class="mp-path">${esc(data.path)}</p>${pin}` +
         `<h2 style="--ink:${src.ink}">${esc(data.name)}</h2>` +
-        `<div class="mp-chips">` + chip(U.source, t(src.tag), `--ink:${src.ink}`) + chip(U.owner, t(M.OWNER[data.owner])) +
+        `<div class="mp-chips">` + chip(U.type, t(U.types[data.type || "file"])) + chip(U.source, t(src.tag), `--ink:${src.ink}`) + chip(U.owner, t(M.OWNER[data.owner])) +
         (data.sh ? chip(U.shared, t(U.sh[data.sh])) : "") + `</div>` +
         `<p class="mp-desc">${md(t(data.d))}</p>`;
       if (data.copy && data.kind !== "item") panel.appendChild(block(M.copyNote(data.src)));

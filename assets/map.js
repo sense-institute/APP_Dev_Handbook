@@ -171,6 +171,8 @@
       hint: L("Point at a line to explain it · click to pin · Esc to clear", "指向任意一行查看说明 · 点击固定 · Esc 取消"),
       team: L("I am", "我是"), teamClear: L("everyone", "全部"),
       teamOwns: L("Looks after", "负责的模块"),
+      type: L("Type", "类型"),
+      types: { root: L("repository", "仓库"), group: L("group", "分组"), dir: L("folder", "文件夹"), file: L("file", "文件") },
       source: L("Source", "来源"), owner: L("Looked after by", "负责"), shared: L("Sent to sub-repos", "推送给子仓库"),
       sh: { yes: L("yes", "共享"), partial: L("partly", "部分共享"), no: L("no", "不共享") },
       pinned: L("PINNED", "已固定"), clear: L("clear", "取消"),

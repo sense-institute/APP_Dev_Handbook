@@ -754,3 +754,13 @@ body.is-map .wrap { height: calc(100vh - var(--barh, 57px)); display: flex; flex
   .mp-tree-wrap { border-left: 0; padding-left: 0; overflow: visible; }
 }
 .mp-tree.teamed .mp-row:hover, .mp-tree.teamed .mp-row.on, .mp-tree.teamed .mp-row.pin { opacity: 1; }
+/* names in one color: the panel says whether a line is a folder or a file */
+.mp-row .mp-n, .mp-row.dir .mp-n, .mp-row.ghead .mp-n, .mp-gid, .mp-row.top .mp-n b { color: var(--text); }
+.mp-row.ghead .mp-n, .mp-row.ghead .mp-gid { color: var(--strong); }
+.mp-row.root .mp-n b, .mp-row.top .mp-n b { color: var(--strong); font-weight: 400; }
+.mp-row:hover .mp-n, .mp-row.on .mp-n, .mp-row.pin .mp-n { color: var(--strong); }
+.mp-row:hover, .mp-row:focus-visible, .mp-row.on { background: rgba(255, 255, 255, .06); }
+.mp-row.pin { box-shadow: inset 2px 0 0 var(--hi); background: rgba(255, 255, 255, .09); }
+.mp-tree.teamed .mp-row.team-on.ghead { background: rgba(255, 255, 255, .05); }
+.mp-panel .mp-chip { color: var(--text); }
+.mp-copyline { color: var(--muted); }
