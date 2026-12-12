@@ -12,13 +12,13 @@ A bilingual (English / 中文) handbook for building one app with a main repo an
 | --- | --- |
 | `index.html` | The page shell |
 | `assets/content.js` | All text, in English and Chinese, plus the folder trees |
-| `assets/app.js` | Rendering, the five interactive figures, the language switch |
+| `assets/app.js` | Rendering, the cover structure map, the interactive figures and the anatomy (exploded-view) figures, the language switch |
 | `assets/style.css` | Dark plate style |
 | `.nojekyll` | Tells GitHub Pages to serve the files as they are |
 
 No build step and no dependencies. Open `index.html` in a browser to read it locally.
 
-The site opens on a cover (title, author, license, a layered table of contents and a hierarchy map). Each chapter is its own page at `#/<chapter>`, for example `#/2.4`. Chapters are grouped into Parts in `HB.PARTS` at the end of `assets/content.js`.
+The site opens on a cover (title, author, license, a layered table of contents and a structure map of the handbook). Every repo chapter (2.1–2.6, 3.1–3.4) opens its folder tree with an animated anatomy figure. Each chapter is its own page at `#/<chapter>`, for example `#/2.4`. Chapters are grouped into Parts in `HB.PARTS` at the end of `assets/content.js`.
 
 To change any text, edit `assets/content.js`: every string is written as `L("English", "中文")`.
 

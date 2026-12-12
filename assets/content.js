@@ -586,6 +586,35 @@
   UI.items = L("items", "项");
   UI.contentsLong = L("Contents", "目录");
 
+  /* cover structure map */
+  UI.coverMap = {
+    title: L("STRUCTURE", "结构"),
+    hint: L("HOVER A PART · CLICK TO OPEN", "悬停查看 · 点击进入"),
+    idle: L("The handbook in one view: what the repos are, the main repo, the team repos, how everyone works together, and the appendix.", "手册全貌：仓库介绍、主仓库、各团队的子仓库、如何协作，以及附录。"),
+    overview: { t: L("Repo overview", "仓库介绍"), s: L("how the repos connect · environments", "仓库之间的关系 · 运行环境"), d: L("Start here: one main repo, several team repos, and the staging and production sites.", "从这里开始：一个主仓库、多个团队仓库，以及测试站和主站。") },
+    main: { t: "<app>-main", s: L("main repo · assembles and ships", "主仓库 · 汇总并上线"), d: L("The only complete project. It pulls every sub-repo, holds keys and core data, and deploys.", "唯一完整的项目：拉取所有子仓库，保管密钥和核心数据，负责部署。") },
+    subs: L("Sub-repos · one team each", "子仓库 · 各由一个团队负责"),
+    own: L("Inside main", "主仓库自有"),
+    vis: { t: "vis", s: L("visual repo", "视觉仓库"), d: L("Visual repo: site map, page layouts, colors, type and shared UI parts.", "视觉仓库：页面地图、页面布局、配色字体、通用零件。") },
+    login: { t: "login", s: L("login repo", "登录仓库"), d: L("Login repo: sign-in, sessions, roles, user profiles and access rules.", "登录仓库：登录注册、会话、角色、用户资料、访问规则。") },
+    feature: { t: "feature", s: L("feature repos", "功能仓库"), d: L("Feature repos: one team, one standalone product, all with the same structure.", "功能仓库：一个团队一个独立产品，结构完全相同。") },
+    data: { t: "data", s: L("core data", "核心数据"), d: L("Core tables every feature reads, and the bridge to the real database.", "所有功能都要读的核心表，以及连接真实数据库的适配器。") },
+    release: { t: "release", s: L("deploy · monitor", "上线 · 监控"), d: L("Sync, automatic checks, deploy to staging and production, and monitoring.", "同步、自动检查、部署到测试站和主站，以及监控。") },
+    collab: { t: L("Working together", "如何协作"), s: L("rules · daily flow · weekly tasks", "规则 · 日常开发 · 每周任务"), d: L("The rules every team follows and the routine that takes a change from an Issue to production.", "所有团队遵守的规则，以及一个改动从 Issue 到主站的固定流程。") },
+    appendix: { t: L("Appendix", "附录"), s: L("glossary · worked example", "术语表 · 示例"), d: L("Terms, and a check of the template against Growplora.", "术语表，以及用 Growplora 检验模板。") },
+  };
+
+  /* anatomy (exploded view) figures */
+  UI.anat = {
+    fig: L("ANATOMY", "结构拆解"),
+    hint: L("HOVER A LAYER · CLICK TO FIND IT BELOW", "悬停查看 · 点击跳到下方"),
+    idle: L("Each layer is one item at the top of this folder; the blocks on a layer are what it holds. Thick layers are folders, thin layers are files.", "每一层是这个文件夹里的一个顶层项目，层上的小方块是它里面的内容。厚层是文件夹，薄层是文件。"),
+    explode: L("Exploded", "拆开"),
+    assemble: L("Assembled", "合起"),
+    replay: L("Replay", "重播"),
+    items: L("items", "项"),
+  };
+
   const ALL = ["owner", "vis", "login", "feature"];
   const PARTS = [
     { id: "1", title: L("Overview", "总览"), intro: L("The system in one view: one main repo, several team repos, two environments.", "整个系统的全貌：一个主仓库、多个团队仓库、两个运行环境。"), chapters: [
