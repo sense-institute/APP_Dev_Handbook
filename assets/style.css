@@ -771,3 +771,31 @@ html[lang="zh-CN"] .mp-eg b { font-family: var(--sans); font-size: 12.5px; lette
 .mp-pushed { margin: 0 0 14px; font-size: 13px; color: var(--text); }
 .shs code { font-size: 11.5px; }
 .shs em { font-style: normal; color: var(--muted); font-size: 12px; }
+/* flow diagram in the idle panel: one color */
+.mp-flow { margin: 8px 0 18px; }
+.mp-flow svg { display: block; width: 100%; max-width: 760px; height: auto; }
+.mp-flow text { font-family: var(--mono); }
+.mp-flow .zh { font-family: var(--sans); }
+.mf-node rect { fill: var(--page); stroke: var(--lo); stroke-width: 1.2; }
+.mf-node.main rect { stroke: var(--hi); stroke-width: 1.6; }
+.mf-node.prod rect { stroke: var(--hi); }
+.mf-t { fill: var(--strong); font-size: 14px; font-weight: 600; text-anchor: middle; }
+.mf-s { fill: var(--muted); font-size: 12px; text-anchor: middle; }
+.mf-k { fill: var(--muted); font-size: 12px; }
+.mf-v { fill: var(--text); font-size: 12.5px; }
+.mf-l { fill: var(--muted); font-size: 12px; }
+.mf-l.up { fill: var(--text); }
+.mf-up { fill: none; stroke: var(--hi); stroke-width: 1.4; }
+.mf-down { fill: none; stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 4 4; }
+.mf-dot { fill: var(--strong); }
+.mp-route { margin: 4px 0 18px; }
+.mp-route svg { display: block; width: 100%; max-width: 760px; height: auto; }
+.mp-route text { font-family: var(--mono); }
+.mp-route .zh { font-family: var(--sans); }
+.mr-node rect { fill: var(--page); stroke: var(--lo); stroke-width: 1.2; transition: stroke .3s var(--ease), fill .3s var(--ease); }
+.mr-node.auto rect { stroke-dasharray: 5 4; }
+.mr-node.on rect { stroke: var(--strong); stroke-width: 1.8; fill: rgba(255, 255, 255, .05); }
+.mr-n { fill: var(--muted); font-size: 11px; }
+.mr-w { fill: var(--muted); font-size: 11px; text-anchor: end; }
+.mr-t { fill: var(--text); font-size: 14px; font-weight: 600; text-anchor: middle; }
+.mr-node.on .mr-t { fill: var(--strong); }

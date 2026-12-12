@@ -18,7 +18,9 @@
   const routeBlocks = [
     { h: L("From a change to production", "从改动到上线") },
     { ol: route },
+    { routeFlow: true },
   ];
+  const ROUTE_WHO = { dev: L("developer", "开发者"), auto: L("automatic", "自动"), sched: L("every Friday", "每周五") };
 
   const SRC = {
     main: { ink: "var(--accent)", tag: L("main's own", "主仓库自有") },
@@ -148,7 +150,28 @@
     ].concat(routeBlocks) },
   ];
 
+  /* the flow diagram in the idle panel */
+  const FLOW = {
+    title: L("Where each part comes from", "每一部分从哪里来"),
+    subs: [
+      { repo: "<app>-vis", who: L("web developer", "网页开发") },
+      { repo: "<app>-login", who: L("login developer", "登录开发") },
+      { repo: "<app>-data", who: L("login developer", "登录开发") },
+      { repo: "<app>-feature-x", who: L("feature developer", "功能开发") },
+    ],
+    upLabel: L("copied into main automatically", "自动复制到主仓库"),
+    downLabel: L("main sends _shared/ back (read-only)", "主仓库推送 _shared/（只读）"),
+    mainWho: L("main repo · project manager", "主仓库 · 项目负责人"),
+    copied: L("Copied in", "复制进来的"), copiedList: L("siteframe_vis/  login/  data/  <feature-a>/", "siteframe_vis/  login/  data/  <feature-a>/"),
+    own: L("Main's own", "主仓库自己的"), ownList: L("Main_docs · external services & database · auto_workflow", "Main_docs · 外部服务与数据库 · auto_workflow"),
+    gen: L("Written by script", "脚本自动生成"), genList: L("app/ (from siteframe_vis + every feature)", "app/（根据 siteframe_vis 和各功能生成）"),
+    staging: L("Staging", "测试站"), stagingWhen: L("updates on every change", "每次改动自动更新"),
+    prod: L("Production", "主站"), prodWhen: L("updates every Friday", "每周五定时更新"),
+    checkLabel: L("check, then email", "检查后发邮件"),
+  };
+
   HB.MAP = {
+    FLOW, ROUTE_WHO,
     GROUPS, EXTRA, SRC, OWNER, copyNote, TEAMS,
     /* source path in main -> where it lands in every sub-repo's _shared/ */
     SHARE_OF: HB.TREES.SHARED.c.reduce((m, k) => { (k.from || []).forEach((f) => { m[f] = { n: k.n, how: k.how }; }); return m; }, {}),

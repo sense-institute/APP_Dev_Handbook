@@ -1074,6 +1074,7 @@
       return folderTree(root, { prefix: pre, openDepth: b.tree === "SERVER" || b.tree === "SHARED" ? 9 : 1 });
     }
     if (b.shared) return sharedCards();
+    if (b.routeFlow) return routeFlow();
     if (b.legend) {
       const Lg = el("div", { class: "legend" });
       Lg.innerHTML = `<div class="lk">${esc(t(HB.UI.legendSource))}</div><div class="row">${["main", "vis", "login", "feature", "data", "gen"].map(tagHTML).join("")}</div>` +
@@ -1213,6 +1214,130 @@
     window.scrollTo(0, 0);
   }
 
+  /* ---------- the six steps from a change to production, as a small looping diagram ---------- */
+  function routeFlow() {
+    const F = HB.FIGS.release, A = HB.MAP.ROUTE_WHO;
+    const wrap = el("figure", { class: "mp-route" });
+    const svg = S("svg", { viewBox: "0 0 760 250", role: "img", "aria-label": t(F.title) });
+    const defs = S("defs");
+    const m = S("marker", { id: "mr-a", viewBox: "0 0 10 10", refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: "auto-start-reverse" });
+    m.appendChild(S("path", { d: "M0 1L9 5L0 9", fill: "none", stroke: "var(--hi)", "stroke-width": 1.4 }));
+    defs.appendChild(m); svg.appendChild(defs);
+    const W = 200, H = 66, pos = [[20, 14], [280, 14], [540, 14], [540, 170], [280, 170], [20, 170]];
+    ["M222 47H278", "M482 47H538", "M640 82V168", "M538 203H482", "M278 203H222"].forEach((d) =>
+      svg.appendChild(S("path", { class: "mf-up", d, "marker-end": "url(#mr-a)" })));
+    const nodes = F.steps.map((st, i) => {
+      const [x, y] = pos[i];
+      const g = S("g", { class: "mr-node" + (st.a === "auto" ? " auto" : "") });
+      g.appendChild(S("rect", { x, y, width: W, height: H, rx: 6 }));
+      g.appendChild(S("text", { class: "mr-n", x: x + 12, y: y + 18 }, "0" + (i + 1)));
+      g.appendChild(S("text", { class: txtCls("mr-w"), x: x + W - 12, y: y + 18 }, t(A[st.a])));
+      g.appendChild(S("text", { class: txtCls("mr-t"), x: x + W / 2, y: y + 44 }, t(st.t)));
+      svg.appendChild(g);
+      return g;
+    });
+    const track = "M120 14H380H640V170H380H120";
+    const dot = S("circle", { class: "mf-dot", r: 4.5 });
+    svg.appendChild(dot);
+    wrap.appendChild(svg);
+    const travel = S("path", { d: track, fill: "none", stroke: "none" });
+    svg.appendChild(travel);
+    const stops = [0, 260, 520, 676, 936, 1196];
+    const place = (len) => { const p = travel.getPointAtLength(len); dot.setAttribute("cx", p.x); dot.setAttribute("cy", p.y); };
+    const on = (k) => nodes.forEach((g, j) => g.classList.toggle("on", j === k));
+    requestAnimationFrame(() => { place(0); on(0); });
+    if (REDUCED) return wrap;
+    let i = 0, t0 = null, moving = false, seen = false;
+    requestAnimationFrame(function frame(ts) {
+      /* keep running while the diagram is on the page; stop once it has been replaced */
+      if (svg.isConnected) seen = true;
+      else if (seen) return;
+      if (t0 === null) t0 = ts;
+      const dt = ts - t0;
+      if (!moving && dt > 1300) { moving = true; t0 = ts; }
+      else if (moving) {
+        if (i === stops.length - 1) { i = 0; moving = false; t0 = ts; place(0); on(0); }
+        else {
+          const k = Math.min(1, dt / 800), e = 1 - Math.pow(1 - k, 3);
+          place(stops[i] + (stops[i + 1] - stops[i]) * e);
+          if (k >= 1) { i++; moving = false; t0 = ts; on(i); }
+        }
+      }
+      requestAnimationFrame(frame);
+    });
+    return wrap;
+  }
+
+  /* ---------- idle panel: where each part comes from, as a flow diagram ---------- */
+  function flowMap() {
+    const F = HB.MAP.FLOW;
+    const wrap = el("figure", { class: "mp-flow" });
+    const svg = S("svg", { viewBox: "0 0 760 500", role: "img", "aria-label": t(F.title) });
+    const defs = S("defs");
+    [["mf-a", "var(--hi)"], ["mf-b", "var(--muted)"]].forEach(([id, c]) => {
+      const m = S("marker", { id, viewBox: "0 0 10 10", refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: "auto-start-reverse" });
+      m.appendChild(S("path", { d: "M0 1L9 5L0 9", fill: "none", stroke: c, "stroke-width": 1.4 }));
+      defs.appendChild(m);
+    });
+    svg.appendChild(defs);
+    const box = (x, y, w, h, title, sub, cls) => {
+      const g = S("g", { class: "mf-node " + (cls || "") });
+      g.appendChild(S("rect", { x, y, width: w, height: h, rx: 6 }));
+      g.appendChild(S("text", { class: txtCls("mf-t"), x: x + w / 2, y: y + (sub ? h / 2 - 3 : h / 2 + 5) }, title));
+      if (sub) g.appendChild(S("text", { class: txtCls("mf-s"), x: x + w / 2, y: y + h / 2 + 16 }, sub));
+      svg.appendChild(g);
+      return g;
+    };
+    const label = (x, y, s, cls, anchor) => svg.appendChild(S("text", { class: txtCls("mf-l " + (cls || "")), x, y, "text-anchor": anchor || "middle" }, s));
+    /* four sub-repos */
+    const W = 168, GAP = 18, X0 = (760 - (4 * W + 3 * GAP)) / 2, TY = 10, TH = 62;
+    const subs = F.subs.map((r, i) => {
+      const x = X0 + i * (W + GAP);
+      box(x, TY, W, TH, r.repo, t(r.who));
+      return x + W / 2;
+    });
+    /* main */
+    const MX = 40, MY = 176, MW = 680, MH = 132;
+    const mg = box(MX, MY, MW, MH, "<app>-main", "", "main");
+    mg.querySelector(".mf-t").setAttribute("y", MY + 26);
+    label(MX + MW / 2, MY + 46, t(F.mainWho), "mf-s");
+    /* inside main: what it holds */
+    const rows = [[F.copied, F.copiedList], [F.own, F.ownList], [F.gen, F.genList]];
+    rows.forEach(([k, v], i) => {
+      const y = MY + 74 + i * 20;
+      label(MX + 24, y, t(k), "mf-k", "start");
+      label(MX + 190, y, t(v), "mf-v", "start");
+    });
+    /* arrows between sub-repos and main */
+    subs.forEach((cx, i) => {
+      const up = `M${cx - 14} ${MY - 2}V${TY + TH + 4}`;
+      const down = `M${cx + 14} ${TY + TH + 4}V${MY - 2}`;
+      svg.appendChild(S("path", { class: "mf-up", d: `M${cx - 14} ${TY + TH + 4}V${MY - 4}`, "marker-end": "url(#mf-a)" }));
+      svg.appendChild(S("path", { class: "mf-down", d: `M${cx + 14} ${MY - 4}V${TY + TH + 6}`, "marker-end": "url(#mf-b)" }));
+      if (!REDUCED) {
+        const dot = S("circle", { class: "mf-dot", r: 3.2 });
+        dot.appendChild(S("animateMotion", { dur: "2.4s", begin: `${i * 0.35}s`, repeatCount: "indefinite", path: `M${cx - 14} ${TY + TH + 4}V${MY - 4}` }));
+        svg.appendChild(dot);
+      }
+    });
+    /* key for the two kinds of arrow */
+    const KY = 478;
+    svg.appendChild(S("path", { class: "mf-up", d: `M60 ${KY - 4}H100`, "marker-end": "url(#mf-a)" }));
+    label(110, KY, t(F.upLabel), "mf-l up", "start");
+    svg.appendChild(S("path", { class: "mf-down", d: `M400 ${KY - 4}H440`, "marker-end": "url(#mf-b)" }));
+    label(450, KY, t(F.downLabel), "mf-l", "start");
+    /* main -> staging -> production */
+    const BY = 360, BH = 56, BW = 220;
+    const sx = 60, px = 760 - 60 - BW;
+    box(sx, BY, BW, BH, t(F.staging), t(F.stagingWhen));
+    box(px, BY, BW, BH, t(F.prod), t(F.prodWhen), "prod");
+    svg.appendChild(S("path", { class: "mf-up", d: `M${sx + BW / 2} ${MY + MH + 2}V${BY - 4}`, "marker-end": "url(#mf-a)" }));
+    svg.appendChild(S("path", { class: "mf-up", d: `M${sx + BW + 4} ${BY + BH / 2}H${px - 4}`, "marker-end": "url(#mf-a)" }));
+    label((sx + BW + px) / 2, BY + BH / 2 - 8, t(F.checkLabel), "mf-l");
+    wrap.appendChild(svg);
+    return wrap;
+  }
+
   /* ---------- single page: the main repo tree with an explanation panel ---------- */
   const CH_REF = [/\s*\((?:see )?(?:chapter|Chapter|ch\.) ?[\dA]+(?:\.\d+)?(?:[–-][\d.]+)?\)/g, /\s*（见\s*[\dA]+(?:\.\d+)?(?:[–-][\d.]+)?）/g, /（[\dA]\.\d）/g];
   function scrub(node) {
@@ -1307,7 +1432,7 @@
       panel.classList.remove("in"); void panel.offsetWidth; panel.classList.add("in");
       if (!data) {
         panel.innerHTML = `<p class="mp-path">${esc(t(U.kicker))}</p><h2>${esc(t(HB.UI.title))}</h2><p class="mp-desc">${md(t(HB.UI.lede))}</p>`;
-        M.idle.blocks.forEach((b) => panel.appendChild(b.legendMap ? legendMap() : block(b)));
+        M.idle.blocks.forEach((b) => panel.appendChild(b.legendMap ? flowMap() : block(b)));
         scrub(panel);
         return;
       }
