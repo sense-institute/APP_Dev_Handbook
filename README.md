@@ -1,5 +1,7 @@
 # APP Development Handbook · App 多仓库协作开发手册
 
+Author: Sense Institute · © 2026 Sense Institute
+
 A bilingual (English / 中文) handbook for building one app with a main repo and several team repos: repo structure, the `_shared/` folder, the data layer, project rules, workflows and monitoring. It is a general template; Growplora is the worked example.
 
 一份中英双语的手册，说明一个 App 如何由一个主仓库和多个团队仓库协作开发：仓库结构、共享文件夹、数据层、项目规则、工作流程与监控。它是通用模板，以 Growplora 为例检验。
@@ -15,6 +17,8 @@ A bilingual (English / 中文) handbook for building one app with a main repo an
 | `.nojekyll` | Tells GitHub Pages to serve the files as they are |
 
 No build step and no dependencies. Open `index.html` in a browser to read it locally.
+
+The site opens on a cover (title, author, license, a layered table of contents and a hierarchy map). Each chapter is its own page at `#/<chapter>`, for example `#/2.4`. Chapters are grouped into Parts in `HB.PARTS` at the end of `assets/content.js`.
 
 To change any text, edit `assets/content.js`: every string is written as `L("English", "中文")`.
 
