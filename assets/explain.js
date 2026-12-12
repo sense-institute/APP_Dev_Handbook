@@ -208,7 +208,7 @@
     /* group headings and the folder each group copies in */
     g00: E(L("The first files everyone reads: what the project is, its rules, and the detailed notes.", "所有人最先读的文件：项目是什么、规则是什么，以及更详细的技术文档。"),
       L("A new developer joins Growplora: they read README to see the big picture, then RULES to know what they may and may not do.", "新开发者加入 Growplora：先读 README 了解全貌，再读 RULES 知道哪些能做、哪些不能做。")),
-    g01: E(L("The site frame: which pages exist, how each page is split into slots, and the navigation bar and footer around them. The web developer builds it in <app>-vis; main gets a copy.", "网站的外框：有哪些页面、每页分成哪些空位，以及包在外面的导航栏和页脚。网页开发在 <app>-vis 里做，主仓库拿到的是复制品。"),
+    g01: E(L("The site frame: which pages exist, how each page is split into slots, and the navigation bar and footer around them. The web developer builds it in <app>-siteframe_vis; main gets a copy.", "网站的外框：有哪些页面、每页分成哪些空位，以及包在外面的导航栏和页脚。网页开发在 <app>-siteframe_vis 里做，主仓库拿到的是复制品。"),
       L("Like the floor plan of a shopping mall: siteframe_vis decides where the shops are and builds the corridors; each feature runs its own shop inside.", "就像商场的平面图：siteframe_vis 决定每家店在哪、修好走廊，每个功能在自己的店里开店。")),
     g02: E(L("Who you are and what you may do: signing in, roles, the gatekeeper, and the tables about people. The login developer builds it in <app>-login; main gets a copy.", "“你是谁、你能做什么”：登录、角色、门卫，以及和“人”有关的数据表。登录开发在 <app>-login 里做，主仓库拿到的是复制品。"),
       L("Parent Wang signs in with Google, is recognised as a parent, can sign her child up for activities, but cannot open the admin pages.", "家长小王用 Google 登录，被认出是“家长”，可以给孩子报名活动，但进不了管理后台。")),
