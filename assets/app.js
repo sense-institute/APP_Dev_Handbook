@@ -356,7 +356,7 @@
       svg.appendChild(S("defs", null, [marker("mk-flow")]));
       const W = 230, H = 66;
       const pos = [[20, 30], [345, 30], [670, 30], [670, 204], [345, 204], [20, 204]];
-      const tone = (name) => name.startsWith("design") ? "var(--g-vis)" : name.startsWith("data") ? "var(--g-data)" : "var(--g-feat)";
+      const tone = (name) => name.startsWith("data") ? "var(--g-data)" : "var(--g-feat)";
       ["M250 63H343", "M575 63H668", "M785 96V202", "M670 237H577", "M345 237H252"].forEach((d) =>
         svg.appendChild(S("path", { class: "fx-line", d, "marker-end": "url(#mk-flow)" })));
       const nodes = f.steps.map((s, i) => {
@@ -556,199 +556,278 @@
     return wrap;
   }
 
-  /* ---------- FIG: anatomy, an exploded isometric view of one folder ---------- */
+  /* ---------- FIG: anatomy, an exploded isometric stack plus a detail view of one layer ---------- */
   let anatSeq = 0;
+  const ISO = { c: 0.866, s: 0.5 };
+  const isoP = (ox, oy) => (x, y, z) => [ox + (x - y) * ISO.c, oy + (x + y) * ISO.s - z];
+  const ptsOf = (a) => a.map((q) => q[0].toFixed(1) + "," + q[1].toFixed(1)).join(" ");
+  /* an isometric box with three visible faces */
+  function isoBox(P, x, y, z, w, d, h, cls) {
+    const g = S("g", { class: cls || "" });
+    g.appendChild(S("polygon", { class: "an-f an-left", points: ptsOf([P(x, y + d, z + h), P(x + w, y + d, z + h), P(x + w, y + d, z), P(x, y + d, z)]) }));
+    g.appendChild(S("polygon", { class: "an-f an-right", points: ptsOf([P(x + w, y, z + h), P(x + w, y + d, z + h), P(x + w, y + d, z), P(x + w, y, z)]) }));
+    g.appendChild(S("polygon", { class: "an-f an-top", points: ptsOf([P(x, y, z + h), P(x + w, y, z + h), P(x + w, y + d, z + h), P(x, y + d, z + h)]) }));
+    return g;
+  }
+  const firstSentence = (s, cut) => {
+    const d = String(s || "").replace(/\*\*|`/g, "");
+    const f = d.split(/(?<=\.)\s+|(?<=。)/)[0];
+    return f.length > cut ? f.slice(0, cut - 1) + "…" : f;
+  };
+
   function figAnat(b) {
-    let root, idOf, inkOf;
+    let root, rowOf, inkOf;
     if (b.tree === "MAIN") {
       const m = MAIN();
       root = b.node ? hubByName(b.node) : m;
-      idOf = (k) => "m-" + k.key;
+      rowOf = (k) => "m-" + k.key;
       inkOf = (k) => `var(--g-${k.g && k.g !== "root" ? k.g : "root"})`;
     } else {
       root = decorate(HB.TREES[b.tree], null, null);
       const pre = { SHARED: "sh-", VIS_REPO: "vis-", LOGIN_REPO: "login-", FEATURE_REPO: "feat-" }[b.tree];
-      idOf = (k) => pre + slug(k.virtual ? "" : t(k.n));
+      rowOf = (k) => pre + slug(relOf(k, root));
       const ink = { SHARED: "var(--strong)", VIS_REPO: "var(--g-vis)", LOGIN_REPO: "var(--g-login)", FEATURE_REPO: "var(--g-feat)" }[b.tree];
       inkOf = () => ink;
     }
     const kids = root.c || [];
-    const isDir = (k) => !!(k.c && k.c.length) || /\/$/.test(t(k.n)) || k.virtual;
+    const isDir = (k) => !!(k.c && k.c.length) || /\/$/.test(t(k.n)) || !!k.virtual;
+    const nameOf = (k) => (k.virtual ? t(k.label) : t(k.n));
     const title = root.virtual ? t(root.label) : (root.hub ? t(root.n) + " · " + t(root.label) : t(root.n));
     const f = { fig: HB.UI.anat.fig, title: L0(title, title), caption: HB.UI.anat.idle };
+    const A = HB.UI.anat;
+
     return figWrap(f, HB.UI.anat.hint, (p, read, note) => {
       p.classList.add("anat-plate");
-      const A = HB.UI.anat;
       const seg = el("div", { class: "seg anat-seg", role: "group" });
-      seg.innerHTML = `<button type="button" data-v="1" aria-pressed="true">${esc(t(A.explode))}</button><button type="button" data-v="0" aria-pressed="false">${esc(t(A.assemble))}</button><button type="button" data-v="r">${esc(t(A.replay))} ↻</button>`;
+      seg.innerHTML = `<button type="button" data-v="tour" aria-pressed="false">▶ ${esc(t(A.tour))}</button>` +
+        `<button type="button" data-v="1" aria-pressed="true">${esc(t(A.explode))}</button>` +
+        `<button type="button" data-v="0" aria-pressed="false">${esc(t(A.assemble))}</button>`;
       p.appendChild(seg);
+      const grid = el("div", { class: "anat-grid" });
+      p.appendChild(grid);
 
-      /* geometry */
-      const W = 270, D = 176, C30 = 0.866, S30 = 0.5;
-      const TF = 16, TL = 5;                     /* folder / file thickness */
-      const n = kids.length;
+      /* ---- left: the stack ---- */
+      const W = 220, D = 144, TF = 15, TL = 5, n = kids.length;
       const th = kids.map((k) => (isDir(k) ? TF : TL));
       const sumT = th.reduce((a, x) => a + x, 0);
-      const GAP = n > 1 ? Math.max(38, Math.min(72, (540 - sumT) / (n - 1))) : 0;
-      const GAP0 = 3;
-      const OX = 40 + D * C30;
-      const span = sumT + GAP * Math.max(0, n - 1);
-      const OY = 34 + span;
-      const VH = OY + (W + D) * S30 + 26;
-      const P = (x, y, z) => [OX + (x - y) * C30, OY + (x + y) * S30 - z];
-      const pts = (a) => a.map((q) => q.join(",")).join(" ");
-      const LX = OX + W * C30 + 54;
-
-      const svg = S("svg", { viewBox: `0 0 920 ${Math.round(VH)}`, role: "img", "aria-label": title });
-      const uid = "an" + (++anatSeq);
-      const gGuide = S("g", { class: "an-guides" });
-      const gStack = S("g");
+      const GAP = n > 1 ? Math.max(34, Math.min(70, (520 - sumT) / (n - 1))) : 0, GAP0 = 3;
+      const OX = 24 + D * ISO.c, OY = 30 + sumT + GAP * Math.max(0, n - 1);
+      const VH = OY + (W + D) * ISO.s + 24;
+      const P = isoP(OX, OY);
+      const LX = OX + W * ISO.c + 30;
+      const svg = S("svg", { class: "an-stack", viewBox: `0 0 470 ${Math.round(VH)}`, role: "img", "aria-label": title });
+      const gGuide = S("g", { class: "an-guides" }), gStack = S("g");
       svg.appendChild(gGuide); svg.appendChild(gStack);
-      const guides = [0, 1, 2].map(() => { const l = S("line", { class: "an-guide" }); gGuide.appendChild(l); return l; });
+      const guides = [0, 1, 2].map(() => gGuide.appendChild(S("line", { class: "an-guide" })));
 
       const layers = kids.map((k, i) => {
-        const ink = inkOf(k), T = th[i];
-        const g = S("g", { class: "an-layer" + (isDir(k) ? "" : " file"), tabindex: 0, role: "button", style: `--ink:${ink}`, "aria-label": t(k.n) });
+        const T = th[i], sub = k.c || [];
+        const g = S("g", { class: "an-layer" + (isDir(k) ? "" : " file"), tabindex: 0, role: "button", style: `--ink:${inkOf(k)}`, "aria-label": nameOf(k) });
         const body = S("g", { class: "an-body" });
-        /* faces at z = 0; the whole layer is moved by translate */
-        const top = [P(0, 0, T), P(W, 0, T), P(W, D, T), P(0, D, T)];
-        body.appendChild(S("polygon", { class: "an-f an-left", points: pts([P(0, D, T), P(W, D, T), P(W, D, 0), P(0, D, 0)]) }));
-        body.appendChild(S("polygon", { class: "an-f an-right", points: pts([P(W, 0, T), P(W, D, T), P(W, D, 0), P(W, 0, 0)]) }));
-        body.appendChild(S("polygon", { class: "an-f an-top", points: pts(top) }));
-        /* contents: small blocks on the top face */
-        const sub = (k.c || []).slice(0, 9);
+        body.appendChild(isoBox(P, 0, 0, 0, W, D, T));
+        /* one row of blocks along the front edge: what this layer holds */
         if (sub.length) {
-          /* one row of blocks along the front edge, the part of a layer that stays in view */
-          const pad = 14, gx = 8, cd = 22;
-          const cw = Math.min(64, (W - pad * 2 - gx * (sub.length - 1)) / sub.length);
-          const cy = D - pad - cd;
-          sub.forEach((c, j) => {
-            const cx = pad + j * (cw + gx);
-            const h = isDir(c) ? 9 : 3, z = T;
-            const tg = S("g", { class: "an-tile" + (isDir(c) ? "" : " file") });
-            tg.appendChild(S("polygon", { class: "an-f an-left", points: pts([P(cx, cy + cd, z + h), P(cx + cw, cy + cd, z + h), P(cx + cw, cy + cd, z), P(cx, cy + cd, z)]) }));
-            tg.appendChild(S("polygon", { class: "an-f an-right", points: pts([P(cx + cw, cy, z + h), P(cx + cw, cy + cd, z + h), P(cx + cw, cy + cd, z), P(cx + cw, cy, z)]) }));
-            tg.appendChild(S("polygon", { class: "an-f an-tt", points: pts([P(cx, cy, z + h), P(cx + cw, cy, z + h), P(cx + cw, cy + cd, z + h), P(cx, cy + cd, z + h)]) }));
-            body.appendChild(tg);
-          });
+          const m = Math.min(sub.length, 8), pad = 12, gx = 6, cd = 20;
+          const cw = Math.min(52, (W - pad * 2 - gx * (m - 1)) / m);
+          sub.slice(0, m).forEach((c, j) => body.appendChild(isoBox(P, pad + j * (cw + gx), D - pad - cd, T, cw, cd, isDir(c) ? 8 : 3, "an-tile" + (isDir(c) ? "" : " file"))));
         }
         g.appendChild(body);
-        /* leader + label, anchored at the right corner of the top face */
         const [ax, ay] = P(W, 0, T);
         const lab = S("g", { class: "an-lab" });
         lab.appendChild(S("circle", { class: "an-pin", cx: ax, cy: ay, r: 2.6 }));
-        lab.appendChild(S("path", { class: "an-lead", d: `M${ax + 4} ${ay}H${LX - 8}` }));
-        const nm = k.virtual ? t(k.label) : t(k.n);
-        lab.appendChild(S("text", { class: "an-name", x: LX, y: ay + 1 }, nm + (sub.length ? `  ·  ${(k.c || []).length}` : "")));
-        const dd = t(k.hub && !k.virtual ? k.label : k.d).replace(/\*\*|`/g, "");
-        const cut = LANG === "zh" ? 24 : 50;
-        const first = dd.split(/(?<=\.)\s+|(?<=。)/)[0];
-        lab.appendChild(S("text", { class: txtCls("an-desc"), x: LX, y: ay + 17 }, first.length > cut ? first.slice(0, cut - 1) + "…" : first));
+        lab.appendChild(S("path", { class: "an-lead", d: `M${ax + 4} ${ay}H${LX - 6}` }));
+        lab.appendChild(S("text", { class: "an-idx", x: LX, y: ay }, String(i + 1).padStart(2, "0")));
+        lab.appendChild(S("text", { class: txtCls("an-name"), x: LX + 24, y: ay }, nameOf(k)));
         g.appendChild(lab);
-        g._k = k; g._T = T; g._i = i; g._lift = 0; g._body = body;
+        g._k = k; g._i = i;
         return g;
       });
-      /* paint bottom layer first */
       for (let i = layers.length - 1; i >= 0; i--) gStack.appendChild(layers[i]);
-      p.appendChild(svg);
+      grid.appendChild(svg);
 
-      /* positions: z for layer i at explode amount e (0..1) */
-      const zAt = (i, e) => { let z = 0; for (let j = n - 1; j > i; j--) z += th[j] + GAP0 + (GAP - GAP0) * e[j]; return z; };
-      const E = kids.map(() => 1);
-      function paint() {
-        layers.forEach((g, i) => {
-          const z = zAt(i, E);
-          g.setAttribute("transform", `translate(0 ${(-z).toFixed(2)})`);
-          g._body.setAttribute("transform", `translate(0 ${(-g._lift).toFixed(2)})`);
-          g.style.setProperty("--e", E[i].toFixed(3));
-        });
-        /* assembly guides along the three outer edges */
-        const zt = zAt(0, E) + th[0], zb = 0;
-        [[0, D], [W, D], [W, 0]].forEach(([x, y], q) => {
-          const [x1, y1] = P(x, y, zb), [x2, y2] = P(x, y, zt);
-          guides[q].setAttribute("x1", x1); guides[q].setAttribute("y1", y1);
-          guides[q].setAttribute("x2", x2); guides[q].setAttribute("y2", y2);
-        });
-        gGuide.style.opacity = (Math.max(...E) * 0.9).toFixed(2);
+      /* ---- right: the detail view of the selected layer ---- */
+      const det = el("div", { class: "an-detail", "aria-live": "polite" });
+      grid.appendChild(det);
+
+      function renderDetail(k, i) {
+        const sub = k.c || [];
+        const ink = inkOf(k);
+        det.style.setProperty("--ink", ink);
+        const cnt = sub.length ? ` · ${sub.length} ${esc(t(A.items))}` : "";
+        det.innerHTML = `<div class="ad-head"><span class="ad-idx">${String(i + 1).padStart(2, "0")} / ${String(n).padStart(2, "0")}</span>` +
+          `<h4>${esc(nameOf(k))}<span>${isDir(k) ? esc(t(A.folder)) : esc(t(A.file))}${cnt}</span></h4>` +
+          `<p>${md(t(k.d))}</p></div>`;
+        /* enlarged plate */
+        const PW = 330, PD = 210, PT = isDir(k) ? 16 : 6;
+        const cols = sub.length ? Math.min(4, Math.max(1, Math.ceil(Math.sqrt(sub.length * 1.5)))) : 0;
+        const rows = cols ? Math.ceil(sub.length / cols) : 0;
+        const tall = sub.some(isDir) ? 34 : 10;
+        const ox = 20 + PD * ISO.c, oy = 26 + PT + tall + 16;
+        const Q = isoP(ox, oy);
+        const vh = oy + (PW + PD) * ISO.s + 12;
+        const ps = S("svg", { class: "ad-plate", viewBox: `0 0 ${Math.round(ox + PW * ISO.c + 20)} ${Math.round(vh)}` });
+        ps.appendChild(isoBox(Q, 0, 0, 0, PW, PD, PT, "ad-base"));
+        const items = [];
+        if (!sub.length && isDir(k)) {
+          /* a folder whose contents are not listed: an open tray */
+          const rim = 22, x0 = 34, y0 = 28, w = PW - 68, d = PD - 56;
+          const tr = S("g", { class: "ad-block ad-tray", style: "--j:0" });
+          tr.appendChild(isoBox(Q, x0, y0, PT, w, d, 2, "ad-tray-floor"));
+          [[x0, y0, w, 4], [x0, y0, 4, d]].forEach(([x, y, ww, dd]) => tr.appendChild(isoBox(Q, x, y, PT, ww, dd, rim, "ad-wall")));
+          [[x0, y0 + d - 4, w, 4], [x0 + w - 4, y0, 4, d]].forEach(([x, y, ww, dd]) => tr.appendChild(isoBox(Q, x, y, PT, ww, dd, rim, "ad-wall front")));
+          ps.appendChild(tr);
+        } else if (!sub.length) {
+          /* a file: a sheet with lines of text */
+          const sh = isoBox(Q, 40, 34, PT, PW - 80, PD - 68, 3, "ad-block file");
+          for (let r = 0; r < 7; r++) {
+            const y = 54 + r * 16, x0 = 60, x1 = PW - 60 - (r % 3 === 2 ? 70 : r % 2 ? 24 : 0);
+            const a = Q(x0, y, PT + 3), c = Q(x1, y, PT + 3);
+            sh.appendChild(S("line", { class: "ad-line", x1: a[0], y1: a[1], x2: c[0], y2: c[1], style: `--j:${r}` }));
+          }
+          sh.style.setProperty("--j", 0);
+          ps.appendChild(sh);
+        } else {
+          const pad = 22, gx = 14, gy = 14;
+          const cw = (PW - pad * 2 - gx * (cols - 1)) / cols, cd = (PD - pad * 2 - gy * (rows - 1)) / rows;
+          /* paint back to front so nearer blocks overlap farther ones */
+          const depth = (j) => (j % cols) * (cw + gx) + Math.floor(j / cols) * (cd + gy);
+          const order = sub.map((c, j) => j).sort((a, b) => depth(a) - depth(b));
+          order.forEach((j) => {
+            const c = sub[j], x = pad + (j % cols) * (cw + gx), y = pad + Math.floor(j / cols) * (cd + gy);
+            const dir = isDir(c), h = dir ? 26 : 5;
+            const gb = isoBox(Q, x, y, PT, cw, cd, h, "ad-block" + (dir ? "" : " file"));
+            gb.style.setProperty("--j", j);
+            /* grandchildren as small tiles on top */
+            const gc = (c.c || []).slice(0, 6);
+            if (gc.length) {
+              const gp = 6, gw = (cw - gp * 2 - 4 * (gc.length - 1)) / gc.length;
+              gc.forEach((_, q) => gb.appendChild(isoBox(Q, x + gp + q * (gw + 4), y + cd / 2 - 6, PT + h, gw, 12, 4, "ad-gc")));
+            }
+            const [bx, by] = Q(x + cw / 2, y + cd / 2, PT + h + (gc.length ? 4 : 0));
+            const badge = S("g", { class: "ad-badge" });
+            badge.appendChild(S("circle", { cx: bx, cy: by - 1, r: 9 }));
+            badge.appendChild(S("text", { x: bx, y: by }, String(j + 1)));
+            gb.appendChild(badge);
+            gb._j = j;
+            ps.appendChild(gb);
+            items[j] = gb;
+          });
+        }
+        det.appendChild(ps);
+        if (sub.length) {
+          const ol = el("ol", { class: "ad-list" });
+          sub.forEach((c, j) => {
+            const li = el("li", { style: `--j:${j}`, tabindex: 0 });
+            const more = (c.c || []).length ? ` <i>· ${(c.c || []).length}</i>` : "";
+            li.innerHTML = `<b>${j + 1}</b><span class="nm">${esc(nameOf(c))}${more}</span><span class="ds">${esc(firstSentence(t(c.d), LANG === "zh" ? 30 : 64))}</span>`;
+            const hi = (on) => { if (items[j]) items[j].classList.toggle("on", on); li.classList.toggle("on", on); ps.classList.toggle("trace", on); };
+            li.addEventListener("mouseenter", () => hi(true));
+            li.addEventListener("mouseleave", () => hi(false));
+            li.addEventListener("click", () => jumpTo(rowOf(c)));
+            if (items[j]) {
+              items[j].addEventListener("mouseenter", () => hi(true));
+              items[j].addEventListener("mouseleave", () => hi(false));
+              items[j].addEventListener("click", () => jumpTo(rowOf(c)));
+            }
+            ol.appendChild(li);
+          });
+          det.appendChild(ol);
+        }
       }
 
-      /* animation */
+      function jumpTo(id) {
+        const row = document.getElementById(id);
+        if (!row) return;
+        let li = row.parentElement;
+        while (li && !li.classList.contains("ftree")) { if (li.tagName === "LI") li.classList.remove("closed"); li = li.parentElement; }
+        row.scrollIntoView({ block: "center", behavior: REDUCED ? "auto" : "smooth" });
+        row.classList.remove("flash"); void row.offsetWidth; row.classList.add("flash");
+      }
+
+      /* ---- explode / assemble ---- */
+      const E = kids.map(() => 1);
+      const zAt = (i) => { let z = 0; for (let j = n - 1; j > i; j--) z += th[j] + GAP0 + (GAP - GAP0) * E[j]; return z; };
+      function paint() {
+        layers.forEach((g, i) => { g.setAttribute("transform", `translate(0 ${(-zAt(i)).toFixed(2)})`); g.style.setProperty("--e", E[i].toFixed(3)); });
+        const zt = n ? zAt(0) + th[0] : 0;
+        [[0, D], [W, D], [W, 0]].forEach(([x, y], q) => {
+          const [x1, y1] = P(x, y, 0), [x2, y2] = P(x, y, zt);
+          guides[q].setAttribute("x1", x1); guides[q].setAttribute("y1", y1); guides[q].setAttribute("x2", x2); guides[q].setAttribute("y2", y2);
+        });
+        gGuide.style.opacity = (Math.max(0, ...E) * 0.9).toFixed(2);
+      }
       const ease = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
-      let anim = null, target = 1;
-      function go(to, stagger) {
-        target = to;
-        seg.querySelectorAll("[data-v]").forEach((x) => x.setAttribute("aria-pressed", x.dataset.v === String(to) ? "true" : "false"));
-        if (REDUCED) { E.fill(to); paint(); return; }
+      let anim = null;
+      function go(to, stagger, then) {
+        seg.querySelector('[data-v="1"]').setAttribute("aria-pressed", to ? "true" : "false");
+        seg.querySelector('[data-v="0"]').setAttribute("aria-pressed", to ? "false" : "true");
+        if (REDUCED) { E.fill(to); paint(); if (then) then(); return; }
         const from = E.slice(), t0 = performance.now(), DUR = 900, ST = stagger == null ? 60 : stagger;
         const my = anim = {};
         (function frame(now) {
           if (anim !== my || !document.body.contains(svg)) return;
           let done = true;
           E.forEach((_, i) => {
-            const order = to ? i : n - 1 - i;
-            const k = Math.min(1, Math.max(0, (now - t0 - order * ST) / DUR));
+            const k = Math.min(1, Math.max(0, (now - t0 - (to ? i : n - 1 - i) * ST) / DUR));
             if (k < 1) done = false;
             E[i] = from[i] + (to - from[i]) * ease(k);
           });
           paint();
-          if (!done) requestAnimationFrame(frame);
+          if (!done) requestAnimationFrame(frame); else if (then) then();
         })(t0);
+      }
+
+      /* ---- selection and the guided tour ---- */
+      let sel = -1, touring = !REDUCED, tourT = 0, paused = false;
+      function select(i) {
+        if (i === sel || !layers[i]) return;
+        sel = i;
+        layers.forEach((g, j) => g.classList.toggle("sel", j === i));
+        svg.classList.add("trace");
+        renderDetail(kids[i], i);
+        read.textContent = `${String(i + 1).padStart(2, "0")} / ${String(n).padStart(2, "0")} · ${nameOf(kids[i])}`;
+      }
+      function setTour(on) {
+        touring = on && !REDUCED;
+        const tb = seg.querySelector('[data-v="tour"]');
+        tb.setAttribute("aria-pressed", touring ? "true" : "false");
+        tb.innerHTML = (touring ? "❚❚ " : "▶ ") + esc(t(A.tour));
+        clearTimeout(tourT);
+        if (touring) tick();
+      }
+      function tick() {
+        clearTimeout(tourT);
+        tourT = setTimeout(() => {
+          if (!document.body.contains(svg)) return;
+          if (touring && !paused) select((sel + 1) % n);
+          tick();
+        }, 4200);
       }
       seg.addEventListener("click", (e) => {
         const x = e.target.closest("[data-v]"); if (!x) return;
-        if (x.dataset.v === "r") { E.fill(0); paint(); setTimeout(() => go(1), 250); }
+        if (x.dataset.v === "tour") setTour(!touring);
         else go(+x.dataset.v);
       });
-
-      /* hover a layer: lift it, dim the rest, describe it */
-      let liftAnim = null;
-      function lift(on) {
-        const my = liftAnim = {};
-        (function frame() {
-          if (liftAnim !== my) return;
-          let moving = false;
-          layers.forEach((g) => {
-            const goal = g === on ? 18 : 0;
-            g._lift += (goal - g._lift) * 0.22;
-            if (Math.abs(goal - g._lift) > 0.2) moving = true; else g._lift = goal;
-          });
-          paint();
-          if (moving && !REDUCED) requestAnimationFrame(frame);
-        })();
-      }
-      const base = t(f.caption);
-      layers.forEach((g) => {
-        const k = g._k;
-        const enter = () => {
-          svg.classList.add("trace");
-          layers.forEach((x) => x.classList.toggle("on", x === g));
-          note.innerHTML = md(t(k.d));
-          const cnt = (k.c || []).length;
-          read.textContent = (k.virtual ? t(k.label) : t(k.n)) + (cnt ? `  ·  ${cnt} ${t(A.items)}` : "");
-          lift(g);
-        };
-        const leave = () => { svg.classList.remove("trace"); layers.forEach((x) => x.classList.remove("on")); note.textContent = base; read.textContent = ""; lift(null); };
-        g.addEventListener("mouseenter", enter); g.addEventListener("focus", enter);
-        g.addEventListener("mouseleave", leave); g.addEventListener("blur", leave);
-        const jump = () => {
-          const row = document.getElementById(idOf(k));
-          if (!row) return;
-          let li = row.parentElement;
-          while (li && !li.classList.contains("ftree")) { if (li.tagName === "LI") li.classList.remove("closed"); li = li.parentElement; }
-          row.scrollIntoView({ block: "center", behavior: REDUCED ? "auto" : "smooth" });
-          row.classList.remove("flash"); void row.offsetWidth; row.classList.add("flash");
-        };
-        g.addEventListener("click", jump);
-        g.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); jump(); } });
+      /* pause the tour while the pointer is inside the figure */
+      p.addEventListener("mouseenter", () => { paused = true; });
+      p.addEventListener("mouseleave", () => { paused = false; });
+      layers.forEach((g, i) => {
+        g.addEventListener("mouseenter", () => select(i));
+        g.addEventListener("focus", () => select(i));
+        g.addEventListener("click", () => { setTour(false); jumpTo(rowOf(g._k)); });
+        g.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setTour(false); jumpTo(rowOf(g._k)); } });
       });
 
-      /* start assembled; explode the first time the figure comes into view */
-      if (REDUCED) { paint(); return; }
-      E.fill(0); paint();
-      const io = "IntersectionObserver" in window ? new IntersectionObserver((ents) => {
-        if (ents.some((x) => x.isIntersecting)) { io.disconnect(); setTimeout(() => go(1, 90), 200); }
-      }, { threshold: 0.35 }) : null;
-      if (io) requestAnimationFrame(() => io.observe(svg)); else go(1);
+      /* ---- start: assembled, then explode and begin the tour once in view ---- */
+      if (!n) return;
+      if (REDUCED) { paint(); select(0); setTour(false); return; }
+      E.fill(0); paint(); select(0);
+      const start = () => go(1, 80, () => setTour(true));
+      if ("IntersectionObserver" in window) {
+        const io = new IntersectionObserver((ents) => { if (ents.some((x) => x.isIntersecting)) { io.disconnect(); setTimeout(start, 200); } }, { threshold: 0.3 });
+        requestAnimationFrame(() => io.observe(svg));
+      } else start();
+      touring = false;
     });
   }
 
@@ -825,16 +904,22 @@
 
   /* ---------- hierarchical table of contents ---------- */
   function tocHTML(mode, current) {
-    const cover = mode === "cover";
-    return `<ol class="toc-tree${cover ? " cover-toc" : ""}">` + HB.PARTS.map((p) => {
-      const chs = p.chapters.map((c) => {
-        const rel = ROLE !== "all" && c.who.includes(ROLE);
-        const dim = ROLE !== "all" && !rel;
-        return `<li class="tc${c.id === current ? " on" : ""}${rel ? " rel" : ""}${dim ? " dim" : ""}"><a href="#/${c.id}"><span class="tn">${c.id}</span><span class="tt">${esc(t(c.title))}</span></a></li>`;
-      }).join("");
+    const chLink = (c) => {
+      const rel = ROLE !== "all" && c.who.includes(ROLE);
+      const dim = ROLE !== "all" && !rel;
+      return `<li class="tc${c.id === current ? " on" : ""}${rel ? " rel" : ""}${dim ? " dim" : ""}"><a href="#/${c.id}"><span class="tn">${c.id}</span><span class="tt">${esc(t(c.title))}</span></a></li>`;
+    };
+    if (mode === "cover") {
+      /* one row per part: number and intro on the left, its chapters on the right */
+      return `<ol class="toc-tree cover-toc">` + HB.PARTS.map((p) =>
+        `<li class="cp"><div class="cp-head"><span class="cp-num">${p.id === "A" ? "A" : "0" + p.id}</span>` +
+        `<div><p class="cp-kind">${esc(partLabel(p))}</p><h3 class="cp-title">${esc(t(p.title))}</h3><p class="cp-intro">${md(t(p.intro))}</p></div></div>` +
+        `<ol class="cp-chs">${p.chapters.map(chLink).join("")}</ol></li>`).join("") + "</ol>";
+    }
+    return `<ol class="toc-tree">` + HB.PARTS.map((p) => {
       const inPart = current && current.split(".")[0] === p.id;
       return `<li class="tp${inPart ? " in" : ""}"><div class="tp-head"><span class="tp-num">${p.id}</span><span class="tp-title">${esc(t(p.title))}</span></div>` +
-        (cover ? `<p class="tp-intro">${md(t(p.intro))}</p>` : "") + `<ol class="tcs">${chs}</ol></li>`;
+        `<ol class="tcs">${p.chapters.map(chLink).join("")}</ol></li>`;
     }).join("") + "</ol>";
   }
   function roleBar() {
@@ -849,24 +934,32 @@
     const app = $("#app");
     app.className = "cover";
     app.innerHTML = `
-      <section class="cover-left">
-        <p class="kicker">${esc(t(HB.UI.kicker))}</p>
-        <h1>${esc(t(HB.UI.title))}</h1>
-        <p class="lede">${md(t(HB.UI.lede))}</p>
-        <dl class="meta">
-          <dt>${esc(t(HB.UI.author))}</dt><dd>${esc(HB.UI.authorName)}</dd>
-          <dt>${esc(t(HB.UI.license))}</dt><dd>${esc(HB.UI.licenseText)}</dd>
-          <dt>${esc(LANG === "zh" ? "版本" : "Edition")}</dt><dd>${esc(t(HB.UI.version))}</dd>
-        </dl>
-        <a class="start" href="#/1.1">${esc(t(HB.UI.start))}</a>
-        <div class="cover-toc-wrap">
-          <p class="toc-head">${esc(t(HB.UI.contentsLong))}</p>
-          ${roleBar()}
-          ${tocHTML("cover")}
+      <section class="hero2">
+        <div class="hero2-text">
+          <p class="kicker">${esc(t(HB.UI.kicker))}</p>
+          <h1>${esc(t(HB.UI.title))}</h1>
+          <p class="lede">${md(t(HB.UI.lede))}</p>
+          <div class="hero2-actions">
+            <a class="start" href="#/1.1">${esc(t(HB.UI.start))}</a>
+            <a class="ghost" href="#contents">${esc(t(HB.UI.contentsLong))} ↓</a>
+          </div>
+          <dl class="meta">
+            <div><dt>${esc(t(HB.UI.author))}</dt><dd>${esc(HB.UI.authorName)}</dd></div>
+            <div><dt>${esc(t(HB.UI.license))}</dt><dd>${esc(HB.UI.licenseText)}</dd></div>
+            <div><dt>${esc(LANG === "zh" ? "版本" : "Edition")}</dt><dd>${esc(t(HB.UI.version))}</dd></div>
+          </dl>
         </div>
+        <div class="hero2-map"></div>
       </section>
-      <section class="cover-right"></section>`;
-    $(".cover-right", app).appendChild(coverMap());
+      <section class="contents2" id="contents">
+        <div class="contents2-head">
+          <h2>${esc(t(HB.UI.contentsLong))}</h2>
+          ${roleBar()}
+        </div>
+        ${tocHTML("cover")}
+      </section>`;
+    $(".hero2-map", app).appendChild(coverMap());
+    $(".ghost", app).addEventListener("click", (e) => { e.preventDefault(); $("#contents").scrollIntoView({ behavior: REDUCED ? "auto" : "smooth" }); });
   }
 
   function renderChapter(id, rowId) {

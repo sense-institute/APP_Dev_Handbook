@@ -17,10 +17,10 @@
     { n: "README.md", d: L("Product description, written with the feature README outline (chapter 3.4).", "产品说明，按功能 README 的结构写（见 3.4）。") },
     { n: "CLAUDE.md", d: L("Points Claude to README, _shared/PROJECT.md and _shared/RULES.md, then lists notes for this feature.", "让 Claude 先读 README、_shared/PROJECT.md、_shared/RULES.md，再列出这个功能的注意事项。") },
     { n: "feature.config.ts", d: L("Feature manifest. Main reads it and plugs the feature into the site on its own.", "功能清单。主仓库读取它，把功能自动接入网站。") },
-    { n: "design/", d: L("How the feature looks. It only displays.", "功能内部的可视化，只负责显示。"), c: [
-      { n: "ui/", d: L("The feature's own parts, built from vis parts. Data comes in from outside; a part never fetches or decides.", "功能自己的界面零件，由 vis 的通用零件组合而成。数据由外部传入，零件自己不取数据、不做判断。") },
+    { n: "design/", d: L("How the feature looks, designed by the feature team. It only displays.", "功能的界面和视觉，由功能团队自己设计，只负责显示。"), c: [
+      { n: "ui/", d: L("The feature's own parts, designed by the feature team. Data comes in from outside; a part never fetches or decides.", "功能自己的界面零件，由功能团队自己设计。数据由外部传入，零件自己不取数据、不做判断。") },
       { n: "views/", d: L("Screens: ui parts arranged into the content that fills a vis slot.", "画面：把 ui 零件摆成完整内容，填进 vis 留出的板块位置。") },
-      { n: "styles.ts", d: L("Feature-only styles, built on vis tokens. No new colors or fonts.", "功能专属样式，只能基于 vis 的配色和间距，不自己定义颜色和字体。") },
+      { n: "styles.ts", d: L("The feature's own colors, type and styles, decided by the feature team.", "功能自己的配色、字体和样式，由功能团队自己决定。") },
     ] },
     { n: "function/", d: L("What the feature does. It never draws anything.", "功能逻辑，不负责显示。"), c: [
       { n: "logic/", d: L("Rules and calculations: filtering, sorting, distance, validation. No UI and no database.", "规则和计算：筛选、排序、距离计算、校验。不碰界面，也不碰数据库。") },
@@ -33,18 +33,18 @@
   ];
 
   const visBody = () => [
-    { n: "README.md", d: L("Design guide: principles, color and type tables, every UI part with its use.", "设计规范总览：设计原则、配色表、字号表、零件清单及用法。") },
+    { n: "README.md", d: L("Guide to the site frame: its pages, slots, navigation, and the colors and type of the frame.", "全站外框说明：页面、板块位置、导航，以及外框本身的配色和字体。") },
     { n: "sitemap.ts", d: L("Site map: every page, the slots on each page, and which feature fills each slot.", "页面地图：有哪些页面，每页有哪些板块位置（slot），每个位置放哪个功能。") },
-    { n: "tokens/", d: L("Design tokens: the single source for color, type and spacing.", "设计基础值：配色、字体、间距的全站唯一来源。"), c: [
+    { n: "tokens/", d: L("Colors, type and spacing of the site frame. Features keep their own.", "全站外框的配色、字体和间距。各功能的视觉由功能团队自己定。"), c: [
       { n: "colors.ts", d: L("Primary, secondary, background and text colors, plus success, warning and error.", "主色、辅助色、背景色、文字色，以及成功、警告、错误色。") },
       { n: "typography.ts", d: L("Font, size and weight for titles, body text and captions.", "标题、正文、说明文字各用什么字体、多大、多粗。") },
       { n: "spacing.ts", d: L("Standard spacing, corner radius and shadow values.", "间距、圆角、阴影的标准值。") },
     ] },
-    { n: "components/", d: L("Shared UI parts: buttons, inputs, selects, cards, tags, dialogs, toasts. Every feature builds its screens from these.", "通用零件：按钮、输入框、下拉框、卡片、标签、弹窗、提示条。所有功能都用它们拼界面。") },
+    { n: "components/", d: L("UI parts of the site frame: menus, buttons, dialogs and toasts used by the frame itself.", "全站外框用到的零件：菜单、按钮、弹窗、提示条。") },
     { n: "layout/", d: L("The site frame: navigation bar, footer and sidebar. Every page sits inside it.", "全站外框：导航栏、页脚、侧边栏，每个页面都套在里面。") },
     { n: "page-layouts/", d: L("Each page's slot layout: position and size of every slot, left empty for a feature to fill.", "每个页面的板块布局：定好每个板块的位置和大小，留出空位给功能来填。") },
     { n: "assets/", d: L("Logo, icons, illustrations and font files.", "Logo、图标、插画、字体文件。") },
-    { n: "preview/", d: L("One page that shows every part and color.", "零件预览页：一页列出所有零件和配色。") },
+    { n: "preview/", d: L("One page that shows the frame, every page layout and its slots.", "外框预览页：一页列出外框、所有页面布局和板块位置。") },
     { n: "tests/smoke/", d: L("Smoke tests: every part renders and no part name has changed.", "冒烟测试：零件能正常显示，零件名没有被改掉。") },
   ];
 
@@ -80,7 +80,7 @@
           { n: "ops.md", src: "main", sh: "no", d: L("Servers, deploy and rollback, backup and restore, monitoring tools and who owns each account. Never shared.", "服务器、部署与回滚、备份与恢复、监控工具与账号归属。不共享。") },
         ] },
       ] },
-      { n: "vis/", hub: "VIS", g: "vis", label: L("01 VIS · visual", "01 VIS · 视觉"), src: "vis", d: L("Copy of the vis repo: site map, page layouts, colors, type and shared UI parts.", "视觉仓库的副本：页面地图、页面布局、配色字体、通用零件。"), c: visBody() },
+      { n: "vis/", hub: "VIS", g: "vis", label: L("01 VIS · visual", "01 VIS · 视觉"), src: "vis", d: L("Copy of the vis repo: the site frame, meaning the site map, page layouts with their slots, navigation and footer.", "视觉仓库的副本：全站外框，即页面地图、带板块位置的页面布局、导航栏和页脚。"), c: visBody() },
       { n: "login/", hub: "LOG", g: "login", label: L("02 Login", "02 登录"), src: "login", d: L("Copy of the login repo: who you are and what you may do.", "登录仓库的副本：负责“你是谁、你能做什么”。"), c: loginBody() },
       { n: "features/", hub: "FEA", g: "feat", label: L("03 Features", "03 功能"), src: "feature", d: L("Copies of every feature repo, one folder each, all with the same structure. Features never depend on each other.", "每个功能仓库的副本，一个功能一个文件夹，结构完全相同。功能之间互不依赖。"), c: [
         { n: "<feature-a>/", src: "feature", d: L("One feature = one team = one standalone product. Synced from <app>-feature-<feature-a>.", "一个功能 = 一个团队 = 一个独立的小产品。同步自 <app>-feature-<feature-a>。"), c: featureBody() },
@@ -140,7 +140,7 @@
     { n: "sitemap.md", d: L("From vis/sitemap.ts: pages, slots, and which feature sits where.", "来自 vis/sitemap.ts：有哪些页面、哪些板块位置、每个位置放哪个功能。") },
     { n: "data-core.md", d: L("From data/core/tables.md and login's tables: which core tables exist and their columns.", "来自 data/core/tables.md 和 login 的表说明：有哪些核心表、每张表有哪些栏位。") },
     { n: "api-public.md", d: L("From docs/api.md, without key details: endpoints you may call and who may call them.", "来自 docs/api.md，去掉密钥相关部分：可以调用的接口和谁能调用。") },
-    { n: "vis/", d: L("From vis/tokens/ and vis/components/: colors, type, spacing and shared parts. The only parts a screen may use.", "来自 vis/tokens/ 和 vis/components/：配色、字体、间距、通用零件。界面只能用这些。") },
+    { n: "vis/", d: L("From vis/: the page layouts and slot names, so a team knows where its feature sits.", "来自 vis/：页面布局和板块位置名，让团队知道自己的功能放在哪里。") },
     { n: "login/", d: L("From login's roles.ts and mock/: role definitions, mock sign-in, fake users.", "来自 login 的 roles.ts 和 mock/：角色定义、模拟登录、假用户。") },
     { n: "core-mock/", d: L("From data/core/mock/ and login's data/mock/: fake core data for standalone runs and tests.", "来自 data/core/mock/ 和 login 的 data/mock/：独立运行和测试时用的核心假数据。") },
   ] };
@@ -222,7 +222,7 @@
     map: { fig: L("FIG. 1", "图 1"), title: L("HOW THE REPOS CONNECT", "仓库之间的关系"),
       caption: L("Sub-repos build; main assembles and ships. Solid lines carry code up to main; dashed lines carry _shared/ back down.", "子仓库各自开发，主仓库汇总后上线。实线是代码上行，虚线是 _shared/ 下行。"),
       nodes: {
-        vis: { t: "<app>-vis", s: L("visual team", "可视化团队"), d: L("Site map, page layouts, colors, type and shared UI parts.", "页面地图、页面布局、配色字体、通用零件。") },
+        vis: { t: "<app>-vis", s: L("visual team", "可视化团队"), d: L("The site frame: site map, page layouts with their slots, navigation and footer.", "全站外框：页面地图、带板块位置的页面布局、导航栏和页脚。") },
         login: { t: "<app>-login", s: L("login team", "登录团队"), d: L("Sign-in, sessions, roles, user profiles and access rules.", "登录注册、会话、角色、用户资料、访问规则。") },
         fa: { t: "<app>-feature-a", s: L("team A", "功能 A 团队"), d: L("A standalone product: its own screens, logic, endpoints, tables, fake data and tests.", "独立的小产品：自己的界面、逻辑、接口、数据表、假数据和测试。") },
         fb: { t: "<app>-feature-b", s: L("team B", "功能 B 团队"), d: L("Same structure as feature A, built by another team. The two never depend on each other.", "与功能 A 结构相同，由另一个团队开发，二者互不依赖。") },
@@ -275,7 +275,7 @@
     { p: L("Each repo has one team. The main repo is the only complete project; the sub-repos are workspaces split by job.", "每个仓库由一个团队负责。主仓库是唯一完整的项目，子仓库是按分工划出的工作区。") },
     { table: { head: [L("Repo", "仓库"), L("Job", "作用"), L("Team", "团队")], rows: [
       ["`<app>-main`", L("Assembles every sub-repo; holds login keys, core data, outside services, deploy and monitoring", "汇总所有子仓库；管理登录密钥、核心数据、外部服务、部署和监控"), L("Owner", "负责人")],
-      ["`<app>-vis`", L("Site map, page layouts, colors and type, shared UI parts", "页面地图、页面布局、配色字体、通用零件"), L("Visual team", "可视化团队")],
+      ["`<app>-vis`", L("Site frame: site map, page layouts and slots, navigation, footer", "全站外框：页面地图、页面布局和板块位置、导航栏、页脚"), L("Visual team", "可视化团队")],
       ["`<app>-login`", L("Sign-in, sessions, roles, user profiles, access rules", "登录注册、会话、角色、用户资料、访问规则"), L("Login team", "登录团队")],
       ["`<app>-feature-<name>`", L("One feature per repo: a standalone product that runs on fake data alone", "每个功能一个仓库：用假数据就能单独运行的独立小产品"), L("One team per feature", "每个功能一个团队")],
       ["`<app>-feature-template`", L("Blank feature repo, copied for each new feature", "功能模板，新建功能时从它复制"), L("Owner", "负责人")],
@@ -284,7 +284,7 @@
     { h: L("Two directions of sync", "两个方向的同步") },
     { ul: [
       L("**Upstream (code).** A sub-repo merges a change; main pulls the code, builds it and runs every smoke test. All green goes to staging, and production follows the owner's approval. Once live, a feature switches from fake to real data on its own. A failed test opens an Issue in the sub-repo at fault.", "**上行（代码）**：子仓库合并改动后，主仓库自动拉取代码，编译并运行所有冒烟测试。全部通过就部署到测试站，经负责人批准再上线主站；上线后，功能自动从假数据切换到真实数据。测试失败时，主仓库会在出问题的子仓库里自动开 Issue。"),
-      L("**Downstream (shared material).** Main pushes the project intro, rules, UI parts, core-table notes and fake data into every sub-repo's `_shared/` folder, so a team can understand the project and work alone without seeing main.", "**下行（共享资料）**：主仓库把项目介绍、规则、视觉零件、核心表说明和假数据推送到每个子仓库的 `_shared/` 文件夹，团队不看主仓库也能了解整个项目并独立开发。"),
+      L("**Downstream (shared material).** Main pushes the project intro, rules, the site map, core-table notes and fake data into every sub-repo's `_shared/` folder, so a team can understand the project and work alone without seeing main.", "**下行（共享资料）**：主仓库把项目介绍、规则、页面地图、核心表说明和假数据推送到每个子仓库的 `_shared/` 文件夹，团队不看主仓库也能了解整个项目并独立开发。"),
     ] },
     { note: L("Code from sub-repos inside main is only a copy. Every change goes back to its own sub-repo.", "主仓库里来自子仓库的代码只是副本，修改一律回到对应的子仓库进行。") },
   ] });
@@ -332,11 +332,11 @@
   ] });
 
   S.push({ id: "vis", num: "05", title: L("Visual repo: vis", "视觉仓库 vis"), blocks: [
-    { p: L("The visual repo decides how the whole site is laid out: which pages exist, where each slot sits, and the site-wide colors, type and shared parts. What goes inside each slot belongs to the feature repos.", "视觉仓库决定整个网站怎么设计：有哪些页面、每页的板块放在哪里、全站的配色字体和通用零件。板块里面的具体内容由各功能仓库负责。") },
+    { p: L("The visual repo owns the site frame: which pages exist, where each slot sits, and the navigation bar and footer around them. What goes inside a slot, including how it looks, belongs to the feature team that fills it.", "视觉仓库只负责全站外框：有哪些页面、每页的板块放在哪里，以及包在外面的导航栏和页脚。板块里面的内容和视觉设计，由填这个板块的功能团队自己负责。") },
     { tree: "VIS_REPO" },
     { ul: [
-      L("Once a feature uses a part name or slot name, it is a team-wide contract. Open an Issue to warn every feature team before renaming or removing one.", "零件名和板块位置名一旦被功能使用，就是全团队的约定。改名或删除前，先开 Issue 通知所有功能团队。"),
-      L("New parts can be added any time; changing how an existing part works needs the owner's agreement first.", "新增零件可以随时做；修改已有零件的用法，要先和负责人确认。"),
+      L("Once a feature fills a slot, the slot name is a contract. Open an Issue to warn that feature team before renaming, moving or removing it.", "板块位置名一旦被功能使用，就是约定。改名、移动或删除前，先开 Issue 通知对应的功能团队。"),
+      L("The visual team does not design feature screens. A feature's look is decided by its own team.", "视觉团队不设计功能内部的界面；功能的视觉由功能团队自己决定。"),
     ] },
   ] });
 
@@ -424,13 +424,13 @@
       { h: L("Repos", "仓库"), items: [
         L("Change only your own repo. `_shared/` is read-only.", "只修改自己负责的仓库；`_shared/` 里的内容只读，不要修改。"),
         L("Every change merges through a PR; nobody commits straight to main.", "所有改动通过 PR 合并，不直接修改 main 分支。"),
-        L("Never reference another feature repo. Features depend only on the base: vis, login, core data, outside services.", "不引用其他功能仓库的任何内容。功能只依赖底座：vis、login、核心数据、外部服务。"),
+        L("Never reference another feature repo. Features depend only on the base: login, core data, outside services, and the vis slot they sit in.", "不引用其他功能仓库的任何内容。功能只依赖底座：login、核心数据、外部服务，以及 vis 给它的板块位置。"),
         L("If feature B builds on feature A's analysis, A and B are one feature, owned by one team.", "如果功能 B 要在功能 A 的分析结果上继续做，那 A 和 B 就是同一个功能，由同一个团队负责。"),
       ] },
       { h: L("Screens", "界面"), items: [
-        L("Use only vis parts and colors. Never define your own colors or fonts.", "界面只用 vis 提供的零件和配色，不自己定义颜色和字体。"),
+        L("Each feature team designs its own screens, colors and type inside its slot.", "每个功能团队在自己的板块里自行设计界面、配色和字体。"),
         L("`design/` only displays; `function/` never displays.", "`design/` 只负责显示，`function/` 不负责显示。"),
-        L("vis part names and slot names are contracts. Open an Issue to warn every team before renaming or removing one.", "vis 的零件名和板块位置名是约定，改名或删除前先开 Issue 通知所有团队。"),
+        L("vis slot names are contracts. Open an Issue to warn the affected team before renaming or removing one.", "vis 的板块位置名是约定，改名或删除前先开 Issue 通知受影响的团队。"),
       ] },
       { h: L("Data", "数据"), items: [
         L("Read and write data only through `data/access.ts`; never connect to the database directly.", "读写数据只通过 `data/access.ts`，不直接连数据库。"),
@@ -474,9 +474,9 @@
       L("The owner changes the core table (the login team, for user data).", "负责人修改核心表（用户类数据由登录团队修改）。"),
       L("The new notes and fake data reach every sub-repo's `_shared/` automatically.", "新的表说明和假数据自动同步到所有子仓库的 `_shared/`。"),
     ] },
-    { h: L("Changing a vis part", "vis 零件变更") },
+    { h: L("Changing the site frame", "全站外框变更") },
     { ol: [
-      L("The visual team opens an Issue: which part, why, and which uses it affects.", "vis 团队开 Issue，说明要改哪个零件、为什么、影响哪些用法。"),
+      L("The visual team opens an Issue: which page, slot or frame part changes, why, and which features it affects.", "vis 团队开 Issue，说明要改哪个页面、板块位置或外框部分，为什么，影响哪些功能。"),
       L("Affected feature teams confirm or ask for adjustments.", "受影响的功能团队确认或提出调整。"),
       L("After the merge, main's smoke tests check every feature; any feature that breaks gets an automatic Issue.", "合并后，主仓库的冒烟测试会检查所有功能；出问题的功能会收到自动开出的 Issue。"),
     ] },
@@ -511,7 +511,7 @@
       [L("Migration", "数据表变更记录（migration）"), L("A record of how the table structure changed, run in order on deploy", "记录表结构怎么变了的文件，部署时按顺序执行")],
       ["seed", L("Fake data loaded into the staging database", "给测试站数据库灌入的假数据")],
       [L("Slot", "板块位置（slot）"), L("An empty place in a vis page layout that a feature fills", "vis 在页面布局里留出的空位，由功能来填")],
-      [L("Tokens", "设计基础值（tokens）"), L("Site-wide standard values for color, type and spacing", "配色、字体、间距等全站统一的标准值")],
+      [L("Tokens", "设计基础值（tokens）"), L("Standard values for color, type and spacing; vis keeps them for the site frame, each feature keeps its own", "配色、字体、间距等标准值；vis 管外框的，各功能管自己的")],
       [L("Key / secret", "密钥"), L("A password for an outside service or the server; kept only in GitHub Secrets and on the server", "调用外部服务或登录服务器用的密码，只放在 GitHub Secrets 和服务器上")],
     ] } },
   ] });
@@ -595,7 +595,7 @@
     main: { t: "<app>-main", s: L("main repo · assembles and ships", "主仓库 · 汇总并上线"), d: L("The only complete project. It pulls every sub-repo, holds keys and core data, and deploys.", "唯一完整的项目：拉取所有子仓库，保管密钥和核心数据，负责部署。") },
     subs: L("Sub-repos · one team each", "子仓库 · 各由一个团队负责"),
     own: L("Inside main", "主仓库自有"),
-    vis: { t: "vis", s: L("visual repo", "视觉仓库"), d: L("Visual repo: site map, page layouts, colors, type and shared UI parts.", "视觉仓库：页面地图、页面布局、配色字体、通用零件。") },
+    vis: { t: "vis", s: L("visual repo", "视觉仓库"), d: L("Visual repo: the site frame, meaning the site map, page layouts with their slots, navigation and footer.", "视觉仓库：全站外框，即页面地图、带板块位置的页面布局、导航栏和页脚。") },
     login: { t: "login", s: L("login repo", "登录仓库"), d: L("Login repo: sign-in, sessions, roles, user profiles and access rules.", "登录仓库：登录注册、会话、角色、用户资料、访问规则。") },
     feature: { t: "feature", s: L("feature repos", "功能仓库"), d: L("Feature repos: one team, one standalone product, all with the same structure.", "功能仓库：一个团队一个独立产品，结构完全相同。") },
     data: { t: "data", s: L("core data", "核心数据"), d: L("Core tables every feature reads, and the bridge to the real database.", "所有功能都要读的核心表，以及连接真实数据库的适配器。") },
@@ -607,11 +607,14 @@
   /* anatomy (exploded view) figures */
   UI.anat = {
     fig: L("ANATOMY", "结构拆解"),
-    hint: L("HOVER A LAYER · CLICK TO FIND IT BELOW", "悬停查看 · 点击跳到下方"),
-    idle: L("Each layer is one item at the top of this folder; the blocks on a layer are what it holds. Thick layers are folders, thin layers are files.", "每一层是这个文件夹里的一个顶层项目，层上的小方块是它里面的内容。厚层是文件夹，薄层是文件。"),
+    hint: L("HOVER A LAYER TO OPEN IT · CLICK ANY PART TO FIND IT BELOW", "悬停展开某一层 · 点击任意部分跳到下方"),
+    idle: L("Left: every item at the top of this folder, one layer each (thick layers are folders, thin layers are files). Right: the open layer, enlarged, with each thing it holds numbered.", "左边：这个文件夹的每个顶层项目各占一层（厚层是文件夹，薄层是文件）。右边：当前展开的那一层，放大后给里面的每一项编号说明。"),
     explode: L("Exploded", "拆开"),
     assemble: L("Assembled", "合起"),
     replay: L("Replay", "重播"),
+    tour: L("Tour", "巡览"),
+    folder: L("folder", "文件夹"),
+    file: L("file", "文件"),
     items: L("items", "项"),
   };
 
@@ -669,7 +672,7 @@
     ] },
     { id: "3", title: L("Sub-repos", "子仓库"), intro: L("Where the teams work. Each sub-repo is a slice of main owned by one team: main pushes it `_shared/` and pulls its code back.", "团队工作的地方。每个子仓库是主仓库中由一个团队负责的一块：主仓库给它推送 `_shared/`，再把它的代码拉回来。"), chapters: [
       { id: "3.1", who: ["vis", "login", "feature"], title: L("_shared/: what every sub-repo receives", "_shared/：每个子仓库收到的共享文件"), blocks: byId("shared") },
-      { id: "3.2", who: ["vis", "feature"], title: L("Visual repo: vis", "视觉仓库 vis"), blocks: byId("vis") },
+      { id: "3.2", who: ["vis"], title: L("Visual repo: vis", "视觉仓库 vis"), blocks: byId("vis") },
       { id: "3.3", who: ["login"], title: L("Login repo: login", "登录仓库 login"), blocks: byId("login") },
       { id: "3.4", who: ["feature"], title: L("Feature repo: one team, one product", "功能仓库：一个团队，一个产品"), blocks: byId("feature") },
     ] },
