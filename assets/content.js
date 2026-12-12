@@ -268,6 +268,21 @@
       failLabel: L("fails", "失败"), passLabel: L("passes", "通过") },
   };
 
+  FIGS.release = { fig: L("FIG. 5", "图 5"), title: L("DAILY DEVELOPMENT", "日常开发流程"),
+    caption: L("From your own repo to production. Steps 02 and 03 happen on their own; production updates every Friday.", "从自己的仓库到主站。第 02、03 步自动完成；主站每周五定时更新。"),
+    actors: { dev: L("DEVELOPER", "开发者"), auto: L("AUTOMATIC", "自动"), sched: L("EVERY FRIDAY", "每周五") },
+    steps: [
+      { a: "dev", t: L("Change your repo", "修改自己的仓库"), s: L("merge into your repo", "合并到自己的仓库"), d: L("You change only your own repo and merge the change there.", "你只修改自己负责的仓库，并把改动合并进去。") },
+      { a: "auto", t: L("Main updates", "主仓库更新"), s: L("pulls your content", "拉取你的内容"), d: L("Main pulls the new content from your repo on its own.", "主仓库自动拉取你仓库里的最新内容。") },
+      { a: "auto", t: L("Staging goes live", "测试站上线"), s: L("deploys on its own", "自动部署"), d: L("Main deploys the updated product to the staging site on its own.", "主仓库自动把更新后的产品部署到测试站。") },
+      { a: "dev", t: L("Check on staging", "测试站检查"), s: L("open and try it", "打开试用"), d: L("You open the staging site and check that your change works.", "你在测试站上打开并检查自己的改动有没有问题。") },
+      { a: "dev", t: L("Email the manager", "邮件通知负责人"), s: L("when it looks right", "确认没问题后"), d: L("Once it looks right on staging, you email the manager.", "在测试站上确认没有问题后，发邮件告诉负责人。") },
+      { a: "sched", t: L("Production", "主站更新"), s: L("every Friday", "每周五定时"), d: L("Every Friday, production updates on a schedule.", "每周五，主站定时更新。") },
+    ] };
+  UI.hintRelease = L("HOVER A STEP", "悬停查看步骤");
+  UI.sharedFrom = L("source", "来源");
+  UI.sharedOpen = L("READ-ONLY · USE, DON'T CHANGE", "只读 · 可以用，不能改");
+
   /* ---------- sections ---------- */
   const S = [];
 
@@ -600,7 +615,7 @@
     feature: { t: "feature", s: L("feature repos", "功能仓库"), d: L("Feature repos: one team, one standalone product, all with the same structure.", "功能仓库：一个团队一个独立产品，结构完全相同。") },
     data: { t: "data", s: L("core data", "核心数据"), d: L("Core tables every feature reads, and the bridge to the real database.", "所有功能都要读的核心表，以及连接真实数据库的适配器。") },
     release: { t: "release", s: L("deploy · monitor", "上线 · 监控"), d: L("Sync, automatic checks, deploy to staging and production, and monitoring.", "同步、自动检查、部署到测试站和主站，以及监控。") },
-    collab: { t: L("Working together", "如何协作"), s: L("rules · daily flow · weekly tasks", "规则 · 日常开发 · 每周任务"), d: L("The rules every team follows and the routine that takes a change from an Issue to production.", "所有团队遵守的规则，以及一个改动从 Issue 到主站的固定流程。") },
+    collab: { t: L("Working together", "如何协作"), s: L("rules · daily development · _shared/", "规则 · 日常开发 · _shared/"), d: L("The rules every team follows, and the route a change takes from your own repo to production every Friday.", "所有团队遵守的规则，以及一个改动从自己的仓库到每周五上线主站的路线。") },
     appendix: { t: L("Appendix", "附录"), s: L("glossary · worked example", "术语表 · 示例"), d: L("Terms, and a check of the template against Growplora.", "术语表，以及用 Growplora 检验模板。") },
   };
 
@@ -679,9 +694,12 @@
     { id: "4", title: L("Working together", "协作"), intro: L("The rules everyone follows and the routines that keep the repos in step.", "所有人遵守的规则，以及让各仓库保持同步的日常流程。"), chapters: [
       { id: "4.1", who: ALL, title: L("Project rules: RULES.md", "项目规则 RULES.md"), blocks: byId("rules") },
       { id: "4.2", who: ALL, title: L("Daily development", "日常开发"), blocks: [
-        { p: L("Every change, from any team, takes the same route from an Issue to production.", "任何团队的任何改动，都走同一条路线：从 Issue 到主站。") },
-      ].concat(workflow.slice(pipeAt, pipeAt + 1)) },
-      { id: "4.3", who: ALL, title: L("Weekly tasks and requests", "每周任务与各类请求"), blocks: workflow.slice(pipeAt + 1) },
+        { p: L("Everyone works only in their own repo. From there every change takes the same route: main picks it up, staging updates on its own, the developer checks it and emails the manager, and production updates every Friday.", "每个人只改自己的仓库。之后每个改动都走同一条路线：主仓库自动更新，测试站自动上线，开发者在测试站检查后发邮件给负责人，每周五定时更新到主站。") },
+        { fig: "release" },
+        { h: L("What everyone can use: _shared/", "所有人都能用的：_shared/") },
+        { p: L("Every repo has a `_shared/` folder. Everyone can use what is in it, but nobody may change it: main overwrites it on every sync. Click an item to see what it holds.", "每个仓库都有一个 `_shared/` 文件夹。里面的内容所有人都可以使用，但不可以修改：主仓库每次同步都会覆盖它。点击任意一项查看它的内容。") },
+        { shared: true },
+      ] },
     ] },
     { id: "A", title: L("Appendix", "附录"), intro: L("Terms, and a check of the template against a real project.", "术语表，以及用真实项目检验模板。"), chapters: [
       { id: "A.1", who: ALL, title: L("Glossary", "术语表"), blocks: byId("glossary") },

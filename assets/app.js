@@ -831,7 +831,93 @@
     });
   }
 
-  const FIGS = { tree: () => figTree("full"), map: figMap, flow: figFlow, switch: figSwitch, pipe: figPipe };
+  /* ---------- FIG: daily development, from your repo to production ---------- */
+  let relTimer = 0;
+  function figRelease() {
+    const f = HB.FIGS.release;
+    const ACT = { dev: "var(--g-login)", auto: "var(--g-ext)", sched: "var(--g-data)" };
+    return figWrap(f, HB.UI.hintRelease, (p, read, note) => {
+      const svg = S("svg", { viewBox: "0 0 920 330", role: "img", "aria-label": t(f.title) });
+      svg.appendChild(S("defs", null, [marker("mk-rel")]));
+      /* legend */
+      Object.keys(ACT).forEach((k, i) => {
+        const g = S("g", { transform: `translate(${20 + i * 170} 8)` });
+        g.appendChild(S("circle", { cx: 5, cy: 0, r: 4, style: `fill:${ACT[k]}` }));
+        g.appendChild(S("text", { class: txtCls("fx-lab"), x: 16, y: 4 }, t(f.actors[k])));
+        svg.appendChild(g);
+      });
+      const W = 230, H = 72;
+      const pos = [[20, 44], [345, 44], [670, 44], [670, 230], [345, 230], [20, 230]];
+      ["M250 80H343", "M575 80H668", "M785 116V228", "M670 266H577", "M345 266H252"].forEach((d) =>
+        svg.appendChild(S("path", { class: "fx-line", d, "marker-end": "url(#mk-rel)" })));
+      const nodes = f.steps.map((s, i) => {
+        const g = boxNode(pos[i][0], pos[i][1], W, H, t(s.t), t(s.s), { num: "0" + (i + 1), stroke: ACT[s.a], cls: s.a === "sched" ? "fx-main" : "" });
+        g.appendChild(S("circle", { cx: W - 14, cy: 13, r: 4, style: `fill:${ACT[s.a]}` }));
+        if (s.a === "auto") g.querySelector(".fx-box").setAttribute("stroke-dasharray", "5 4");
+        svg.appendChild(g);
+        return g;
+      });
+      const travel = S("path", { d: "M135 80H460H785V266H460H135", fill: "none", stroke: "none" });
+      svg.appendChild(travel);
+      const dot = S("circle", { r: 5, fill: "var(--lit)", style: "filter:drop-shadow(0 0 6px rgba(255,255,255,.7))" });
+      svg.appendChild(dot);
+      p.appendChild(svg);
+      const stops = [0, 325, 650, 836, 1161, 1486];
+      const ease = (x) => 1 - Math.pow(1 - x, 3);
+      const setStep = (k) => {
+        nodes.forEach((g, j) => g.classList.toggle("on", j === k));
+        read.textContent = `0${k + 1} / 06 · ${t(f.steps[k].t)}`;
+        note.textContent = t(f.steps[k].d);
+      };
+      const place = (len) => { const pt = travel.getPointAtLength(len); dot.setAttribute("cx", pt.x); dot.setAttribute("cy", pt.y); };
+      requestAnimationFrame(() => place(0));
+      setStep(0);
+      let hold = -1;
+      nodes.forEach((g, k) => {
+        g.style.cursor = "pointer";
+        g.addEventListener("mouseenter", () => { hold = k; setStep(k); place(stops[k]); });
+        g.addEventListener("mouseleave", () => { hold = -1; });
+      });
+      if (REDUCED) return;
+      const my = ++relTimer;
+      let i = 0, tStart = null, phase = "hold";
+      const HOLD = 1700, MOVE = 1000;
+      function frame(ts) {
+        if (my !== relTimer || !document.body.contains(svg)) return;
+        if (hold >= 0) { i = hold; phase = "hold"; tStart = ts; requestAnimationFrame(frame); return; }
+        if (tStart == null) tStart = ts;
+        const dt = ts - tStart;
+        if (phase === "hold") { place(stops[i]); if (dt > HOLD) { phase = "move"; tStart = ts; } }
+        else if (i === stops.length - 1) { i = 0; phase = "hold"; tStart = ts; setStep(0); place(0); }
+        else {
+          const k = Math.min(1, dt / MOVE);
+          place(stops[i] + (stops[i + 1] - stops[i]) * ease(k));
+          if (k >= 1) { i += 1; phase = "hold"; tStart = ts; setStep(i); }
+        }
+        requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    });
+  }
+
+  /* ---------- _shared/ contents as cards that open for detail ---------- */
+  function sharedCards() {
+    const root = decorate(HB.TREES.SHARED, null, null);
+    const box = el("div", { class: "shcards" });
+    (root.c || []).forEach((k) => {
+      const d = t(k.d);
+      const cut = d.search(/[:：]/);
+      const src = cut > 0 ? d.slice(0, cut) : "";
+      const body = cut > 0 ? d.slice(cut + 1).trim() : d;
+      const card = el("details", { class: "shcard" });
+      card.innerHTML = `<summary><span class="shn">${esc(t(k.n))}</span>${src ? `<span class="shs">${md(src)}</span>` : ""}<span class="shx" aria-hidden="true"></span></summary>` +
+        `<div class="shb"><p>${md(body)}</p><p class="shro">${esc(t(HB.UI.sharedOpen))}</p></div>`;
+      box.appendChild(card);
+    });
+    return box;
+  }
+
+  const FIGS = { release: figRelease, tree: () => figTree("full"), map: figMap, flow: figFlow, switch: figSwitch, pipe: figPipe };
 
   /* ---------- blocks ---------- */
   let hCount = 0;
@@ -873,6 +959,7 @@
       const root = decorate(HB.TREES[b.tree], null, null);
       return folderTree(root, { prefix: pre, openDepth: b.tree === "SERVER" || b.tree === "SHARED" ? 9 : 1 });
     }
+    if (b.shared) return sharedCards();
     if (b.legend) {
       const Lg = el("div", { class: "legend" });
       Lg.innerHTML = `<div class="lk">${esc(t(HB.UI.legendSource))}</div><div class="row">${["main", "vis", "login", "feature", "gen"].map(tagHTML).join("")}</div>` +
