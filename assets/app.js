@@ -1511,27 +1511,16 @@
         const lastGroup = gi === G.length - 1;
         addRow("│", "", null, "gap");
         const gd = { kind: "group", name: t(g.title), path: "<app>-main/" + (g.folder || ""), type: "group", owner: g.owner, src: g.src, d: g.d, info: g.info, ex: X["g" + g.id] };
-        addRow("│   ", `<span class="mp-gid">── ${g.no || g.id}</span> ${esc(t(g.title))}`, gd, "ghead");
         const copyRepo = { vis: "vis", login: "login", feature: "feature", data: "data" }[g.src];
         if (g.folder && copyRepo) {
-          /* copied from a sub-repo: folded to its name; click to open that repo */
+          /* copied from a sub-repo: one folded line with its source; click to open that repo */
           const R = M.REPOS[copyRepo];
-          const r = addRow(lastGroup && !g.extra ? "└── " : "├── ", `<b>${esc(g.folder)}</b><span class="mp-pull">${esc(t(U.pulled).replace("{r}", R.name))}</span>`,
-            Object.assign({}, gd, { kind: "folder", name: g.folder, type: "dir", openRepo: copyRepo, where: t(U.openRepo).replace("{r}", R.name) }), "dir top folded");
-          if (g.extra) {
-            const x = g.extra;
-            addRow("├── ", `<b>${esc(x.folder)}</b>`, { kind: "folder", name: x.folder, path: "<app>-main/" + x.folder, type: "dir", owner: x.owner, src: x.src, d: x.d, info: x.info, ex: X["g" + x.gid] }, "dir top");
-            walk(x.items, "│   ", g.id, "", g, true, x);
-          }
-        } else if (g.folder) {
-          addRow(lastGroup ? "└── " : "├── ", `<b>${esc(g.folder)}</b>`, Object.assign({}, gd, { kind: "folder", name: g.folder, type: "dir" }), "dir top");
-          walk(g.items, lastGroup ? "    " : "│   ", g.id, "", g, true);
-          if (g.extra) {
-            const x = g.extra;
-            addRow("├── ", `<b>${esc(x.folder)}</b>`, { kind: "folder", name: x.folder, path: "<app>-main/" + x.folder, type: "dir", owner: x.owner, src: x.src, d: x.d, info: x.info, ex: X["g" + x.gid] }, "dir top");
-            walk(x.items, "│   ", g.id, "", g, true, x);
-          }
-        } else walk(g.items, "", g.id, "", g, lastGroup);
+          addRow("│   ", `<span class="mp-gid">── ${g.no}</span> <b>${esc(t(g.title))}</b><span class="mp-pull">${esc(t(U.pulled).replace("{r}", R.name))}</span>`,
+            Object.assign({}, gd, { type: "dir", openRepo: copyRepo, where: t(U.openRepo).replace("{r}", R.name) }), "ghead folded");
+          return;
+        }
+        addRow("│   ", `<span class="mp-gid">── ${g.no || g.id}</span> ${esc(t(g.title))}`, gd, "ghead");
+        walk(g.items, "", g.id, "", g, lastGroup);
       });
     }
     function buildRepo(id) {

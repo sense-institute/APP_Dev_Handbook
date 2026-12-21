@@ -868,5 +868,5 @@ html[lang="zh-CN"] .mp-explain h3 { font-size: 14px; }
 .mp-explain.in { animation: none; }
 @media (max-width: 1000px) { .mp-grid { grid-template-columns: 1fr; } .mp-tree-wrap { width: auto; } }
 .mp-pull { margin-left: 14px; font-size: 11.5px; color: var(--muted); font-family: var(--sans); }
-.mp-row.folded .mp-n b { text-decoration: underline; text-decoration-color: var(--lo); text-underline-offset: 4px; }
+.mp-row.folded .mp-n b, .mp-row.ghead.folded .mp-n b { text-decoration: underline; text-decoration-color: var(--lo); text-underline-offset: 4px; }
 .mp-row.folded:hover .mp-pull { color: var(--text); }
