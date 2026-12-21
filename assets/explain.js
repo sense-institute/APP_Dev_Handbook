@@ -36,7 +36,7 @@
 
     /* _shared/ in every sub-repo */
     "*:_shared/": E(
-      L("The shared cupboard inside each sub-repo, filled by main: project intro, rules, the site map, notes and fake data for the shared tables. Use it; never change it.", "每个子仓库里的“公共资料柜”，由主仓库自动放进来：项目说明、规则、页面地图、共用表说明和假数据等。只能看和用，不能改。"),
+      L("The shared cupboard inside each sub-repo, filled by main: project intro, rules, the page templates, notes and fake data for the shared tables. Use it; never change it.", "每个子仓库里的“公共资料柜”，由主仓库自动放进来：项目说明、规则、页面样板、共用表说明和假数据等。只能看和用，不能改。"),
       L("A feature developer who wants to know “which slots does the home page have?” opens _shared/html-layout/home.html. To test with fake users, they use the data in _shared/core-mock/.", "功能开发想知道“首页有哪几个空位”，打开 _shared/html-layout/home.html 就行；要用假用户测试，直接用 _shared/core-mock/ 里的数据。")),
 
     /* names that mean the same everywhere */
@@ -222,5 +222,12 @@
       L("Sending a sign-up confirmation email needs the email service's key, which only main holds. Feature developers use a fake email sender during development.", "发报名确认邮件要用邮件服务的密钥，这个密钥只在主仓库里。功能开发在开发时用的是假的发信器。")),
     g07: E(L("The machinery that keeps everything moving: carrying content between repos, publishing the site, copying and backing up the database, and automatic checks.", "让一切自动运转的“机器”：在仓库之间搬内容、发布网站、复制和备份数据库、自动检查。"),
       L("A developer merges at 10:00 → main pulls it in → staging updates → they check and email the project manager → Friday it goes live.", "开发者 10:00 合并改动 → 主仓库拉进来 → 测试站更新 → 开发者检查后发邮件给负责人 → 周五上线。")),
+    /* only in the sub-repos */
+    "*:playground/": E(
+      L("A small shell that runs this repo on its own: pretend sign-in plus fake data, no main needed. Claude and the automatic tests use it.", "让这个仓库自己就能跑起来的小外壳：模拟登录 + 假数据，不需要主仓库。Claude 开发和自动测试都用它。"),
+      L("The activity-list developer runs it, signs in as fake parent Wang, and sees the list filled with fake activities, all without touching the real site.", "做活动列表的开发运行它，以假家长小王的身份登录，就能看到填满假活动的列表，完全不碰真实网站。")),
+    "*:.github/workflows/check.yml": E(
+      L("This repo's own automatic check: every time someone opens a PR, it builds the code and runs the smoke tests on fake data.", "这个仓库自己的自动检查：每次有人提 PR，就自动打包代码，并用假数据跑冒烟测试。"),
+      L("A login change breaks the sign-in page; the PR shows a red cross before anyone merges it.", "某次改动把登录页弄坏了，PR 上会先出现一个红叉，合并之前就能发现。")),
   };
 })();

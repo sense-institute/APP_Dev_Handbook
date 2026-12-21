@@ -1354,9 +1354,114 @@
     return f.length > cut ? f.slice(0, cut - 1) + "…" : f;
   };
 
-  let mapPin = null, mapTeam = null;
+  /* ---------- architecture diagram: repos, main, staging, production, with the six steps on it ---------- */
+  function archMap(onPick) {
+    const F = HB.MAP.FLOW, steps = HB.FIGS.release.steps;
+    const svg = S("svg", { class: "mp-arch-svg", viewBox: "0 0 760 330", role: "img", "aria-label": t(F.title) });
+    const defs = S("defs");
+    [["ma-a", "var(--hi)"], ["ma-b", "var(--muted)"]].forEach(([id, c]) => {
+      const m = S("marker", { id, viewBox: "0 0 10 10", refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: "auto-start-reverse" });
+      m.appendChild(S("path", { d: "M0 1L9 5L0 9", fill: "none", stroke: c, "stroke-width": 1.4 }));
+      defs.appendChild(m);
+    });
+    svg.appendChild(defs);
+    const boxes = {};
+    const box = (id, x, y, w, h, title, sub, cls) => {
+      const g = S("g", { class: "ma-node " + (cls || ""), "data-repo": id || null, tabindex: id ? 0 : null, role: id ? "button" : null });
+      g.appendChild(S("rect", { x, y, width: w, height: h, rx: 6 }));
+      g.appendChild(S("text", { class: txtCls("ma-t"), x: x + w / 2, y: y + (sub ? h / 2 - 3 : h / 2 + 5) }, title));
+      if (sub) g.appendChild(S("text", { class: txtCls("ma-s"), x: x + w / 2, y: y + h / 2 + 15 }, sub));
+      svg.appendChild(g);
+      if (id) {
+        boxes[id] = g;
+        g.addEventListener("click", () => onPick(id));
+        g.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onPick(id); } });
+      }
+      return g;
+    };
+    const badge = (n, x, y) => {
+      const g = S("g", { class: "ma-badge", "data-step": n });
+      g.appendChild(S("circle", { cx: x, cy: y, r: 10 }));
+      g.appendChild(S("text", { x, y: y + 4 }, String(n)));
+      svg.appendChild(g);
+      return g;
+    };
+    const line = (d, dashed, mk) => svg.appendChild(S("path", { class: dashed ? "ma-down" : "ma-up", d, "marker-end": `url(#${mk || (dashed ? "ma-b" : "ma-a")})` }));
+    /* row 1: the four sub-repos */
+    const W = 160, GAP = 16, X0 = 40, TY = 6, TH = 54;
+    const ids = ["vis", "login", "data", "feature"];
+    const cx = {};
+    F.subs.forEach((r, i) => {
+      const x = X0 + i * (W + GAP);
+      box(ids[i], x, TY, W, TH, r.repo, t(r.who), "sub");
+      cx[ids[i]] = x + W / 2;
+    });
+    /* main */
+    const MX = 40, MY = 122, MW = 688, MH = 56;
+    box("main", MX, MY, MW, MH, "<app>-main", t(F.mainWho), "main");
+    ids.forEach((id) => {
+      line(`M${cx[id] - 12} ${TY + TH + 3}V${MY - 3}`);
+      line(`M${cx[id] + 12} ${MY - 3}V${TY + TH + 5}`, true);
+    });
+    /* staging and production */
+    const BY = 236, BH = 50, BW = 220, sx = 120, px = 760 - 32 - BW;
+    box(null, sx, BY, BW, BH, t(F.staging), t(F.stagingWhen), "stage");
+    box(null, px, BY, BW, BH, t(F.prod), t(F.prodWhen), "prod");
+    line(`M${sx + BW / 2} ${MY + MH + 3}V${BY - 3}`);
+    line(`M${sx + BW + 3} ${BY + BH / 2}H${px - 3}`);
+    /* the six steps, placed where they happen */
+    const bads = [badge(1, 22, TY + TH / 2), badge(2, 22, (TY + TH + MY) / 2), badge(3, sx + BW / 2 - 22, (MY + MH + BY) / 2),
+      badge(4, sx - 16, BY + BH / 2), badge(5, (sx + BW + px) / 2, BY + BH / 2 - 16), badge(6, px + BW + 16 > 750 ? px - 16 : px + BW + 16, BY + BH / 2)];
+    /* key */
+    const KY = 318;
+    svg.appendChild(S("path", { class: "ma-up", d: `M40 ${KY - 4}H74`, "marker-end": "url(#ma-a)" }));
+    svg.appendChild(S("text", { class: txtCls("ma-l"), x: 82, y: KY }, t(F.upLabel)));
+    svg.appendChild(S("path", { class: "ma-down", d: `M380 ${KY - 4}H414`, "marker-end": "url(#ma-b)" }));
+    svg.appendChild(S("text", { class: txtCls("ma-l"), x: 422, y: KY }, t(F.downLabel)));
+
+    /* a dot walks the route, one sub-repo after another */
+    const dot = S("circle", { class: "ma-dot", r: 4.5 });
+    svg.appendChild(dot);
+    const cap = el("p", { class: "mp-step" });
+    const setStep = (k) => {
+      bads.forEach((b, j) => b.classList.toggle("on", j === k));
+      cap.innerHTML = `<b>${esc(t(HB.MAP.UI.step))} ${k + 1}/6 · ${esc(t(steps[k].t))}</b>${esc(t(steps[k].d))}`;
+    };
+    const legs = (id) => [
+      { step: 0, hold: 1300, at: [cx[id] - 12, TY + TH + 3] },
+      { step: 1, move: [[cx[id] - 12, TY + TH + 3], [cx[id] - 12, MY - 3]] },
+      { step: 2, move: [[sx + BW / 2, MY + MH + 3], [sx + BW / 2, BY - 3]] },
+      { step: 3, hold: 1300, at: [sx + BW / 2, BY - 3] },
+      { step: 4, move: [[sx + BW + 3, BY + BH / 2], [px - 3, BY + BH / 2]] },
+      { step: 5, hold: 1500, at: [px - 3, BY + BH / 2] },
+    ];
+    let order = 0, plan = legs(ids[0]), li = 0, t0 = null, seen = false;
+    const put = (x, y) => { dot.setAttribute("cx", x); dot.setAttribute("cy", y); };
+    setStep(0); put(...plan[0].at);
+    if (!REDUCED) requestAnimationFrame(function frame(ts) {
+      if (svg.isConnected) seen = true; else if (seen) return;
+      if (t0 === null) { t0 = ts; setStep(plan[li].step); }
+      const leg = plan[li], dt = ts - t0;
+      if (leg.hold != null) { put(...leg.at); if (dt > leg.hold) { li++; t0 = null; } }
+      else {
+        const k = Math.min(1, dt / 900), e = 1 - Math.pow(1 - k, 3);
+        const [[x1, y1], [x2, y2]] = leg.move;
+        put(x1 + (x2 - x1) * e, y1 + (y2 - y1) * e);
+        if (k >= 1) { li++; t0 = null; }
+      }
+      if (li >= plan.length) { order = (order + 1) % ids.length; plan = legs(ids[order]); li = 0; }
+      requestAnimationFrame(frame);
+    });
+    const wrap = el("div", { class: "mp-arch" });
+    wrap.appendChild(svg);
+    wrap.appendChild(cap);
+    wrap._select = (id) => Object.keys(boxes).forEach((k) => boxes[k].classList.toggle("sel", k === id));
+    return wrap;
+  }
+
+  let mapPin = null, mapTeam = null, mapRepo = "main";
   function renderMap() {
-    const M = HB.MAP, U = M.UI;
+    const M = HB.MAP, U = M.UI, X = HB.EXPLAIN || {};
     const app = $("#app");
     app.className = "map";
     document.body.classList.add("is-map");
@@ -1369,157 +1474,167 @@
           M.TEAMS.map((tm) => `<button type="button" data-team="${tm.id}" aria-pressed="false">${esc(t(M.OWNER[tm.id]))}</button>`).join("") + `</div>
       </header>
       <div class="mp-grid">
-        <aside class="mp-panel"><div class="mp-panel-in" aria-live="polite"></div></aside>
-        <div class="mp-tree-wrap"><p class="mp-hint">${esc(t(U.hint))}</p><div class="mp-tree" role="tree"></div></div>
+        <aside class="mp-left">
+          <div class="mp-arch-slot"></div>
+          <div class="mp-explain" aria-live="polite"></div>
+        </aside>
+        <div class="mp-tree-wrap"><p class="mp-hint"></p><div class="mp-tree" role="tree"></div></div>
       </div>`;
-    const panel = $(".mp-panel-in", app), tree = $(".mp-tree", app);
-    const rows = [];
-    let curGid = "root";
+    const explain = $(".mp-explain", app), tree = $(".mp-tree", app), hint = $(".mp-hint", app), wrapEl = $(".mp-tree-wrap", app);
+    const arch = archMap((id) => { mapTeam = null; markTeam(null); setRepo(id); });
+    $(".mp-arch-slot", app).appendChild(arch);
+    let rows = [];
+    const chip = (label, value) => `<span class="mp-chip"><i>${esc(t(label))}</i>${esc(value)}</span>`;
+    const typeOf = (name, kids) => (kids || /\/$/.test(name) ? "dir" : "file");
+
+    /* ---- the tree on the right ---- */
     const addRow = (glyph, label, data, cls) => {
-      const r = el("div", { class: "mp-row " + (cls || ""), tabindex: data ? 0 : null, role: data ? "treeitem" : null, style: data ? `--ink:${M.SRC[data.src].ink}` : null });
+      const r = el("div", { class: "mp-row " + (cls || ""), tabindex: data ? 0 : null, role: data ? "treeitem" : null });
       r.innerHTML = `<span class="mp-g">${esc(glyph)}</span><span class="mp-n">${label}</span>`;
       r._data = data;
-      r._gid = curGid;
-      if (data) data.type = /\broot\b/.test(cls || "") ? "root" : /\bghead\b/.test(cls || "") ? "group" : /\bdir\b/.test(cls || "") ? "dir" : "file";
       tree.appendChild(r);
       if (data) rows.push(r);
       return r;
     };
-    /* root */
-    addRow("", `<b>${esc(M.root.n)}</b>`, { kind: "root", gid: "root", name: M.root.n, path: M.root.n, d: M.root.d, src: "main", owner: "pm", info: M.root.info }, "root");
-    const G = M.GROUPS;
-    const walk = (items, prefix, gid, rel, g, lastAll, over) => {
-      items.forEach((k, i) => {
-        const last = i === items.length - 1 && lastAll;
-        const name = t(k.n);
-        const path = rel + name;
-        const o = over || {};
-        const data = { kind: "item", name, rel: path, gid: o.gid || gid, path: "<app>-main/" + (o.folder || g.folder || "") + path, d: k.d, src: o.src || g.src, owner: o.owner || g.owner, sh: k.sh, copy: !!M.SRC[o.src || g.src].copy,
-          info: M.EXTRA[gid + "/" + path] || [], note: shortNote(k.d), group: g };
-        addRow(prefix + (last ? "└── " : "├── "), esc(name), data, (k.c && k.c.length) || /\/$/.test(name) ? "dir" : "file");
-        if (k.c && k.c.length) walk(k.c, prefix + (last ? "    " : "│   "), gid, path, g, true, over);
+    function buildMain() {
+      const G = M.GROUPS;
+      addRow("", `<b>${esc(M.root.n)}</b>`, { kind: "root", name: M.root.n, path: M.root.n, type: "root", owner: "pm", src: "main", ex: X.root }, "root");
+      const walk = (items, prefix, gid, rel, g, lastAll, over) => {
+        items.forEach((k, i) => {
+          const last = i === items.length - 1 && lastAll, name = t(k.n), path = rel + name, o = over || {};
+          const src = o.src || g.src, egid = o.gid || gid;
+          addRow(prefix + (last ? "└── " : "├── "), esc(name), { kind: "item", name, path: "<app>-main/" + (o.folder || g.folder || "") + path, type: typeOf(name, k.c && k.c.length),
+            owner: o.owner || g.owner, src, d: k.d, info: M.EXTRA[gid + "/" + path] || [],
+            ex: X[`${egid}/${path}`] || X[`${egid}:${name}`] || X[`*:${name}`] }, (k.c && k.c.length) || /\/$/.test(name) ? "dir" : "file");
+          if (k.c && k.c.length) walk(k.c, prefix + (last ? "    " : "│   "), gid, path, g, true, over);
+        });
+      };
+      G.forEach((g, gi) => {
+        const lastGroup = gi === G.length - 1;
+        addRow("│", "", null, "gap");
+        const gd = { kind: "group", name: t(g.title), path: "<app>-main/" + (g.folder || ""), type: "group", owner: g.owner, src: g.src, d: g.d, info: g.info, ex: X["g" + g.id] };
+        addRow("│   ", `<span class="mp-gid">── ${g.no || g.id}</span> ${esc(t(g.title))}`, gd, "ghead");
+        if (g.folder) {
+          addRow(lastGroup ? "└── " : "├── ", `<b>${esc(g.folder)}</b>`, Object.assign({}, gd, { kind: "folder", name: g.folder, type: "dir" }), "dir top");
+          walk(g.items, lastGroup ? "    " : "│   ", g.id, "", g, true);
+          if (g.extra) {
+            const x = g.extra;
+            addRow("├── ", `<b>${esc(x.folder)}</b>`, { kind: "folder", name: x.folder, path: "<app>-main/" + x.folder, type: "dir", owner: x.owner, src: x.src, d: x.d, info: x.info, ex: X["g" + x.gid] }, "dir top");
+            walk(x.items, "│   ", g.id, "", g, true, x);
+          }
+        } else walk(g.items, "", g.id, "", g, lastGroup);
       });
-    };
-    G.forEach((g, gi) => {
-      const lastGroup = gi === G.length - 1;
-      curGid = g.id;
-      addRow("│", "", null, "gap");
-      const gdata = { kind: "group", name: t(g.title), path: "<app>-main/" + (g.folder || ""), d: g.d, src: g.src, owner: g.owner, info: g.info, group: g, note: t(M.SRC[g.src].tag), copy: !!M.SRC[g.src].copy };
-      addRow("│   ", `<span class="mp-gid">── ${g.no || g.id}</span> ${esc(t(g.title))} <span class="mp-rule"></span>`, gdata, "ghead");
-      if (M.SRC[g.src].copy) {
-        const repo = M.SRC[g.src].copy;
-        addRow("├── ", "_shared/", { kind: "item", name: "_shared/", rel: "_shared/", gid: g.id, path: repo + "/_shared/", d: g.d, src: "shared", owner: "pm",
-          info: M.sharedInfo(repo), group: g }, "dir");
-      }
-      if (g.folder) {
-        addRow(lastGroup ? "└── " : "├── ", `<b>${esc(g.folder)}</b>`, Object.assign({}, gdata, { kind: "folder", name: g.folder, rel: g.folder, gid: g.id, note: shortNote(g.d) }), "dir top");
-        walk(g.items, lastGroup ? "    " : "│   ", g.id, "", g, true);
-        if (g.extra) {
-          const x = g.extra;
-          addRow("├── ", `<b>${esc(x.folder)}</b>`, { kind: "folder", name: x.folder, rel: x.folder, gid: x.gid, exKey: "g" + x.gid, path: "<app>-main/" + x.folder,
-            d: x.d, src: x.src, owner: x.owner, info: x.info, group: g }, "dir top");
-          walk(x.items, "│   ", g.id, "", g, true, x);
-        }
-      } else {
-        walk(g.items, "", g.id, "", g, lastGroup);
-      }
-    });
+    }
+    function buildRepo(id) {
+      const R = M.REPOS[id], T = HB.TREES[R.tree];
+      const shared = HB.TREES.SHARED.c;
+      addRow("", `<b>${esc(R.name)}/</b>`, { kind: "root", name: R.name + "/", path: R.name + "/", type: "root", owner: R.owner, ex: X["g" + R.gid], where: t(U.toMain).replace("{f}", R.mainFolder) }, "root");
+      const walk = (items, prefix, rel, ctx) => {
+        items.forEach((k, i) => {
+          const last = i === items.length - 1, name = t(k.n), path = rel + name;
+          const top = rel === "";
+          const isShared = ctx === "shared" || (top && name === "_shared/");
+          const only = ctx === "only" || (top && (name === "playground/" || name.startsWith(".github/")));
+          let data;
+          if (ctx === "shared") {
+            const from = (k.from || []).map((f) => "<app>-main/" + f).join(" + ");
+            data = { kind: "item", name, path: R.name + "/_shared/" + path, type: typeOf(name, false), owner: "pm",
+              where: t(U.fromMain).replace("{f}", from) + (k.how && k.how !== "copy" ? " · " + t(k.how) : ""), ex: { say: k.d } };
+          } else if (isShared) {
+            data = { kind: "item", name, path: R.name + "/" + path, type: "dir", owner: "pm", where: t(U.fromMain).replace("{f}", "<app>-main"), ex: X["*:_shared/"], info: M.sharedInfo(R.name) };
+          } else {
+            data = { kind: "item", name, path: R.name + "/" + path, type: typeOf(name, k.c && k.c.length), owner: R.owner,
+              where: only ? t(U.onlyHere) : t(U.toMain).replace("{f}", R.mainFolder + path),
+              ex: X[`${R.gid}/${path}`] || X[`${R.gid}:${name}`] || X[`*:${name}`] || { say: k.d }, info: M.EXTRA[R.gid + "/" + path] || [] };
+          }
+          addRow(prefix + (last ? "└── " : "├── "), esc(name), data, data.type === "dir" ? "dir" : "file");
+          const kids = isShared && ctx !== "shared" ? shared : k.c;
+          if (kids && kids.length) walk(kids, prefix + (last ? "    " : "│   "), isShared && ctx !== "shared" ? "" : path, isShared ? "shared" : only ? "only" : ctx);
+        });
+      };
+      walk(T.c, "", "", null);
+    }
 
-    /* panel */
-    const chip = (label, value, style) => `<span class="mp-chip"${style ? ` style="${style}"` : ""}><i>${esc(t(label))}</i>${esc(value)}</span>`;
+    /* ---- the explanation area on the left ---- */
     function show(data) {
-      panel.innerHTML = "";
-      panel.classList.remove("in"); void panel.offsetWidth; panel.classList.add("in");
+      explain.classList.remove("in"); void explain.offsetWidth; explain.classList.add("in");
       if (!data) {
-        panel.innerHTML = `<p class="mp-path">${esc(t(U.kicker))}</p><h2>${esc(t(HB.UI.title))}</h2><p class="mp-desc">${md(t(HB.UI.lede))}</p>`;
-        M.idle.blocks.forEach((b) => panel.appendChild(b.legendMap ? flowMap() : block(b)));
-        scrub(panel);
+        const R = M.REPOS[mapRepo];
+        const ex = mapRepo === "main" ? X.root : X["g" + R.gid];
+        explain.innerHTML = `<p class="mp-path">${esc(t(U.viewing))} · ${esc(R.name)} ${esc(t(U.onGithub))}</p>` +
+          `<h2>${esc(R.name)}</h2><div class="mp-chips">${chip(U.owner, t(M.OWNER[R.owner]))}</div>` +
+          (ex ? `<p class="mp-desc">${md(t(ex.say))}</p>` + (ex.eg ? `<div class="mp-eg"><b>${esc(t(U.eg))}</b><p>${md(t(ex.eg))}</p></div>` : "") : "") +
+          `<p class="mp-tip">${esc(t(U.hint))}</p>`;
+        scrub(explain);
         return;
       }
-      const src = M.SRC[data.src];
-      const X = HB.EXPLAIN || {};
-      const ex = data.kind === "root" ? X.root
-        : data.kind === "group" || data.kind === "folder" ? X[data.exKey || "g" + data.group.id]
-        : X[`${data.gid}/${data.rel}`] || X[`${data.gid}:${data.name}`] || X[`*:${data.name}`] || null;
+      const ex = data.ex;
       const pin = mapPin && mapPin._data === data ? `<button type="button" class="mp-unpin">${esc(t(U.pinned))} · ${esc(t(U.clear))} ✕</button>` : "";
-      panel.innerHTML = `<p class="mp-path">${esc(data.path)}</p>${pin}` +
-        `<h2 style="--ink:${src.ink}">${esc(data.name)}</h2>` +
-        `<div class="mp-chips">` + chip(U.type, t(U.types[data.type || "file"])) + chip(U.source, t(src.tag), `--ink:${src.ink}`) + chip(U.owner, t(M.OWNER[data.owner])) +
-        `</div>` +
-        `<p class="mp-desc">${md(t(ex ? ex.say : data.d))}</p>` +
-        (ex && ex.eg ? `<div class="mp-eg"><b>${esc(t(U.eg))}</b><p>${md(t(ex.eg))}</p></div>` : "");
+      let where = data.where;
+      if (!where && data.src) where = t(M.SRC[data.src].tag);
       const to = M.SHARE_OF[data.path.replace(/^<app>-main\//, "")];
-      if (to) panel.insertAdjacentHTML("beforeend", `<p class="mp-pushed">→ ${esc(t(U.pushedTo))} <code>_shared/${esc(to.n)}</code> · ${esc(to.how === "copy" ? t(U.copied) : t(to.how))}</p>`);
-      if (data.copy && data.kind !== "item") panel.appendChild(block(M.copyNote(data.src)));
-      else if (data.copy) panel.insertAdjacentHTML("beforeend", `<p class="mp-copyline" style="--ink:${src.ink}">⇠ ${esc(t(U.noteCopy))}</p>`);
-      (data.info || []).forEach((b) => { if (b) panel.appendChild(block(b)); });
-      scrub(panel);
+      explain.innerHTML = `<p class="mp-path">${esc(data.path)}</p>${pin}<h2>${esc(data.name)}</h2>` +
+        `<div class="mp-chips">${chip(U.type, t(U.types[data.type || "file"]))}${chip(U.owner, t(M.OWNER[data.owner]))}</div>` +
+        (where ? `<p class="mp-where">${esc(where)}</p>` : "") +
+        (to ? `<p class="mp-where">→ ${esc(t(U.pushedTo))} _shared/${esc(to.n)}</p>` : "") +
+        `<p class="mp-desc">${md(t(ex && ex.say ? ex.say : data.d))}</p>` +
+        (ex && ex.eg ? `<div class="mp-eg"><b>${esc(t(U.eg))}</b><p>${md(t(ex.eg))}</p></div>` : "");
+      const info = (data.info || []).filter(Boolean);
+      if (info.length) {
+        const more = el("details", { class: "mp-more" });
+        more.innerHTML = `<summary>${esc(t(U.more))}</summary>`;
+        info.forEach((b) => more.appendChild(block(b)));
+        explain.appendChild(more);
+      }
+      scrub(explain);
     }
-    function legendMap() {
-      const box = el("div", { class: "mp-legend" });
-      box.innerHTML = Object.keys(M.SRC).map((k) => `<span><i>${M.SRC[k].copy ? "⇠" : k === "gen" ? "⚙" : "■"}</i>${esc(t(M.SRC[k].tag))}</span>`).join("");
-      return box;
+    function showTeam(id) {
+      const tm = M.TEAMS.find((x) => x.id === id);
+      explain.classList.remove("in"); void explain.offsetWidth; explain.classList.add("in");
+      explain.innerHTML = `<p class="mp-path">${esc(t(U.team))}</p><h2>${esc(t(M.OWNER[tm.id]))}</h2>`;
+      tm.blocks.forEach((b) => explain.appendChild(block(b)));
+      scrub(explain);
     }
-    const current = () => (mapPin ? mapPin._data : null);
     const mark = (r) => rows.forEach((x) => x.classList.toggle("on", x === r));
-    rows.forEach((r) => {
-      r.addEventListener("mouseenter", () => { if (!mapPin) { mark(r); show(r._data); } });
-      r.addEventListener("focus", () => { if (!mapPin) { mark(r); show(r._data); } });
-      r.addEventListener("click", () => {
-        if (mapPin === r) { mapPin = null; r.classList.remove("pin"); show(r._data); return; }
-        if (mapPin) mapPin.classList.remove("pin");
-        mapPin = r; r.classList.add("pin"); mark(r); show(r._data);
+    function bindRows() {
+      rows.forEach((r) => {
+        r.addEventListener("mouseenter", () => { if (!mapPin) { mark(r); show(r._data); } });
+        r.addEventListener("focus", () => { if (!mapPin) { mark(r); show(r._data); } });
+        r.addEventListener("click", () => {
+          if (mapPin === r) { mapPin = null; r.classList.remove("pin"); show(r._data); return; }
+          if (mapPin) mapPin.classList.remove("pin");
+          mapPin = r; r.classList.add("pin"); mark(r); show(r._data);
+        });
+        r.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); r.click(); } });
       });
-      r.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); r.click(); } });
-    });
-    tree.addEventListener("mouseleave", () => { if (!mapPin) { mark(null); if (mapTeam) showTeam(mapTeam, true); else show(null); } });
-    panel.addEventListener("click", (e) => { if (e.target.closest(".mp-unpin")) { mapPin.classList.remove("pin"); mapPin = null; mark(null); show(null); } });
+    }
+    const idle = () => { if (mapTeam) showTeam(mapTeam); else show(null); };
+    tree.addEventListener("mouseleave", () => { if (!mapPin) { mark(null); idle(); } });
+    explain.addEventListener("click", (e) => { if (e.target.closest(".mp-unpin")) { mapPin.classList.remove("pin"); mapPin = null; mark(null); idle(); } });
     if (!renderMap._esc) {
       renderMap._esc = true;
-      document.addEventListener("keydown", (e) => { if (e.key === "Escape" && mapPin) { mapPin.classList.remove("pin"); mapPin = null; document.querySelectorAll(".mp-row.on").forEach((x) => x.classList.remove("on")); renderMap._show(null); } });
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape" && mapPin) { mapPin.classList.remove("pin"); mapPin = null; document.querySelectorAll(".mp-row.on").forEach((x) => x.classList.remove("on")); renderMap._idle(); } });
     }
-    renderMap._show = show;
+    renderMap._idle = idle;
 
-    /* teams */
-    const wrapEl = $(".mp-tree-wrap", app);
-    const scrollTreeTo = (r) => {
-      const top = r.getBoundingClientRect().top - wrapEl.getBoundingClientRect().top + wrapEl.scrollTop - 44;
-      wrapEl.scrollTo({ top: Math.max(0, top), behavior: REDUCED ? "auto" : "smooth" });
-    };
-    function showTeam(id, noScroll) {
-      const tm = M.TEAMS.find((x) => x.id === id);
-      app.querySelectorAll("[data-team]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.team === id ? "true" : "false"));
-      tree.classList.toggle("teamed", !!tm);
-      rows.concat(Array.from(tree.querySelectorAll(".mp-row.gap"))).forEach((r) => r.classList.toggle("team-on", !!tm && tm.groups.includes(r._gid)));
-      if (mapPin) { mapPin.classList.remove("pin"); mapPin = null; }
-      mark(null);
-      if (!tm) { show(null); return; }
-      panel.innerHTML = "";
-      panel.classList.remove("in"); void panel.offsetWidth; panel.classList.add("in");
-      panel.insertAdjacentHTML("beforeend", `<p class="mp-path">${esc(t(U.team))}</p><h2>${esc(t(M.OWNER[tm.id]))}</h2>` +
-        `<div class="mp-chips">${tm.groups.filter((g) => g !== "root").map((g) => `<button type="button" class="mp-chip mp-jump" data-g="${g}">${G.find((x) => x.id === g).no} · ${esc(t(G.find((x) => x.id === g).title))}</button>`).join("")}</div>`);
-      tm.blocks.forEach((b) => panel.appendChild(block(b)));
-      scrub(panel);
-      const first = tree.querySelector(`.mp-row.ghead.team-on`) || tree.querySelector(".mp-row.root");
-      if (first && !noScroll) scrollTreeTo(first);
-      mapTeam = id;
+    function setRepo(id) {
+      mapRepo = id; mapPin = null;
+      tree.innerHTML = ""; rows = [];
+      if (id === "main") buildMain(); else buildRepo(id);
+      bindRows();
+      arch._select(id);
+      hint.innerHTML = `<b>${esc(M.REPOS[id].name)}</b> ${esc(t(U.onGithub))} · ${esc(t(U.pickRepo))}`;
+      wrapEl.scrollTop = 0;
+      idle();
     }
+    const markTeam = (id) => app.querySelectorAll("[data-team]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.team === id ? "true" : "false"));
     app.querySelectorAll("[data-team]").forEach((b) => b.addEventListener("click", () => {
       const id = b.dataset.team === mapTeam ? null : b.dataset.team;
-      mapTeam = id; showTeam(id);
+      mapTeam = id; markTeam(id);
+      setRepo(id ? M.TEAM_REPO[id] : mapRepo);
     }));
-    panel.addEventListener("click", (e) => {
-      const j = e.target.closest(".mp-jump"); if (!j) return;
-      const h = Array.from(tree.querySelectorAll(".mp-row.ghead")).find((r) => r._gid === j.dataset.g);
-      if (h) scrollTreeTo(h);
-    });
-    /* keep a pin across a language switch */
-    if (mapPin) {
-      const p = mapPin._data.path, k = mapPin._data.kind;
-      mapPin = rows.find((r) => r._data.path === p && r._data.kind === k) || null;
-      if (mapPin) { mapPin.classList.add("pin"); mark(mapPin); }
-    }
-    if (mapTeam && !mapPin) showTeam(mapTeam); else show(current());
+    markTeam(mapTeam);
+    setRepo(mapRepo);
   }
 
   function route() {

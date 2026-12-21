@@ -18,7 +18,6 @@
   const routeBlocks = [
     { h: L("From a change to production", "从改动到上线") },
     { ol: route },
-    { routeFlow: true },
   ];
   const ROUTE_WHO = { dev: L("developer", "开发者"), auto: L("automatic", "自动"), sched: L("every Friday", "每周五") };
 
@@ -112,7 +111,7 @@
       ] },
       { h: L("Can use, never change", "可以用，不能改") },
       { ul: [L("Everything in `_shared/`.", "`_shared/` 里的全部内容。")] },
-    ].concat(routeBlocks) },
+    ] },
     { id: "login", groups: ["02", "05"], blocks: [
       { p: L("Looks after who you are and what you may do, and every table that more than one feature uses.", "负责“你是谁、你能做什么”，以及所有不止一个功能要用的共用表。") },
       { h: L("Looks after", "负责") },
@@ -132,7 +131,7 @@
         L("You add the column or table in `<app>-data`, update `tables.md` and `mock/`, and add the field to the collection screen.", "你在 `<app>-data` 里加列或加表，更新 `tables.md` 和 `mock/`，并在收集界面上加上这一项。"),
         L("Main copies it in; the feature starts reading it.", "主仓库自动复制过来，功能开始读取。"),
       ] },
-    ].concat(routeBlocks) },
+    ] },
     { id: "feature", groups: ["03"], blocks: [
       { p: L("One feature, one repo, one small product: you design its screens and look, write its logic, and keep its own tables.", "一个功能一个仓库，就是一个独立的小产品：你自己设计界面和视觉，自己写逻辑，自己管数据表。") },
       { h: L("Looks after", "负责") },
@@ -147,7 +146,7 @@
       ] },
       { h: L("Never", "不能做") },
       { ul: [L("Reference another feature's code or tables.", "引用其他功能的代码或数据表。")] },
-    ].concat(routeBlocks) },
+    ] },
   ];
 
   /* the flow diagram in the idle panel */
@@ -170,8 +169,17 @@
     checkLabel: L("check, then email", "检查后发邮件"),
   };
 
+  const REPOS = {
+    main: { name: "<app>-main", owner: "pm", gid: "root" },
+    vis: { name: "<app>-siteframe_vis", owner: "web", gid: "01", tree: "VIS_REPO", mainFolder: "siteframe_vis/" },
+    login: { name: "<app>-login", owner: "login", gid: "02", tree: "LOGIN_REPO", mainFolder: "login/" },
+    data: { name: "<app>-data", owner: "login", gid: "05", tree: "DATA_REPO", mainFolder: "data/" },
+    feature: { name: "<app>-feature-x", owner: "feature", gid: "03", tree: "FEATURE_REPO", mainFolder: "<feature-a>/" },
+  };
+  const TEAM_REPO = { pm: "main", web: "vis", login: "login", feature: "feature" };
+
   HB.MAP = {
-    FLOW, ROUTE_WHO,
+    FLOW, ROUTE_WHO, REPOS, TEAM_REPO,
     GROUPS, EXTRA, SRC, OWNER, copyNote, TEAMS,
     /* source path in main -> where it lands in every sub-repo's _shared/ */
     SHARE_OF: HB.TREES.SHARED.c.reduce((m, k) => { (k.from || []).forEach((f) => { m[f] = { n: k.n, how: k.how }; }); return m; }, {}),
@@ -200,6 +208,14 @@
       team: L("I am", "我是"), teamClear: L("everyone", "全部"),
       teamOwns: L("Looks after", "负责的模块"),
       eg: L("For example", "举个例子"),
+      more: L("More detail", "更多说明"),
+      viewing: L("Showing", "正在查看"), onGithub: L("repo on GitHub", "仓库（GitHub）"),
+      pickRepo: L("Click a repo in the diagram to see its files on the right", "点击图中的仓库，右边显示它的文件"),
+      whereTo: L("Goes to", "去向"), whereFrom: L("Comes from", "来源"),
+      toMain: L("copied into main as {f}", "自动复制到主仓库的 {f}"),
+      onlyHere: L("only in this repo; not copied into main", "只在这个仓库里，不复制到主仓库"),
+      fromMain: L("pushed by main · read-only ← {f}", "主仓库推送 · 只读 ← {f}"),
+      step: L("Step", "步骤"),
       copied: L("copied as is", "原样复制"),
       pushedTo: L("Also sent to every sub-repo as", "也会推送到每个子仓库："),
       type: L("Type", "类型"),
