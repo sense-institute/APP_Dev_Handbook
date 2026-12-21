@@ -1469,9 +1469,7 @@
     if (bar) document.documentElement.style.setProperty("--barh", bar.offsetHeight + "px");
     app.innerHTML = `
       <header class="mp-head">
-        <div><p class="kicker">${esc(t(U.kicker))}</p><h1>${esc(t(HB.UI.title))}</h1></div>
-        <div class="mp-teams" role="group" aria-label="${esc(t(U.team))}"><span class="mp-tl">${esc(t(U.team))}</span>` +
-          M.TEAMS.map((tm) => `<button type="button" data-team="${tm.id}" aria-pressed="false">${esc(t(M.OWNER[tm.id]))}</button>`).join("") + `</div>
+        <h1>${esc(t(HB.UI.title))}</h1>
       </header>
       <div class="mp-grid">
         <aside class="mp-left">
@@ -1628,12 +1626,7 @@
       idle();
     }
     const markTeam = (id) => app.querySelectorAll("[data-team]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.team === id ? "true" : "false"));
-    app.querySelectorAll("[data-team]").forEach((b) => b.addEventListener("click", () => {
-      const id = b.dataset.team === mapTeam ? null : b.dataset.team;
-      mapTeam = id; markTeam(id);
-      setRepo(id ? M.TEAM_REPO[id] : mapRepo);
-    }));
-    markTeam(mapTeam);
+    mapTeam = null;
     setRepo(mapRepo);
   }
 

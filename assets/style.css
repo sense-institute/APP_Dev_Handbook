@@ -860,3 +860,10 @@ html[lang="zh-CN"] .mp-explain h3 { font-size: 14px; }
 .mp-arch-svg { max-height: 36vh; margin: 0 auto; }
 .mp-step { min-height: 2.8em; }
 .ma-node.sub .ma-t { font-size: 12.5px; }
+/* steady layout: fixed column widths and fixed caption height, so switching repos moves nothing */
+.mp-grid { grid-template-columns: minmax(0, 1fr) 470px; }
+.mp-tree-wrap { width: 470px; }
+.mp-step { height: 3.1em; min-height: 0; overflow: hidden; }
+.mp-arch-slot { flex: none; }
+.mp-explain.in { animation: none; }
+@media (max-width: 1000px) { .mp-grid { grid-template-columns: 1fr; } .mp-tree-wrap { width: auto; } }
