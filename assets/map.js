@@ -216,6 +216,8 @@
       onlyHere: L("only in this repo; not copied into main", "只在这个仓库里，不复制到主仓库"),
       fromMain: L("pushed by main · read-only ← {f}", "主仓库推送 · 只读 ← {f}"),
       step: L("Step", "步骤"),
+      pulled: L("← auto-pulled from {r}", "← 从 {r} 自动拉取更新"),
+      openRepo: L("Click to open {r}", "点击打开 {r} 查看里面的文件"),
       copied: L("copied as is", "原样复制"),
       pushedTo: L("Also sent to every sub-repo as", "也会推送到每个子仓库："),
       type: L("Type", "类型"),
