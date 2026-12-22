@@ -957,3 +957,5 @@ html[lang="zh-CN"] .mp-explain h3 { font-size: 14px; }
 .wt-box { fill: #b89a5c; stroke: rgba(0,0,0,.35); stroke-width: .6; }
 .wt-box.side { fill: #7a6434; }
 .wt-side.on .wt-belt { stroke: var(--accent); stroke-width: 1.5; }
+.wt-print { fill: none; stroke: #6f7680; stroke-width: 1.1; vector-effect: non-scaling-stroke; }
+.wt-part.on .wt-print { stroke: var(--accent); }

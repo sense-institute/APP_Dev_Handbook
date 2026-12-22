@@ -1420,20 +1420,20 @@
         mk("rect", { x: 50, y: 50, width: 40, height: 40, rx: 3, class: "wt-chip big" }, top);
         for (let k = 0; k < 4; k++) { const p = 56 + k * 9.5; [[p, 50, p, 43], [p, 90, p, 97], [50, p, 43, p], [90, p, 97, p]].forEach(([x1, y1, x2, y2]) => mk("line", { x1, y1, x2, y2, class: "wt-pin" }, top)); }
       },
-      ext(g) {
-        const top = slab(g, 10, 14, 20, "url(#wt-metal-dark)");
-        sq(top, 14, 20, { fill: "url(#wt-cell)", class: "wt-plate" });
-        mk("rect", { x: 24, y: 24, width: 92, height: 92, rx: 14, class: "wt-mark" }, top);
-        mk("path", { d: "M58 56L76 70L66 78V54L76 62L58 76", class: "wt-ink" }, top);
-        mk("path", { d: "M14 30Q4 70 14 110", class: "wt-antenna" }, top);
-      },
       login(g) {
-        const top = slab(g, 16, 0, 32, "url(#wt-metal)");
+        const top = slab(g, 4, 6, 26, "#16181c");
+        sq(top, 6, 26, { fill: "#101216", class: "wt-plate" });
+        [12, 20, 28, 36].forEach((r, k) => mk("circle", { cx: 70, cy: 70, r, class: "wt-print", "stroke-dasharray": k % 2 ? "16 5" : "24 6" }, top));
+        mk("circle", { cx: 70, cy: 70, r: 4, class: "wt-print" }, top);
+      },
+      ext(g) {
+        const top = slab(g, 18, 0, 32, "url(#wt-metal)");
         sq(top, 0, 32, { fill: "url(#wt-metal)", class: "wt-plate" });
         sq(top, 8, 26, { fill: "#1a1c20", class: "wt-mark" });
-        mk("circle", { cx: 70, cy: 70, r: 40, class: "wt-lens" }, top);
-        mk("circle", { cx: 70, cy: 70, r: 26, class: "wt-lens in" }, top);
-        [[70, 58], [60, 76], [80, 76]].forEach(([cx, cy]) => mk("circle", { cx, cy, r: 3.2, class: "wt-led" }, top));
+        mk("rect", { x: 24, y: 28, width: 76, height: 84, rx: 10, fill: "url(#wt-cell)", class: "wt-mark" }, top);
+        mk("rect", { x: 50, y: 22, width: 24, height: 6, rx: 2, fill: "#8a8f98" }, top);
+        mk("path", { d: "M56 60L72 72L64 80V52L72 60L56 74", class: "wt-ink" }, top);
+        mk("path", { d: "M112 22V118", class: "wt-antenna" }, top);
       },
     };
     /* the band hangs off the case (the bottom part) */
@@ -1447,7 +1447,7 @@
     W.layers.slice().reverse().forEach((ly) => {
       const i = W.layers.indexOf(ly);
       const g = mk("g", { class: "wt-part" + (ly.sub ? " sub" : "") }, svg);
-      if (ly.id === "login") band(g);
+      if (ly.id === "ext") band(g);
       art[ly.id](g);
       if (ly.id === "vis") { const cr = mk("g", { transform: M3 }, g); mk("rect", { x: Q - 2, y: 46, width: 12, height: 20, rx: 4, class: "wt-crown" }, cr); mk("rect", { x: Q - 1, y: 82, width: 6, height: 22, rx: 3, class: "wt-crown" }, cr); }
       const lab = mk("g", { class: "wt-label" }, g);
