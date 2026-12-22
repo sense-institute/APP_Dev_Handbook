@@ -92,12 +92,12 @@
         { n: "admin/", src: "gen", d: L("Admin console frame that gathers every feature's admin/ pages.", "管理后台外框，汇集各功能自带的 admin/ 页面。") },
         { n: "api/<feature>/", src: "gen", d: L("Entry to each feature's endpoints, with login's permission check in front.", "各功能接口的入口，前面加上 login 的权限检查。") },
       ] },
-      { n: "data/", hub: "DAT", g: "data", label: L("05 Data", "05 数据"), src: "data", d: L("Automatic copy of the <app>-data repo: shared tables more than one feature uses, for example organizations. The login team changes them there, never here.", "从共用数据仓库 <app>-data 自动复制过来：不止一个功能要用的表，例如组织。由登录开发团队在那个仓库里修改，不在这里改。"), c: [
-        { n: "tables.md", src: "data", sh: "yes", d: L("Notes on each shared table. Shared as _shared/data-core.md.", "共用表说明，以 _shared/data-core.md 的形式共享。") },
-        { n: "schema.ts", src: "data", d: L("Code definition of the shared tables.", "共用表的代码定义。") },
-        { n: "migrations/", src: "data", d: L("Change log of the shared tables. Generated.", "共用表的变更记录，自动生成。") },
-        { n: "access.ts", src: "data", d: L("Read functions for the shared tables.", "共用表的读取函数。") },
-        { n: "mock/", src: "data", sh: "yes", d: L("Fake data, one JSON per table. Shared as _shared/core-mock/.", "共用表的假数据，每张表一个 JSON，以 _shared/core-mock/ 的形式共享。") },
+      { n: "data/", hub: "DAT", g: "data", label: L("05 Data", "05 数据"), src: "data", d: L("Automatic copy of the <app>-data repo: preloaded data such as product info and venue lists. It is changed there, never here.", "从 <app>-data 自动复制过来：预装数据，比如产品信息、场地名单。在那个仓库里修改，不在这里改。"), c: [
+        { n: "tables.md", src: "data", sh: "yes", d: L("Notes on each preloaded table. Shared as _shared/data-core.md.", "预装数据表的说明，以 _shared/data-core.md 的形式共享。") },
+        { n: "schema.ts", src: "data", d: L("Code definition of the preloaded tables.", "预装数据表的代码定义。") },
+        { n: "migrations/", src: "data", d: L("Change log of the preloaded tables. Generated.", "预装数据表的变更记录，自动生成。") },
+        { n: "access.ts", src: "data", d: L("Read functions for the preloaded tables.", "预装数据表的读取函数。") },
+        { n: "mock/", src: "data", sh: "yes", d: L("Fake data, one JSON per table. Shared as _shared/core-mock/.", "预装数据的假数据，每张表一个 JSON，以 _shared/core-mock/ 的形式共享。") },
       ] },
       { n: "external", hub: "EXT", g: "ext", label: L("06 External services & database", "06 外部服务与数据库"), virtual: true, src: "main", d: L("Outside services, the database connection and their keys. Nothing here is shared.", "外部服务、数据库连接和密钥，这里的内容都不共享。"), c: [
         { n: "external/", src: "main", sh: "no", d: L("Code that calls outside services such as maps, AI, email and file storage. One file per service; keys come from environment variables.", "调用外部服务的代码，例如地图、AI、邮件、图片存储。每个服务一个文件，统一从环境变量读取密钥。") },
@@ -108,7 +108,7 @@
         { n: "sync/", src: "main", d: L("Sync scripts between main and the sub-repos.", "主仓库与子仓库之间的同步脚本。"), c: [
           { n: "pull.ts", src: "main", d: L("Upstream: pull the newest code of siteframe_vis, login, the data repo and every feature.", "上行：拉取 siteframe_vis、login、数据仓库和各功能仓库的最新代码。") },
           { n: "generate.ts", src: "main", d: L("Build app/ from the site map and feature manifests; merge docs/data.md.", "根据页面地图和功能清单生成 app/，并汇总 docs/data.md。") },
-          { n: "push-shared.ts", src: "main", d: L("Downstream: build each sub-repo's _shared/, including the shared table notes and fake data, and push it.", "下行：生成每个子仓库的 _shared/（包括共用表说明和假数据）并推送过去。") },
+          { n: "push-shared.ts", src: "main", d: L("Downstream: build each sub-repo's _shared/, including the preloaded data notes and fake data, and push it.", "下行：生成每个子仓库的 _shared/（包括预装数据说明和假数据）并推送过去。") },
         ] },
         { n: "scripts/", src: "main", d: L("Server scripts.", "服务器脚本。"), c: [
           { n: "deploy.sh", src: "main", d: L("Back up the database, update code, run table changes, build, restart, check health. Any failed step rolls back.", "部署：备份数据库 → 更新代码 → 执行数据表变更 → 构建 → 重启 → 检查网站是否正常；任何一步失败自动回滚。") },
@@ -134,7 +134,7 @@
      `how` is "copy" (copied as is) or a short note on what the script does. */
   const SHARED = { n: "_shared/", d: L("Pushed by main into every sub-repo. Read-only; overwritten on each sync.", "由主仓库推送到每个子仓库，只读，每次同步都会被覆盖。"), c: [
     { n: "README.md", from: ["README.md"], how: "copy",
-      d: L("The project's front page: what the app is, which repos exist, who looks after what, how to start.", "项目首页说明：这个 App 是什么、有哪些仓库、谁负责什么、怎么开始。") },
+      d: L("The project's front page: what the app is, where the handbook is, how to start.", "项目首页说明：这个 App 是什么、手册在哪、怎么开始。") },
     { n: "RULES.md", from: ["RULES.md"], how: "copy",
       d: L("The rules everyone follows.", "所有人都要遵守的规则。") },
     { n: "html-layout/", from: ["siteframe_vis/html-layout/"], how: "copy",
@@ -142,9 +142,9 @@
     { n: "api-public.md", from: ["docs/api.md"], how: L("script: anything about keys removed", "脚本：去掉所有和密钥有关的内容"),
       d: L("Endpoints you may call, and who may call them.", "可以调用的接口，以及谁能调用。") },
     { n: "data-core.md", from: ["data/tables.md", "login/data/tables.md"], how: L("script: the two merged into one page", "脚本：两份合并成一页"),
-      d: L("Notes on every table more than one part of the app reads: the shared tables and the user tables.", "所有共用表和用户表的说明：有哪些表、每张表有哪些列。") },
+      d: L("Notes on every table more than one part of the app reads: the preloaded data and the user tables.", "预装数据表和用户表的说明：有哪些表、每张表有哪些列。") },
     { n: "core-mock/", from: ["data/mock/", "login/data/mock/"], how: "copy",
-      d: L("Fake data for the shared tables and the user tables, for development and tests.", "共用表和用户表的假数据，开发和测试时用。") },
+      d: L("Fake data for the preloaded tables and the user tables, for development and tests.", "预装数据和用户表的假数据，开发和测试时用。") },
     { n: "login/", from: ["login/function/roles.ts", "login/mock/"], how: "copy",
       d: L("The list of roles and the pretend sign-in, so every repo can run on its own as any fake user.", "角色清单和模拟登录，让每个仓库都能以任意假用户的身份独立运行。") },
   ] };
@@ -176,11 +176,11 @@
     playground: L("the login flow", "登录流程"),
   });
   const DATA_REPO = withExtras("<app>-data/", L("Shared data repo: tables more than one feature uses. Owned by the login team; feature teams only read them.", "共用数据仓库：不止一个功能要用的表。由登录开发团队负责，功能开发团队只能读。"), [
-    { n: "README.md", d: L("Which shared tables exist, which features read each one, and how to ask the login team for a change.", "有哪些共用表、每张表被哪些功能读取，以及怎么向登录开发团队提出修改需求。") },
-    { n: "tables.md", d: L("Notes on each shared table, written with the table template (chapter 2.4). Shared as _shared/data-core.md.", "每张共用表的说明，按数据表说明模板写（见 2.4）。以 _shared/data-core.md 的形式共享。") },
-    { n: "schema.ts", d: L("Code definition of the shared tables: the header row of a spreadsheet.", "共用表的代码定义，相当于 Excel 的表头。") },
+    { n: "README.md", d: L("Which preloaded tables exist and which features read each one.", "有哪些预装数据表、每张表被哪些功能读取。") },
+    { n: "tables.md", d: L("Notes on each preloaded table, written with the table template. Shared as _shared/data-core.md.", "每张预装数据表的说明，按数据表说明模板写。以 _shared/data-core.md 的形式共享。") },
+    { n: "schema.ts", d: L("Code definition of the preloaded tables: the header row of a spreadsheet.", "预装数据表的代码定义，相当于 Excel 的表头。") },
     { n: "migrations/", d: L("Log of every structure change. Generated by a tool, never edited by hand.", "表结构的变更记录，由工具自动生成，不手动修改。") },
-    { n: "access.ts", d: L("Read functions for the shared tables. Features read shared data only through here.", "共用表的读取函数。各功能只通过这里读取共用数据。") },
+    { n: "access.ts", d: L("Read functions for the preloaded tables. Features read preloaded data only through here.", "预装数据表的读取函数。各功能只通过这里读取预装数据。") },
     { n: "mock/", d: L("Fake data, one JSON file per table. Shared as _shared/core-mock/.", "假数据，每张表一个 JSON 文件。以 _shared/core-mock/ 的形式共享。") },
     { n: "tests/smoke/", d: L("Every table in schema.ts has notes in tables.md and fake data in mock/.", "schema.ts 里的每张表在 tables.md 里都有说明，在 mock/ 里都有假数据。") },
   ], {
@@ -293,7 +293,7 @@
       { a: "auto", t: L("Main updates", "主仓库更新"), s: L("pulls your content", "拉取你的内容"), d: L("Main pulls the new content from your repo on its own.", "主仓库自动拉取你仓库里的最新内容。") },
       { a: "auto", t: L("Staging goes live", "测试站上线"), s: L("deploys on its own", "自动部署"), d: L("Main deploys the updated product to the staging site on its own.", "主仓库自动把更新后的产品部署到测试站。") },
       { a: "dev", t: L("Check on staging", "测试站检查"), s: L("open and try it", "打开试用"), d: L("You open the staging site and check that your change works.", "你在测试站上打开并检查自己的改动有没有问题。") },
-      { a: "dev", t: L("Email the manager", "邮件通知负责人"), s: L("when it looks right", "确认没问题后"), d: L("Once it looks right on staging, you email the manager.", "在测试站上确认没有问题后，发邮件告诉负责人。") },
+      { a: "dev", t: L("Email a note", "邮件说明"), s: L("when it looks right", "确认没问题后"), d: L("Once it looks right on staging, you send an email saying what changed and that you checked it.", "在测试站上确认没有问题后，发邮件说明改了什么、已经检查过。") },
       { a: "sched", t: L("Production", "主站更新"), s: L("every Friday", "每周五定时"), d: L("Every Friday, production updates on a schedule.", "每周五，主站定时更新。") },
     ] };
   UI.hintRelease = L("HOVER A STEP", "悬停查看步骤");
@@ -447,7 +447,7 @@
       L("Staging deploys apply the change to staging's copy of the database first, so it is tried on real data before production.", "部署测试站时，先在测试站的数据库副本上执行变更，在真实数据上试过之后才到主站。"),
       L("Production deploys back up the database first, then apply the change; a failure restores the backup.", "部署主站时，先备份正式数据库，再执行变更；失败则自动恢复到备份。"),
     ] },
-    { note: L("Tables and columns may only be added. Deleting or renaming one needs an Issue and the owner's agreement, because real data could be lost.", "数据表只能新增表和栏位，不能直接删除或改名。确实要删，先开 Issue 和负责人确认，因为已有的真实数据可能会丢失。") },
+    { note: L("Tables and columns may only be added. Deleting or renaming one needs an Issue and agreement first, because real data could be lost.", "数据表只能新增表和栏位，不能直接删除或改名。确实要删，先开 Issue 讨论确认，因为已有的真实数据可能会丢失。") },
   ] });
 
   S.push({ id: "rules", num: "09", title: L("Project rules: RULES.md", "项目规则 RULES.md"), blocks: [

@@ -8,13 +8,13 @@
     root: E(
       L("The assembly line of the whole site. Every team builds its part in its own repo; main puts the parts together into the full site and publishes it.",
         "整个网站的“总装车间”。各团队在自己的仓库里做各自的部分，主仓库把它们拼成完整的网站，再发布出去。"),
-      L("Growplora's main repo is growplora-main. A few minutes after the web, login or feature developers merge a change in their own repo, the new version shows up here on its own.",
-        "Growplora 的主仓库叫 growplora-main。网页开发、登录开发、功能开发在自己的仓库里合并改动后，几分钟内，最新内容就会自动出现在这里。")),
+      L("Growplora's main repo is growplora-main. A few minutes after anyone merges a change in a sub-repo, the new version shows up here on its own.",
+        "Growplora 的主仓库叫 growplora-main。任何一个子仓库合并改动后，几分钟内，最新内容就会自动出现在这里。")),
 
     /* 00 project docs */
     "00/README.md": E(
       L("The front page of the project. Anyone new reads this first.", "项目的“首页说明”，第一次接触项目的人先读它。"),
-      L("It answers: what the app does, which repos exist, who looks after each one, and how a newcomer gets started.", "打开它能看到：这个 App 是做什么的、一共有哪些仓库、每个仓库谁负责、新人怎么开始。")),
+      L("It answers: what the app does, where the handbook is, and how a newcomer gets started.", "打开它能看到：这个 App 是做什么的、手册在哪、新人怎么开始。")),
     "00/RULES.md": E(
       L("The project's rule list. Everyone follows it.", "全项目的规矩清单，所有人都要遵守。"),
       L("For example: “only change your own repo” and “features never use each other's code”. A copy lands in every sub-repo's _shared/.", "比如“只改自己负责的仓库”“功能之间不能互相引用代码”。它会自动复制到每个子仓库的 _shared/ 里。")),
@@ -26,7 +26,7 @@
       L("To find “which tables does the project have?” or “how do we deploy?”, look here.", "想查“项目里一共有哪些数据表”或“服务器怎么部署”，就来这里找。")),
     "00/docs/data.md": E(
       L("A list of every table in the project, put together by a script. Nobody writes it by hand.", "全项目所有数据表的总目录，由脚本自动汇总，不用手写。"),
-      L("One line per table: users (login), organizations (shared), activities_signups (the sign-up feature's own)…", "每张表一行：用户表（login 管）、机构表（共用）、活动报名表（报名功能自己的）……")),
+      L("One line per table: users (login), organizations (preloaded), activities_signups (the sign-up feature's own)…", "每张表一行：用户表（login 管）、机构表（预装数据）、活动报名表（报名功能自己的）……")),
     "00/docs/api.md": E(
       L("A list of every endpoint. An endpoint is an address the page uses to ask the server for data or to send data to it.", "全项目所有“接口”的清单。接口就是页面向服务器要数据、或者把数据交给服务器的地址。"),
       L("“GET /api/activities: list activities, anyone may call it”; “POST /api/signup: sign up for an activity, sign-in needed”.", "比如“GET /api/activities：获取活动列表，谁都能调用”；“POST /api/signup：提交报名，需要登录”。")),
@@ -36,8 +36,8 @@
 
     /* _shared/ in every sub-repo */
     "*:_shared/": E(
-      L("The shared cupboard inside each sub-repo, filled by main: project intro, rules, the page templates, notes and fake data for the shared tables. Use it; never change it.", "每个子仓库里的“公共资料柜”，由主仓库自动放进来：项目说明、规则、页面样板、共用表说明和假数据等。只能看和用，不能改。"),
-      L("A feature developer who wants to know “which slots does the home page have?” opens _shared/html-layout/home.html. To test with fake users, they use the data in _shared/core-mock/.", "功能开发想知道“首页有哪几个空位”，打开 _shared/html-layout/home.html 就行；要用假用户测试，直接用 _shared/core-mock/ 里的数据。")),
+      L("The shared cupboard inside each sub-repo, filled by main: project intro, rules, the page templates, notes and fake data for the preloaded data. Use it; never change it.", "每个子仓库里的“公共资料柜”，由主仓库自动放进来：项目说明、规则、页面样板、预装数据说明和假数据等。只能看和用，不能改。"),
+      L("A developer who wants to know “which slots does the home page have?” opens _shared/html-layout/home.html. To test with fake users, they use the data in _shared/core-mock/.", "想知道“首页有哪几个空位”，打开 _shared/html-layout/home.html 就行；要用假用户测试，直接用 _shared/core-mock/ 里的数据。")),
 
     /* names that mean the same everywhere */
     "*:CLAUDE.md": E(
@@ -85,8 +85,8 @@
 
     /* 01 siteframe_vis */
     "01/README.md": E(
-      L("The visual repo's description: what the site frame looks like, which pages exist, what each slot is called.", "视觉仓库的说明：网站外框长什么样、有哪些页面、每个空位叫什么。"),
-      L("A feature developer reads it to find out “on which page, and in which spot, will my feature appear?”", "功能开发想知道“我的功能会出现在哪一页、哪个位置”，看这里。")),
+      L("What this repo holds: what the site frame looks like, which pages exist, what each slot is called.", "这个仓库的说明：网站外框长什么样、有哪些页面、每个空位叫什么。"),
+      L("Read it to find out “on which page, and in which spot, will my feature appear?”", "想知道“一个功能会出现在哪一页、哪个位置”，看这里。")),
     "01/sitemap.ts": E(
       L("The site's seating plan: which pages exist, how many slots each has, and which feature sits in each slot. Main builds app/ from it.", "网站的“座位表”：有哪些页面，每页有几个空位，每个空位坐哪个功能。主仓库靠它生成网站目录 app/。"),
       L("The home page / has two slots: the activity map on the left, “this week's picks” on the right.", "首页 / 有两个空位：左边放“活动地图”，右边放“本周推荐”。")),
@@ -101,7 +101,7 @@
       L("The real code of the frame and the page layouts: the shell around every page (navigation bar, footer, side bar) and each page's slots, built to match the html-layout/ templates.", "外框和页面布局的正式代码：每个页面都套着的“外壳”（导航栏、页脚、侧边栏），以及每页的空位，照着 html-layout/ 的样板写。"),
       L("Whichever page you open, the Growplora logo and menu are at the top and the contact details at the bottom. Those live here.", "不管打开哪一页，最上面都有 Growplora 的 Logo 和菜单，最下面都有联系方式——这些都在这里。")),
     "01/html-layout/": E(
-      L("Page templates as plain HTML files, one per page. The web developer has Claude make them, so everyone can see roughly what the finished site will look like before building their part. They are sent to every team's _shared/html-layout/.", "每个页面一个 HTML 样板文件。网页开发让 Claude 做出来，让大家在动手之前就能看到网站最后大概的样子。它会推送到所有团队的 _shared/html-layout/。"),
+      L("Page templates as plain HTML files, one per page. Made with Claude, so everyone can see roughly what the finished site will look like before building their part. They are sent to every repo's _shared/html-layout/.", "每个页面一个 HTML 样板文件。用 Claude 做出来，让大家在动手之前就能看到网站最后大概的样子。它会推送到所有子仓库的 _shared/html-layout/。"),
       L("home.html shows the Growplora home page: a banner at the top, and below it a grey box labelled “home.left · activity map” beside one labelled “home.right · this week's picks”. The activity-map developer opens it and sees exactly how much room their feature gets.", "home.html 是 Growplora 首页的样板：上面一条横幅，下面左边一个灰框写着“home.left · 活动地图”，右边一个写着“home.right · 本周推荐”。做活动地图的开发打开它，就知道自己的功能占多大地方、旁边是什么。")),
     "01/assets/": E(L("Pictures and other files the frame uses.", "外框用到的图片类素材。"), L("The logo, the small icon in the browser tab, the drawing shown when a list is empty.", "Logo 图片、浏览器标签上的小图标、列表为空时显示的插画。")),
 
@@ -122,10 +122,10 @@
       L("The gatekeeper. It stands in front of every page and endpoint and checks whether the current person may go in.", "“门卫”。每个页面、每个接口前面都有它，检查当前用户有没有资格进去。"),
       L("A parent tries to open /admin; the gatekeeper sees the role is parent and turns them away.", "家长想打开 /admin 管理后台，门卫一看角色是 parent，直接拦下来。")),
     "02/function/api/": E(L("The sign-in endpoints: sign in, sign out, read and change your profile.", "登录相关的接口：登录、退出、读写个人资料。"), L("POST /api/login signs in; GET /api/me answers “who am I”; PUT /api/me changes your nickname.", "POST /api/login 登录；GET /api/me 获取“我是谁”；PUT /api/me 修改昵称。")),
-    "02/data/": E(L("Tables about people. Only the login developer changes them.", "和“人”有关的数据表，只有登录开发能改。"), L("users, roles, profiles, invite codes.", "用户表、角色表、个人资料表、邀请码表。")),
+    "02/data/": E(L("Tables about people. Only this repo changes them.", "和“人”有关的数据表，只能在这个仓库里改。"), L("users, roles, profiles, invite codes.", "用户表、角色表、个人资料表、邀请码表。")),
     "02/mock/": E(
       L("Pretend sign-in: during development, become any fake person with one click instead of really signing up.", "模拟登录：开发时不用真的注册登录，一键切换成某个假用户。"),
-      L("To see what a parent sees, a feature developer picks “sign in as parent Wang”.", "功能开发想看“家长看到的页面”，选“以家长小王身份登录”就行。")),
+      L("To see what a parent sees, pick “sign in as parent Wang”.", "想看“家长看到的页面”，选“以家长小王身份登录”就行。")),
     "02/tests/smoke/": E(L("Smoke tests for login.", "登录的冒烟测试。"), L("Someone not signed in cannot open a members-only page; a parent cannot open the admin pages.", "没登录的人进不了需要登录的页面；家长进不了管理后台。")),
 
     /* 03 one feature */
@@ -138,7 +138,7 @@
     "03/feature.config.ts": E(
       L("The feature's sign-up form for main: which pages and endpoints it has, which roles may use it, which slot it goes in.", "功能交给主仓库的“报名表”：我有哪些页面、哪些接口、哪些角色能用、要放进哪个空位。"),
       L("Activity list: page /activities; goes into the home slot home.left; parents and organizers may see it.", "活动列表：页面 /activities；放进首页空位 home.left；家长和机构都能看。")),
-    "03/design/": E(L("How the feature looks, designed by the feature developer. Only display.", "功能的界面和视觉，由功能开发自己设计，只负责显示。"), L("The activity cards, the filter bar, the activity details page.", "活动卡片、筛选栏、活动详情页的样子。")),
+    "03/design/": E(L("How the feature looks, designed in this repo. Only display.", "功能的界面和视觉，在这个仓库里自己设计，只负责显示。"), L("The activity cards, the filter bar, the activity details page.", "活动卡片、筛选栏、活动详情页的样子。")),
     "03/design/ui/": E(L("The feature's own small parts.", "这个功能自己的小零件。"), L("One activity card: cover picture, activity name, time, an age-range tag.", "一张活动卡片：封面图、活动名、时间、适合年龄的小标签。")),
     "03/design/views/": E(L("The feature's whole screens, filling the slot siteframe_vis left for it.", "这个功能的完整画面，填进 siteframe_vis 留的空位。"), L("The activity list page = filter bar + a column of activity cards + page buttons.", "“活动列表”整页 = 筛选栏 + 一列活动卡片 + 翻页按钮。")),
     "03/design/styles.ts": E(L("The feature's own colors and type, not bound by the frame.", "这个功能自己的配色和字体，不受外框限制。"), L("The activity list uses warm orange as its accent and 18 px card titles.", "活动列表用暖橙色做强调色，卡片标题用 18 号字。")),
@@ -168,9 +168,9 @@
 
     /* 05 data */
     "05/README.md": E(
-      L("The shared tables' description: which tables exist, which features read them, whom to ask for new information (the login developer).", "共用表的说明：有哪些表、被哪些功能读取、要加新信息找谁（登录开发）。"),
+      L("The preloaded data's description: which tables exist and which features read them.", "预装数据的说明：有哪些表、被哪些功能读取。"),
       L("organizations: read by the activity list and the activity map.", "organizations（机构表）：被“活动列表”和“活动地图”读取。")),
-    "05/tests/smoke/": E(L("Smoke tests for the shared tables.", "共用表的冒烟测试。"), L("Every table in schema.ts has notes in tables.md and fake data in mock/.", "schema.ts 里的每张表，在 tables.md 里都有说明，在 mock/ 里都有假数据。")),
+    "05/tests/smoke/": E(L("Smoke tests for the preloaded data.", "预装数据的冒烟测试。"), L("Every table in schema.ts has notes in tables.md and fake data in mock/.", "schema.ts 里的每张表，在 tables.md 里都有说明，在 mock/ 里都有假数据。")),
 
     /* 06 */
     "06/external/": E(L("Code that talks to outside services, one file per service.", "和外部服务打交道的代码，每个服务一个文件。"), L("maps.ts asks a map service for distances; email.ts sends sign-up confirmations; storage.ts keeps activity cover pictures.", "maps.ts 调用地图服务算距离；email.ts 发报名确认邮件；storage.ts 存活动封面图。")),
@@ -183,7 +183,7 @@
 
     /* 07 */
     "07/sync/": E(L("The scripts that carry things between main and the sub-repos.", "在主仓库和子仓库之间“搬东西”的脚本。"), L("A sub-repo changed → bring it in; the rules changed → send them out.", "子仓库有更新 → 拉进来；规则有更新 → 推出去。")),
-    "07/sync/pull.ts": E(L("Upstream: bring every sub-repo's newest content into main.", "上行：把各子仓库的最新内容拉进主仓库。"), L("The login developer just changed the sign-in page; pull.ts copies the new login/ into main.", "登录开发刚改了登录页，pull.ts 把新的 login/ 复制进主仓库。")),
+    "07/sync/pull.ts": E(L("Upstream: bring every sub-repo's newest content into main.", "上行：把各子仓库的最新内容拉进主仓库。"), L("Someone just changed the sign-in page in <app>-login; pull.ts copies the new login/ into main.", "<app>-login 刚改了登录页，pull.ts 把新的 login/ 复制进主仓库。")),
     "07/sync/generate.ts": E(
       L("Writes app/ from the seating plan (sitemap.ts) and every feature's sign-up form (feature.config.ts).", "根据座位表（sitemap.ts）和各功能的报名表（feature.config.ts）自动写出 app/。"),
       L("A new activity map feature fills in its form; generate.ts adds its page to app/.", "新加的“活动地图”功能填好报名表后，generate.ts 就会在 app/ 里生成它的页面。")),
@@ -194,13 +194,13 @@
     "07/scripts/deploy.sh": E(
       L("One-step release: back up → update the code → update the table headers → build → restart → check the site opens. If any step fails, it goes back to the previous version.", "一键上线：先备份 → 更新代码 → 改表头 → 打包 → 重启 → 检查网站能不能打开；任何一步失败就自动退回上一版。"),
       L("This is what runs when production updates on Friday.", "每周五主站更新时，跑的就是它。")),
-    "07/scripts/migrate.ts": E(L("Runs every change in the migrations/ folders, in order.", "按顺序执行各处 migrations/ 里的表头修改。"), L("The login developer added a phone column; on deploy, migrate.ts adds it to the real database.", "登录开发加了“电话”一列，部署时 migrate.ts 把这一列真正加到数据库里。")),
+    "07/scripts/migrate.ts": E(L("Runs every change in the migrations/ folders, in order.", "按顺序执行各处 migrations/ 里的表头修改。"), L("<app>-login added a phone column; on deploy, migrate.ts adds it to the real database.", "<app>-login 加了“电话”一列，部署时 migrate.ts 把这一列真正加到数据库里。")),
     "07/scripts/copy-to-staging.sh": E(L("Every day, copies the real database for the staging site, replacing yesterday's copy.", "每天把正式数据库复制一份给测试站，覆盖前一天的副本。"), L("It runs at 3 a.m., so staging shows real data up to yesterday.", "每天凌晨 3 点执行，测试站上看到的就是截至昨天的真实数据。")),
     "07/scripts/collect/": E(L("Programs that gather data on their own (optional).", "自动采集数据的程序（可选）。"), L("Every week Growplora fetches new activities from partner organizations' websites and adds them to the activity table.", "Growplora 每周自动从合作机构的网站抓取新活动，写进活动表。")),
     "07/scripts/backup.sh": E(L("Backs up the real database.", "备份正式数据库。"), L("A backup before every production release; the last 14 are kept, so a bad release can be undone.", "每次部署主站前自动备份一份，保留最近 14 份，出问题可以恢复。")),
     "07/.github/workflows/": E(L("Automatic jobs on GitHub: they run by themselves when their moment comes.", "GitHub 上的“自动任务”：条件一到就自己运行，不用人动手。"), L("Someone merges a change → sync runs → staging is deployed.", "有人合并了改动 → 自动同步 → 自动部署测试站。")),
-    "07/.github/workflows/sync.yml": E(L("When a sub-repo merges something, bring it in, rebuild app/ and update the staging branch.", "子仓库一有合并，就自动拉取、重新生成 app/、更新测试站的分支。"), L("The login developer merges at 10:00; by 10:05 main has the new login/.", "登录开发 10:00 合并了改动，10:05 主仓库就有了最新的 login/。")),
-    "07/.github/workflows/push-shared.yml": E(L("When shared content changes, send it to every sub-repo's _shared/.", "共享内容一变，就自动推到所有子仓库的 _shared/。"), L("The web developer updates home.html; every repo's _shared/html-layout/home.html updates by itself.", "网页开发更新了 home.html，所有仓库的 _shared/html-layout/home.html 自动更新。")),
+    "07/.github/workflows/sync.yml": E(L("When a sub-repo merges something, bring it in, rebuild app/ and update the staging branch.", "子仓库一有合并，就自动拉取、重新生成 app/、更新测试站的分支。"), L("A change in <app>-login is merged at 10:00; by 10:05 main has the new login/.", "<app>-login 10:00 合并了改动，10:05 主仓库就有了最新的 login/。")),
+    "07/.github/workflows/push-shared.yml": E(L("When shared content changes, send it to every sub-repo's _shared/.", "共享内容一变，就自动推到所有子仓库的 _shared/。"), L("home.html is updated in <app>-siteframe_vis; every repo's _shared/html-layout/home.html updates by itself.", "<app>-siteframe_vis 更新了 home.html，所有仓库的 _shared/html-layout/home.html 自动更新。")),
     "07/.github/workflows/check.yml": E(L("Automatic checks: does the code build, do the smoke tests pass?", "自动检查：代码能不能打包成功、冒烟测试能不能通过。"), L("Someone deletes a file by mistake and the build breaks; this turns red.", "有人不小心删了一个文件导致报错，这里就会变红。")),
     "07/.github/workflows/notify.yml": E(L("When a check fails, opens an Issue (a to-do note) in the sub-repo at fault, so the right person hears about it.", "检查失败时，自动在出问题的子仓库开一个 Issue（问题单），通知对应的人。"), L("The activity list's test fails → an Issue “smoke test failed” appears in the activities repo.", "活动列表的测试没通过 → activities 仓库里自动出现一条“测试失败”的 Issue。")),
     "07/.github/workflows/deploy-staging.yml": E(L("Deploys the staging site automatically.", "自动部署测试站。"), L("A few minutes after main updates, staging runs the newest version and developers can check it there.", "主仓库一更新，几分钟后测试站就是最新版本，开发者可以上去检查。")),
@@ -208,20 +208,20 @@
     /* group headings and the folder each group copies in */
     g00: E(L("The first files everyone reads: what the project is, its rules, and the detailed notes.", "所有人最先读的文件：项目是什么、规则是什么，以及更详细的技术文档。"),
       L("A new developer joins Growplora: they read README to see the big picture, then RULES to know what they may and may not do.", "新开发者加入 Growplora：先读 README 了解全貌，再读 RULES 知道哪些能做、哪些不能做。")),
-    g01: E(L("The site frame: which pages exist, how each page is split into slots, and the navigation bar and footer around them. The web developer builds it in <app>-siteframe_vis; main gets a copy.", "网站的外框：有哪些页面、每页分成哪些空位，以及包在外面的导航栏和页脚。网页开发在 <app>-siteframe_vis 里做，主仓库拿到的是复制品。"),
+    g01: E(L("The site frame: which pages exist, how each page is split into slots, and the navigation bar and footer around them. It is built in <app>-siteframe_vis; main gets a copy.", "网站的外框：有哪些页面、每页分成哪些空位，以及包在外面的导航栏和页脚。在 <app>-siteframe_vis 里做，主仓库拿到的是复制品。"),
       L("Like the floor plan of a shopping mall: siteframe_vis decides where the shops are and builds the corridors; each feature runs its own shop inside.", "就像商场的平面图：siteframe_vis 决定每家店在哪、修好走廊，每个功能在自己的店里开店。")),
-    g02: E(L("Who you are and what you may do: signing in, roles, the gatekeeper, and the tables about people. The login developer builds it in <app>-login; main gets a copy.", "“你是谁、你能做什么”：登录、角色、门卫，以及和“人”有关的数据表。登录开发在 <app>-login 里做，主仓库拿到的是复制品。"),
+    g02: E(L("Who you are and what you may do: signing in, roles, the gatekeeper, and the tables about people. It is built in <app>-login; main gets a copy.", "“你是谁、你能做什么”：登录、角色、门卫，以及和“人”有关的数据表。在 <app>-login 里做，主仓库拿到的是复制品。"),
       L("Parent Wang signs in with Google, is recognised as a parent, can sign her child up for activities, but cannot open the admin pages.", "家长小王用 Google 登录，被认出是“家长”，可以给孩子报名活动，但进不了管理后台。")),
     g03: E(L("One feature: a small, standalone product with its own repo. Main copies each feature in as its own folder; features are never nested inside each other.", "一个功能：一个独立的小产品，有自己的仓库。主仓库把每个功能复制进来，各自一个文件夹，互不嵌套。"),
       L("Growplora has activities/ (the activity list) and map/ (the activity map). They sit side by side in main, each built by its own developer.", "Growplora 有 activities/（活动列表）和 map/（活动地图）两个功能，在主仓库里并排放着，各由自己的开发负责。")),
     g04: E(L("The site's index, written by a script: which addresses exist and, for each one, which page sketch, which features and which roles. No real code of its own.", "网站的目录，由脚本自动写：有哪些网址，每个网址用哪个版面、放哪些功能、哪些角色能进。它自己几乎没有代码。"),
       L("Like a mall directory board: it lists “2nd floor, shop 3: activity map” but the shop itself is elsewhere. It lives in main, not in siteframe_vis, because it combines siteframe_vis, login and every feature, and only main sees them all. The folder itself must be called app/: the web framework (Next.js) finds the site's pages by that name.", "就像商场门口的楼层指引牌：写着“2 楼 3 号：活动地图”，但店本身在别处。它放在主仓库而不是 siteframe_vis 里，因为它要把 siteframe_vis、login 和所有功能拼在一起，只有主仓库能同时看到它们。文件夹本身必须叫 app/：网站框架（Next.js）靠这个名字找到网站的页面。")),
-    g05: E(L("The shared tables: tables more than one feature uses. The login developer looks after them in <app>-data; main gets a copy. Each feature keeps its own tables in its own folder.", "共用表：不止一个功能要用的表。由登录开发在 <app>-data 里负责，主仓库拿到的是复制品。每个功能自己的表放在各自的文件夹里。"),
-      L("organizations (the groups running activities) is read by both the activity list and the activity map, so it lives here. activities_signups is used only by sign-ups, so it stays in that feature.", "organizations（机构表）同时被“活动列表”和“活动地图”读取，所以放在这里；activities_signups（报名表）只有报名功能用，就留在那个功能里。")),
+    g05: E(L("Preloaded data, such as product info: every feature may read it, none may change it. It is kept in <app>-data; main gets a copy. Each feature keeps its own tables in its own folder.", "预装数据，比如产品信息：所有功能都能读，都不能改。在 <app>-data 里维护，主仓库拿到的是复制品。每个功能自己的表放在各自的文件夹里。"),
+      L("Product info and venue lists are loaded here once; the activity list and the activity map both read them. activities_signups is written by the sign-up feature, so it stays in that feature.", "产品信息、场地名单在这里预先装好，“活动列表”和“活动地图”都读它；activities_signups（报名表）由报名功能自己写，就留在那个功能里。")),
     g06: E(L("Everything that needs a secret key: outside services, the connection to the real database, and the list of keys. Only main has these.", "所有需要密钥的东西：外部服务、连接真实数据库的部分、密钥清单。只有主仓库有。"),
-      L("Sending a sign-up confirmation email needs the email service's key, which only main holds. Feature developers use a fake email sender during development.", "发报名确认邮件要用邮件服务的密钥，这个密钥只在主仓库里。功能开发在开发时用的是假的发信器。")),
+      L("Sending a sign-up confirmation email needs the email service's key, which only main holds. During development, sub-repos use a fake email sender.", "发报名确认邮件要用邮件服务的密钥，这个密钥只在主仓库里。子仓库开发时用的是假的发信器。")),
     g07: E(L("The machinery that keeps everything moving: carrying content between repos, publishing the site, copying and backing up the database, and automatic checks.", "让一切自动运转的“机器”：在仓库之间搬内容、发布网站、复制和备份数据库、自动检查。"),
-      L("A developer merges at 10:00 → main pulls it in → staging updates → they check and email the project manager → Friday it goes live.", "开发者 10:00 合并改动 → 主仓库拉进来 → 测试站更新 → 开发者检查后发邮件给负责人 → 周五上线。")),
+      L("A developer merges at 10:00 → main pulls it in → staging updates → they check it and send an email note → Friday it goes live.", "开发者 10:00 合并改动 → 主仓库拉进来 → 测试站更新 → 开发者检查后发邮件说明 → 周五上线。")),
     /* only in the sub-repos */
     "*:playground/": E(
       L("A small shell that runs this repo on its own: pretend sign-in plus fake data, no main needed. Claude and the automatic tests use it.", "让这个仓库自己就能跑起来的小外壳：模拟登录 + 假数据，不需要主仓库。Claude 开发和自动测试都用它。"),
