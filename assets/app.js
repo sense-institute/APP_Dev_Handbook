@@ -1765,7 +1765,7 @@
         return;
       }
       const ex = data.ex;
-      const pin = mapPin && mapPin._data === data ? `<button type="button" class="mp-unpin">${esc(t(U.pinned))} · ${esc(t(U.clear))} ✕</button>` : "";
+      const pin = "";
       let where = data.where;
       if (!where && data.src) where = t(M.SRC[data.src].tag);
       const to = M.SHARE_OF[data.path.replace(/^<app>-main\//, "")];
