@@ -256,7 +256,7 @@
       onlyHere: L("only in this repo; not copied into main", "只在这个仓库里，不复制到主仓库"),
       fromMain: L("pushed by main · read-only ← {f}", "主仓库推送 · 只读 ← {f}"),
       step: L("Step", "步骤"),
-      tryOn: L("Staging (try-on)", "测试站（试戴）"), ship: L("Production (Friday)", "主站（周五上市）"), screen: L("This week: 3 activities", "本周活动 3 个"),
+      tryOn: L("Staging (try-on)", "测试站（试戴）"), ship: L("Production (Friday)", "主站（周五上市）"), screen: L("3 activities", "3 个活动"),
       play: L("Play", "播放"), pause: L("Pause", "暂停"), prev: L("Back", "上一步"), next: L("Next", "下一步"),
       pulled: L("← auto-pulled from {r}", "← 从 {r} 自动拉取更新"),
       openRepo: L("Click to open {r}", "点击打开 {r} 查看里面的文件"),

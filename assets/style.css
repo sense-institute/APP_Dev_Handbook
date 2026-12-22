@@ -898,13 +898,23 @@ html[lang="zh-CN"] .mp-explain h3 { font-size: 14px; }
 .an-n { font-size: 12px; color: var(--muted); margin-left: 2px; }
 @media (max-width: 1000px) { .an { grid-template-columns: 1fr; } }
 
-/* v13 — <app>-main as an exploded smartwatch */
+/* v13 — <app>-main as an exploded smartwatch (axonometric plates) */
 .wt-part { transition: transform .9s var(--ease); }
-.wt-body rect:first-child { fill: var(--card); stroke: var(--mid); stroke-width: 1; transition: stroke .3s, fill .3s; }
-.wt-part.sub .wt-body rect:first-child { stroke-dasharray: none; }
-.wt-mark { fill: none; stroke: var(--mid); stroke-width: 1; }
-.wt-part.on .wt-body rect:first-child { stroke: var(--accent); fill: #161b26; }
-.wt-part.on .wt-mark { stroke: var(--accent); }
+.wt-plate { fill: #151515; stroke: var(--mid); stroke-width: 1.1; vector-effect: non-scaling-stroke; transition: stroke .3s, fill .3s; }
+.wt-edge { fill: #0f0f0f; stroke: var(--lo); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.wt-mark, .wt-glass, .wt-crown, .wt-strap { fill: none; stroke: var(--mid); stroke-width: 1; vector-effect: non-scaling-stroke; transition: stroke .3s; }
+.wt-glass { fill: #0d0f14; }
+.wt-crown { fill: #151515; }
+.wt-mark.hot { stroke: var(--hi); }
+.wt-via, .wt-hole { fill: var(--mid); }
+.wt-strap { fill: #121212; }
+.wt-time, .wt-screen { font: 22px var(--sans); fill: var(--hi); text-anchor: middle; transition: opacity .4s; }
+.wt-screen { font-size: 12px; fill: var(--lit); opacity: 0; }
+.show-screen .wt-screen { opacity: 1; }
+.show-screen .wt-time { opacity: 0; }
+.wt-part.on .wt-plate { stroke: var(--accent); fill: #161b26; }
+.wt-part.on .wt-mark, .wt-part.on .wt-glass, .wt-part.on .wt-crown { stroke: var(--accent); }
+.wt-part.on .wt-via { fill: var(--accent); }
 .wt-label { transition: opacity .5s; }
 .wt-part.closed .wt-label { opacity: 0; }
 .wt-n { font: 14px var(--sans); fill: var(--text); }
@@ -914,20 +924,19 @@ html[lang="zh-CN"] .mp-explain h3 { font-size: 14px; }
 .wt-part.on .wt-f { fill: var(--hi); }
 .wt-leader, .wt-axis { stroke: var(--lo); stroke-width: 1; stroke-dasharray: 3 4; transition: opacity .5s; }
 .wt-axis.hide { opacity: 0; }
-.wt-side rect { fill: none; stroke: var(--lo); stroke-width: 1; stroke-dasharray: 4 4; transition: stroke .3s, opacity .5s; }
+.wt-side rect { fill: none; stroke: var(--lo); stroke-width: 1; stroke-dasharray: 4 4; transition: stroke .3s; }
 .wt-side { transition: opacity .5s; }
 .wt-side.on rect { stroke: var(--accent); }
 .wt-side.hide { opacity: .25; }
-.wt-screen { font: 11px var(--sans); fill: var(--lit); text-anchor: middle; opacity: 0; transition: opacity .5s; }
-.show-screen .wt-screen { opacity: 1; }
-.show-screen .wt-part[class*="on"] .wt-mark { opacity: .2; }
-.wt-ship { opacity: 0; transition: opacity .6s .5s; }
-.wt-ship.on { opacity: 1; }
-.wt-part.arrive .wt-body rect:first-child { stroke: var(--accent); }
-.wt-strap { fill: none; stroke: var(--mid); stroke-width: 1; }
 .wt-straps { opacity: 0; transition: opacity .6s; }
 .is-closed .wt-straps { opacity: 1; }
+.wt-ship { opacity: 0; transition: opacity .6s .5s; }
+.wt-ship.on { opacity: 1; }
+.wt-part.arrive .wt-plate { stroke: var(--accent); }
 .an-ctl { flex-wrap: nowrap; }
 .an-ctl button { padding: 3px 7px; white-space: nowrap; }
 .an-n { white-space: nowrap; }
 .an { margin: 2px 0 0; }
+.wt-slot { transition: opacity .4s; }
+.show-screen .wt-slot { opacity: 0; }
+.wt-screen { font-size: 17px; }

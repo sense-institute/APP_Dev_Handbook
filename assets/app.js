@@ -1360,54 +1360,81 @@
     const W = HB.MAP.WATCH, U = HB.MAP.UI;
     const NS = "http://www.w3.org/2000/svg";
     const mk = (tag, at, parent) => { const n = document.createElementNS(NS, tag); for (const k in at) n.setAttribute(k, at[k]); if (parent) parent.appendChild(n); return n; };
-    const SX = 78, SW = 200, SH = 26, GAPY = 42, TOP = 14, CLOSED = 112;
+    /* each part is a 140 x 140 watch-shaped plate drawn flat, then tilted into an axonometric view */
+    const E = 190, Q = 140, M3 = `matrix(.9 .2 -.9 .2 ${E} 0)`, DEPTH = 7, GAPY = 43, TOP = 4, CLOSED = 108, SH = 72;
     const wrap = el("div", { class: "an" });
     wrap.innerHTML = `<div class="an-stage"></div><div class="an-side"><div class="an-scenes"></div>
       <div class="an-cap" aria-live="polite"><b></b><p></p></div>
       <div class="an-ctl"><button type="button" data-a="prev"></button><button type="button" data-a="play"></button><button type="button" data-a="next"></button><span class="an-n"></span></div></div>`;
     const scenes = $(".an-scenes", wrap);
     W.scenes.forEach((sc, i) => { const sp = el("span", { "data-i": i }); sp.textContent = t(sc); scenes.appendChild(sp); });
-    const svg = mk("svg", { viewBox: "0 0 600 314", class: "an-svg", role: "img", "aria-label": t(HB.MAP.UI.viewing) + " <app>-main" });
+    const svg = mk("svg", { viewBox: "0 0 600 316", class: "an-svg", role: "img", "aria-label": t(HB.MAP.UI.viewing) + " <app>-main" });
     $(".an-stage", wrap).appendChild(svg);
     /* straps, seen only when the watch is closed */
-    const straps = mk("g", { class: "wt-straps" }, svg);
-    const yc = CLOSED + 14;
-    mk("path", { d: `M${SX + 8} ${yc}C${SX - 30} ${yc} ${SX - 44} ${yc + 30} ${SX - 46} ${yc + 80}M${SX + 8} ${yc + 14}C${SX - 20} ${yc + 14} ${SX - 30} ${yc + 40} ${SX - 32} ${yc + 80}`, class: "wt-strap" }, straps);
-    mk("path", { d: `M${SX + SW - 8} ${yc}C${SX + SW + 30} ${yc} ${SX + SW + 44} ${yc + 30} ${SX + SW + 46} ${yc + 80}M${SX + SW - 8} ${yc + 14}C${SX + SW + 20} ${yc + 14} ${SX + SW + 30} ${yc + 40} ${SX + SW + 32} ${yc + 80}`, class: "wt-strap" }, straps);
-    const axis = mk("line", { x1: SX + SW / 2, y1: 6, x2: SX + SW / 2, y2: 270, class: "wt-axis" }, svg);
+    const straps = mk("g", { class: "wt-straps", transform: `translate(0 ${CLOSED + 4})` }, svg);
+    const sg = mk("g", { transform: M3 }, straps);
+    mk("path", { d: "M36 4V-92Q36 -104 48 -104H92Q104 -104 104 -92V4", class: "wt-strap" }, sg);
+    mk("path", { d: "M36 136V226Q36 238 48 238H92Q104 238 104 226V136", class: "wt-strap" }, sg);
+    [-30, -55, -80].forEach((v) => mk("circle", { cx: 70, cy: v, r: 3, class: "wt-hole" }, sg));
+    const axis = mk("line", { x1: E, y1: 30, x2: E, y2: 284, class: "wt-axis" }, svg);
     const parts = {}, N = W.layers.length;
+    const plate = (g, cls) => mk("rect", { x: 0, y: 0, width: Q, height: Q, rx: 30, class: cls }, g);
+    const art = {
+      vis(g) {
+        mk("rect", { x: 12, y: 12, width: 116, height: 116, rx: 22, class: "wt-glass" }, g);
+        mk("rect", { x: 26, y: 24, width: 88, height: 8, rx: 3, class: "wt-mark" }, g);
+        mk("rect", { x: 26, y: 84, width: 40, height: 30, rx: 5, class: "wt-mark wt-slot" }, g);
+        mk("rect", { x: 74, y: 84, width: 40, height: 30, rx: 5, class: "wt-mark wt-slot" }, g);
+        mk("text", { x: 70, y: 66, class: "wt-time" }, g).textContent = "10:09";
+        mk("text", { x: 70, y: 64, class: "wt-screen" }, g).textContent = t(U.screen);
+        mk("rect", { x: Q - 2, y: 52, width: 12, height: 36, rx: 4, class: "wt-crown" }, g);
+      },
+      login(g) { [10, 18, 26, 34].forEach((r, k) => mk("circle", { cx: 70, cy: 70, r, class: "wt-mark", "stroke-dasharray": k % 2 ? "14 5" : "20 6" }, g)); },
+      feat(g) { for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) mk("rect", { x: 28 + c * 30, y: 28 + r * 30, width: 22, height: 22, rx: 7, class: "wt-mark" + (r === 1 && c === 1 ? " hot" : "") }, g); },
+      data(g) {
+        mk("rect", { x: 42, y: 42, width: 56, height: 56, rx: 4, class: "wt-mark" }, g);
+        for (let k = 0; k < 5; k++) { const p = 50 + k * 10; [[p, 42, p, 32], [p, 98, p, 108], [42, p, 32, p], [98, p, 108, p]].forEach(([x1, y1, x2, y2]) => mk("line", { x1, y1, x2, y2, class: "wt-mark" }, g)); }
+      },
+      app(g) {
+        ["M18 40H60L72 52H122", "M18 70H44L56 58H96L108 70H122", "M18 100H70L82 88H122", "M40 18V40", "M96 18V58", "M70 100V122"].forEach((d) => mk("path", { d, class: "wt-mark" }, g));
+        [[60, 40], [44, 70], [108, 70], [70, 100], [40, 40], [96, 58]].forEach(([cx, cy]) => mk("circle", { cx, cy, r: 3, class: "wt-via" }, g));
+      },
+      ext(g) {
+        mk("rect", { x: 22, y: 34, width: 66, height: 72, rx: 8, class: "wt-mark" }, g);
+        mk("rect", { x: 46, y: 28, width: 18, height: 6, rx: 2, class: "wt-mark" }, g);
+        mk("path", { d: "M48 60L58 70L48 80M50 50", class: "wt-mark" }, g);
+        mk("path", { d: "M100 56L114 70L106 78V48L114 56L100 70", class: "wt-mark" }, g);
+      },
+    };
     /* draw bottom layer first so the face sits on top when closed */
     W.layers.slice().reverse().forEach((ly) => {
       const i = W.layers.indexOf(ly);
       const g = mk("g", { class: "wt-part" + (ly.sub ? " sub" : "") }, svg);
-      const body = mk("g", { class: "wt-body" }, g);
-      mk("rect", { x: SX, y: 0, width: SW, height: SH, rx: 11 }, body);
-      /* a small sign of what each part is */
-      if (ly.id === "vis") { mk("rect", { x: SX + SW + 2, y: 6, width: 9, height: 14, rx: 3, class: "wt-mark" }, body); mk("text", { x: SX + SW / 2, y: 17, class: "wt-screen" }, body).textContent = t(U.screen); }
-      if (ly.id === "login") mk("circle", { cx: SX + SW / 2, cy: SH / 2, r: 7, class: "wt-mark" }, body);
-      if (ly.id === "feat") [24, 52, 132, 160].forEach((dx) => mk("rect", { x: SX + dx, y: 6, width: 14, height: 14, rx: 4, class: "wt-mark" }, body));
-      if (ly.id === "data") mk("rect", { x: SX + SW / 2 - 26, y: 7, width: 52, height: 12, rx: 2, class: "wt-mark" }, body);
-      if (ly.id === "app") mk("path", { d: `M${SX + 18} 13H${SX + 60}L${SX + 70} 7H${SX + 130}L${SX + 140} 19H${SX + 182}`, class: "wt-mark" }, body);
-      if (ly.id === "ext") { mk("rect", { x: SX + 30, y: 7, width: 60, height: 12, rx: 3, class: "wt-mark" }, body); mk("path", { d: `M${SX + 150} 7L${SX + 160} 13L${SX + 150} 19M${SX + 155} 4V22`, class: "wt-mark" }, body); }
+      const side = mk("g", { transform: `translate(0 ${DEPTH}) ${M3}` }, g);
+      plate(side, "wt-edge");
+      const top = mk("g", { transform: M3, class: "wt-body" }, g);
+      plate(top, "wt-plate");
+      art[ly.id](top);
       const lab = mk("g", { class: "wt-label" }, g);
-      mk("line", { x1: SX + SW + 16, y1: SH / 2, x2: SX + SW + 40, y2: SH / 2, class: "wt-leader" }, lab);
-      mk("text", { x: SX + SW + 48, y: 11, class: "wt-n" }, lab).textContent = t(ly.n);
-      mk("text", { x: SX + SW + 48, y: 26, class: "wt-f" }, lab).textContent = t(ly.f);
+      const rx = E + .9 * Q, ry = .2 * Q;
+      mk("line", { x1: rx + 8, y1: ry, x2: rx + 30, y2: ry, class: "wt-leader" }, lab);
+      mk("text", { x: rx + 38, y: ry - 3, class: "wt-n" }, lab).textContent = t(ly.n);
+      mk("text", { x: rx + 38, y: ry + 13, class: "wt-f" }, lab).textContent = t(ly.f);
       parts[ly.id] = { g, i, sub: ly.sub };
     });
     const side = {};
-    [["docs", 40, 220], ["flow", 280, 260]].forEach(([id, x, w]) => {
+    [["docs", 20, 230], ["flow", 266, 300]].forEach(([id, x, w]) => {
       const g = mk("g", { class: "wt-side" }, svg);
-      mk("rect", { x, y: 280, width: w, height: 28, rx: 6 }, g);
-      mk("text", { x: x + w / 2, y: 298, class: "wt-n mid" }, g).textContent = `${t(W.side[id].n)} · ${W.side[id].f}`;
+      mk("rect", { x, y: 288, width: w, height: 26, rx: 6 }, g);
+      mk("text", { x: x + w / 2, y: 305, class: "wt-n mid" }, g).textContent = `${t(W.side[id].n)} · ${W.side[id].f}`;
       side[id] = g;
     });
     const ship = mk("g", { class: "wt-ship" }, svg);
-    mk("text", { x: SX + SW + 48, y: CLOSED + 6, class: "wt-n" }, ship).textContent = "→ " + t(U.tryOn);
-    mk("text", { x: SX + SW + 48, y: CLOSED + 28, class: "wt-n" }, ship).textContent = "→ " + t(U.ship);
-    const dot = mk("circle", { r: 5, class: "an-dot done", cx: SX + SW / 2, cy: 0 }, svg);
+    mk("text", { x: 370, y: CLOSED + 30, class: "wt-n" }, ship).textContent = "→ " + t(U.tryOn);
+    mk("text", { x: 370, y: CLOSED + 54, class: "wt-n" }, ship).textContent = "→ " + t(U.ship);
+    const dot = mk("circle", { r: 5, class: "an-dot done", cx: E, cy: 0 }, svg);
     const yOpen = (i) => TOP + i * GAPY;
-    const yClosed = (i) => CLOSED + i * 3;
+    const yClosed = (i) => CLOSED + i * 4;
     let i = 0, timers = [], playing = !(document.documentElement.hasAttribute("data-reduce-motion") || matchMedia("(prefers-reduced-motion: reduce)").matches), timer = null;
     const btn = (a) => $(`[data-a="${a}"]`, wrap);
     btn("prev").textContent = "‹ " + t(U.prev); btn("next").textContent = t(U.next) + " ›";
@@ -1433,7 +1460,7 @@
       timers.forEach(clearTimeout); timers = [];
       dot.classList.add("done");
       if (!st.route) return;
-      const cy = (id) => yOpen(parts[id].i) + SH / 2;
+      const cy = (id) => yOpen(parts[id].i) + .2 * Q;
       dot.setAttribute("cy", cy(st.route[0]));
       timers.push(setTimeout(() => dot.classList.remove("done"), 500));
       st.route.forEach((id, k) => timers.push(setTimeout(() => {
