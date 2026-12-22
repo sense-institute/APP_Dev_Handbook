@@ -897,3 +897,37 @@ html[lang="zh-CN"] .mp-explain h3 { font-size: 14px; }
 .an-ctl button:hover { color: var(--strong); border-color: var(--mid); }
 .an-n { font-size: 12px; color: var(--muted); margin-left: 2px; }
 @media (max-width: 1000px) { .an { grid-template-columns: 1fr; } }
+
+/* v13 — <app>-main as an exploded smartwatch */
+.wt-part { transition: transform .9s var(--ease); }
+.wt-body rect:first-child { fill: var(--card); stroke: var(--mid); stroke-width: 1; transition: stroke .3s, fill .3s; }
+.wt-part.sub .wt-body rect:first-child { stroke-dasharray: none; }
+.wt-mark { fill: none; stroke: var(--mid); stroke-width: 1; }
+.wt-part.on .wt-body rect:first-child { stroke: var(--accent); fill: #161b26; }
+.wt-part.on .wt-mark { stroke: var(--accent); }
+.wt-label { transition: opacity .5s; }
+.wt-part.closed .wt-label { opacity: 0; }
+.wt-n { font: 14px var(--sans); fill: var(--text); }
+.wt-n.mid { text-anchor: middle; font-size: 13px; }
+.wt-f { font: 12px var(--mono); fill: var(--muted); }
+.wt-part.on .wt-n, .wt-side.on .wt-n { fill: var(--lit); }
+.wt-part.on .wt-f { fill: var(--hi); }
+.wt-leader, .wt-axis { stroke: var(--lo); stroke-width: 1; stroke-dasharray: 3 4; transition: opacity .5s; }
+.wt-axis.hide { opacity: 0; }
+.wt-side rect { fill: none; stroke: var(--lo); stroke-width: 1; stroke-dasharray: 4 4; transition: stroke .3s, opacity .5s; }
+.wt-side { transition: opacity .5s; }
+.wt-side.on rect { stroke: var(--accent); }
+.wt-side.hide { opacity: .25; }
+.wt-screen { font: 11px var(--sans); fill: var(--lit); text-anchor: middle; opacity: 0; transition: opacity .5s; }
+.show-screen .wt-screen { opacity: 1; }
+.show-screen .wt-part[class*="on"] .wt-mark { opacity: .2; }
+.wt-ship { opacity: 0; transition: opacity .6s .5s; }
+.wt-ship.on { opacity: 1; }
+.wt-part.arrive .wt-body rect:first-child { stroke: var(--accent); }
+.wt-strap { fill: none; stroke: var(--mid); stroke-width: 1; }
+.wt-straps { opacity: 0; transition: opacity .6s; }
+.is-closed .wt-straps { opacity: 1; }
+.an-ctl { flex-wrap: nowrap; }
+.an-ctl button { padding: 3px 7px; white-space: nowrap; }
+.an-n { white-space: nowrap; }
+.an { margin: 2px 0 0; }

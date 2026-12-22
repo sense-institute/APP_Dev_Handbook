@@ -6,8 +6,8 @@
   const E = (say, eg) => ({ say, eg });
   window.HB.EXPLAIN = {
     root: E(
-      L("The assembly line of the whole site. Every team builds its part in its own repo; main puts the parts together into the full site and publishes it. Only the project manager works here.",
-        "整个网站的“总装车间”。各团队在自己的仓库里做各自的部分，主仓库把它们拼成完整的网站，再发布出去。只有项目负责人在这里工作。"),
+      L("The assembly line of the whole site. Every team builds its part in its own repo; main puts the parts together into the full site and publishes it.",
+        "整个网站的“总装车间”。各团队在自己的仓库里做各自的部分，主仓库把它们拼成完整的网站，再发布出去。"),
       L("Growplora's main repo is growplora-main. A few minutes after the web, login or feature developers merge a change in their own repo, the new version shows up here on its own.",
         "Growplora 的主仓库叫 growplora-main。网页开发、登录开发、功能开发在自己的仓库里合并改动后，几分钟内，最新内容就会自动出现在这里。")),
 
@@ -31,8 +31,8 @@
       L("A list of every endpoint. An endpoint is an address the page uses to ask the server for data or to send data to it.", "全项目所有“接口”的清单。接口就是页面向服务器要数据、或者把数据交给服务器的地址。"),
       L("“GET /api/activities: list activities, anyone may call it”; “POST /api/signup: sign up for an activity, sign-in needed”.", "比如“GET /api/activities：获取活动列表，谁都能调用”；“POST /api/signup：提交报名，需要登录”。")),
     "00/docs/ops.md": E(
-      L("The project manager's notes on running the server: where it is, how to release, how to roll back, where backups are.", "项目负责人的运维笔记：服务器在哪、怎么上线、出问题怎么退回、备份放在哪。"),
-      L("“Server at x.x.x.x; roll back with …; database backed up nightly at 2 a.m., last 14 kept.” Only the project manager sees it.", "比如“服务器地址 x.x.x.x；回滚命令是 ……；数据库每晚 2 点备份，保留 14 份”。只有负责人能看。")),
+      L("Notes on running the server: where it is, how to release, how to roll back, where backups are.", "运维笔记：服务器在哪、怎么上线、出问题怎么退回、备份放在哪。"),
+      L("“Server at x.x.x.x; roll back with …; database backed up nightly at 2 a.m., last 14 kept.”", "比如“服务器地址 x.x.x.x；回滚命令是 ……；数据库每晚 2 点备份，保留 14 份”。")),
 
     /* _shared/ in every sub-repo */
     "*:_shared/": E(
@@ -189,7 +189,7 @@
       L("A new activity map feature fills in its form; generate.ts adds its page to app/.", "新加的“活动地图”功能填好报名表后，generate.ts 就会在 app/ 里生成它的页面。")),
     "07/sync/push-shared.ts": E(
       L("Downstream: builds every sub-repo's _shared/ and sends it over.", "下行：给每个子仓库生成 _shared/ 并推过去。"),
-      L("The project manager changes RULES.md; push-shared.ts puts the new rules into every sub-repo's _shared/RULES.md.", "负责人改了 RULES.md，push-shared.ts 会把新规则放进所有子仓库的 _shared/RULES.md。")),
+      L("When RULES.md changes; push-shared.ts puts the new rules into every sub-repo's _shared/RULES.md.", "RULES.md 一改，push-shared.ts 会把新规则放进所有子仓库的 _shared/RULES.md。")),
     "07/scripts/": E(L("Scripts that run on the server.", "在服务器上运行的脚本。"), L("Deploying, backing up, copying the database every day.", "部署、备份、每天复制数据库。")),
     "07/scripts/deploy.sh": E(
       L("One-step release: back up → update the code → update the table headers → build → restart → check the site opens. If any step fails, it goes back to the previous version.", "一键上线：先备份 → 更新代码 → 改表头 → 打包 → 重启 → 检查网站能不能打开；任何一步失败就自动退回上一版。"),

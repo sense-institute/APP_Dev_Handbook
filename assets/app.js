@@ -1355,75 +1355,118 @@
   };
 
   /* ---------- architecture diagram: repos, main, staging, production, with the six steps on it ---------- */
-  /* animated anatomy of <app>-main: one visit, where data comes from, how it is assembled */
+  /* <app>-main as an exploded smartwatch */
   function mainAnatomy() {
-    const A = HB.MAP.ANATOMY, U = HB.MAP.UI, B = A.boxes, H = 50;
+    const W = HB.MAP.WATCH, U = HB.MAP.UI;
     const NS = "http://www.w3.org/2000/svg";
     const mk = (tag, at, parent) => { const n = document.createElementNS(NS, tag); for (const k in at) n.setAttribute(k, at[k]); if (parent) parent.appendChild(n); return n; };
-    const c = (id) => [B[id].x + B[id].w / 2, B[id].y + H / 2];
+    const SX = 78, SW = 200, SH = 26, GAPY = 42, TOP = 14, CLOSED = 112;
     const wrap = el("div", { class: "an" });
     wrap.innerHTML = `<div class="an-stage"></div><div class="an-side"><div class="an-scenes"></div>
       <div class="an-cap" aria-live="polite"><b></b><p></p></div>
       <div class="an-ctl"><button type="button" data-a="prev"></button><button type="button" data-a="play"></button><button type="button" data-a="next"></button><span class="an-n"></span></div></div>`;
     const scenes = $(".an-scenes", wrap);
-    A.scenes.forEach((sc, i) => { const sp = el("span", { "data-i": i }); sp.textContent = t(sc); scenes.appendChild(sp); });
-    const svg = mk("svg", { viewBox: "0 0 810 248", class: "an-svg", role: "img", "aria-label": "<app>-main" });
+    W.scenes.forEach((sc, i) => { const sp = el("span", { "data-i": i }); sp.textContent = t(sc); scenes.appendChild(sp); });
+    const svg = mk("svg", { viewBox: "0 0 600 314", class: "an-svg", role: "img", "aria-label": t(HB.MAP.UI.viewing) + " <app>-main" });
     $(".an-stage", wrap).appendChild(svg);
-    mk("rect", { x: 124, y: 8, width: 682, height: 234, rx: 12, class: "an-main" }, svg);
-    const lines = mk("g", {}, svg), boxes = {}, dots = mk("g", {}, null);
-    Object.keys(B).forEach((id) => {
-      const b = B[id], g = mk("g", { class: "an-box" + (b.out ? " out" : "") }, svg);
-      mk("rect", { x: b.x, y: b.y, width: b.w, height: H, rx: 6 }, g);
-      const t1 = mk("text", { x: b.x + b.w / 2, y: b.y + (b.s ? 21 : 30), class: "an-t" }, g); t1.textContent = t(b.n);
-      if (b.s) { const t2 = mk("text", { x: b.x + b.w / 2, y: b.y + 39, class: "an-s" }, g); t2.textContent = t(b.s); }
-      boxes[id] = g;
+    /* straps, seen only when the watch is closed */
+    const straps = mk("g", { class: "wt-straps" }, svg);
+    const yc = CLOSED + 14;
+    mk("path", { d: `M${SX + 8} ${yc}C${SX - 30} ${yc} ${SX - 44} ${yc + 30} ${SX - 46} ${yc + 80}M${SX + 8} ${yc + 14}C${SX - 20} ${yc + 14} ${SX - 30} ${yc + 40} ${SX - 32} ${yc + 80}`, class: "wt-strap" }, straps);
+    mk("path", { d: `M${SX + SW - 8} ${yc}C${SX + SW + 30} ${yc} ${SX + SW + 44} ${yc + 30} ${SX + SW + 46} ${yc + 80}M${SX + SW - 8} ${yc + 14}C${SX + SW + 20} ${yc + 14} ${SX + SW + 30} ${yc + 40} ${SX + SW + 32} ${yc + 80}`, class: "wt-strap" }, straps);
+    const axis = mk("line", { x1: SX + SW / 2, y1: 6, x2: SX + SW / 2, y2: 270, class: "wt-axis" }, svg);
+    const parts = {}, N = W.layers.length;
+    /* draw bottom layer first so the face sits on top when closed */
+    W.layers.slice().reverse().forEach((ly) => {
+      const i = W.layers.indexOf(ly);
+      const g = mk("g", { class: "wt-part" + (ly.sub ? " sub" : "") }, svg);
+      const body = mk("g", { class: "wt-body" }, g);
+      mk("rect", { x: SX, y: 0, width: SW, height: SH, rx: 11 }, body);
+      /* a small sign of what each part is */
+      if (ly.id === "vis") { mk("rect", { x: SX + SW + 2, y: 6, width: 9, height: 14, rx: 3, class: "wt-mark" }, body); mk("text", { x: SX + SW / 2, y: 17, class: "wt-screen" }, body).textContent = t(U.screen); }
+      if (ly.id === "login") mk("circle", { cx: SX + SW / 2, cy: SH / 2, r: 7, class: "wt-mark" }, body);
+      if (ly.id === "feat") [24, 52, 132, 160].forEach((dx) => mk("rect", { x: SX + dx, y: 6, width: 14, height: 14, rx: 4, class: "wt-mark" }, body));
+      if (ly.id === "data") mk("rect", { x: SX + SW / 2 - 26, y: 7, width: 52, height: 12, rx: 2, class: "wt-mark" }, body);
+      if (ly.id === "app") mk("path", { d: `M${SX + 18} 13H${SX + 60}L${SX + 70} 7H${SX + 130}L${SX + 140} 19H${SX + 182}`, class: "wt-mark" }, body);
+      if (ly.id === "ext") { mk("rect", { x: SX + 30, y: 7, width: 60, height: 12, rx: 3, class: "wt-mark" }, body); mk("path", { d: `M${SX + 150} 7L${SX + 160} 13L${SX + 150} 19M${SX + 155} 4V22`, class: "wt-mark" }, body); }
+      const lab = mk("g", { class: "wt-label" }, g);
+      mk("line", { x1: SX + SW + 16, y1: SH / 2, x2: SX + SW + 40, y2: SH / 2, class: "wt-leader" }, lab);
+      mk("text", { x: SX + SW + 48, y: 11, class: "wt-n" }, lab).textContent = t(ly.n);
+      mk("text", { x: SX + SW + 48, y: 26, class: "wt-f" }, lab).textContent = t(ly.f);
+      parts[ly.id] = { g, i, sub: ly.sub };
     });
-    svg.appendChild(dots);
-    let i = 0, playing = !(document.documentElement.hasAttribute("data-reduce-motion") || matchMedia("(prefers-reduced-motion: reduce)").matches), timer = null, raf = null;
+    const side = {};
+    [["docs", 40, 220], ["flow", 280, 260]].forEach(([id, x, w]) => {
+      const g = mk("g", { class: "wt-side" }, svg);
+      mk("rect", { x, y: 280, width: w, height: 28, rx: 6 }, g);
+      mk("text", { x: x + w / 2, y: 298, class: "wt-n mid" }, g).textContent = `${t(W.side[id].n)} · ${W.side[id].f}`;
+      side[id] = g;
+    });
+    const ship = mk("g", { class: "wt-ship" }, svg);
+    mk("text", { x: SX + SW + 48, y: CLOSED + 6, class: "wt-n" }, ship).textContent = "→ " + t(U.tryOn);
+    mk("text", { x: SX + SW + 48, y: CLOSED + 28, class: "wt-n" }, ship).textContent = "→ " + t(U.ship);
+    const dot = mk("circle", { r: 5, class: "an-dot done", cx: SX + SW / 2, cy: 0 }, svg);
+    const yOpen = (i) => TOP + i * GAPY;
+    const yClosed = (i) => CLOSED + i * 3;
+    let i = 0, timers = [], playing = !(document.documentElement.hasAttribute("data-reduce-motion") || matchMedia("(prefers-reduced-motion: reduce)").matches), timer = null;
     const btn = (a) => $(`[data-a="${a}"]`, wrap);
     btn("prev").textContent = "‹ " + t(U.prev); btn("next").textContent = t(U.next) + " ›";
     const setPlay = () => { btn("play").textContent = playing ? "❚❚ " + t(U.pause) : "▶ " + t(U.play); };
+    function place(st) {
+      Object.keys(parts).forEach((id) => {
+        const P = parts[id];
+        let x = 0, y = st.mode === "closed" ? yClosed(P.i) : yOpen(P.i);
+        if (st.mode === "incoming" && P.sub) x = 0;
+        P.g.style.transform = `translate(${x}px, ${y}px)`;
+        P.g.classList.toggle("on", st.on.includes(id));
+        P.g.classList.toggle("closed", st.mode === "closed");
+        P.g.classList.toggle("arrive", st.mode === "incoming" && P.sub);
+      });
+      Object.keys(side).forEach((id) => { side[id].classList.toggle("on", st.on.includes(id)); side[id].classList.toggle("hide", st.mode === "closed" && !st.on.includes(id)); });
+      svg.classList.toggle("is-closed", st.mode === "closed");
+      ship.setAttribute("transform", "translate(40 0)");
+      svg.classList.toggle("show-screen", !!st.screen);
+      ship.classList.toggle("on", !!st.ship);
+      axis.classList.toggle("hide", st.mode === "closed");
+    }
+    function route(st) {
+      timers.forEach(clearTimeout); timers = [];
+      dot.classList.add("done");
+      if (!st.route) return;
+      const cy = (id) => yOpen(parts[id].i) + SH / 2;
+      dot.setAttribute("cy", cy(st.route[0]));
+      timers.push(setTimeout(() => dot.classList.remove("done"), 500));
+      st.route.forEach((id, k) => timers.push(setTimeout(() => {
+        dot.setAttribute("cy", cy(id));
+        Object.keys(parts).forEach((pid) => parts[pid].g.classList.toggle("on", pid === id));
+      }, 600 + k * 520)));
+      timers.push(setTimeout(() => dot.classList.add("done"), 600 + st.route.length * 520 + 200));
+    }
     function draw() {
-      const st = A.steps[i];
-      Object.keys(boxes).forEach((id) => boxes[id].classList.toggle("on", st.on.includes(id)));
+      const st = W.steps[i];
+      if (st.mode === "incoming") {
+        /* parts start outside on the right, then slide in */
+        Object.keys(parts).forEach((id) => { const P = parts[id]; if (P.sub) { P.g.style.transition = "none"; P.g.style.transform = `translate(360px, ${yOpen(P.i)}px)`; P.g.classList.add("arrive"); } });
+        void svg.getBoundingClientRect();
+        Object.keys(parts).forEach((id) => { parts[id].g.style.transition = ""; });
+        requestAnimationFrame(() => place(st));
+      } else place(st);
+      route(st);
       scenes.querySelectorAll("span").forEach((sp) => sp.classList.toggle("on", +sp.dataset.i === st.scene));
       $(".an-cap b", wrap).textContent = t(st.h);
       $(".an-cap p", wrap).innerHTML = md(t(st.p));
-      $(".an-n", wrap).textContent = `${i + 1} / ${A.steps.length}`;
-      lines.innerHTML = ""; dots.innerHTML = "";
-      cancelAnimationFrame(raf);
-      const legs = st.go.map((ids) => {
-        const pts = ids.map(c);
-        mk("polyline", { points: pts.map((p) => p.join(",")).join(" "), class: "an-line" }, lines);
-        const seg = []; let tot = 0;
-        for (let k = 1; k < pts.length; k++) { const d = Math.hypot(pts[k][0] - pts[k - 1][0], pts[k][1] - pts[k - 1][1]); seg.push(d); tot += d; }
-        return { pts, seg, tot, dot: mk("circle", { r: 5, class: "an-dot", cx: pts[0][0], cy: pts[0][1] }, dots) };
-      });
-      const t0 = performance.now(), dur = 1500;
-      const tick = (now) => {
-        if (!wrap.isConnected) return;
-        const f = Math.min(1, (now - t0) / dur);
-        legs.forEach((L) => {
-          let d = f * L.tot, k = 0;
-          while (k < L.seg.length - 1 && d > L.seg[k]) { d -= L.seg[k]; k++; }
-          const r = L.seg[k] ? d / L.seg[k] : 0, a = L.pts[k], b = L.pts[k + 1] || a;
-          L.dot.setAttribute("cx", a[0] + (b[0] - a[0]) * r); L.dot.setAttribute("cy", a[1] + (b[1] - a[1]) * r);
-        });
-        if (f < 1) raf = requestAnimationFrame(tick);
-        else legs.forEach((L) => L.dot.classList.add("done"));
-      };
-      raf = requestAnimationFrame(tick);
+      $(".an-n", wrap).textContent = `${i + 1} / ${W.steps.length}`;
     }
-    function go(n) { i = (n + A.steps.length) % A.steps.length; draw(); schedule(); }
+    function go(n) { i = (n + W.steps.length) % W.steps.length; draw(); schedule(); }
     function schedule() {
       clearTimeout(timer);
-      if (playing) timer = setTimeout(() => { if (wrap.isConnected) go(i + 1); else schedule(); }, 4200);
+      if (playing) timer = setTimeout(() => { if (wrap.isConnected) go(i + 1); else schedule(); }, W.steps[i].route ? 5200 : 4200);
     }
     btn("prev").addEventListener("click", () => go(i - 1));
     btn("next").addEventListener("click", () => go(i + 1));
     btn("play").addEventListener("click", () => { playing = !playing; setPlay(); schedule(); });
-    scenes.addEventListener("click", (e) => { const sp = e.target.closest("span"); if (sp) go(A.steps.findIndex((x) => x.scene === +sp.dataset.i)); });
-    wrap._resume = () => { draw(); schedule(); };
+    scenes.addEventListener("click", (e) => { const sp = e.target.closest("span"); if (sp) go(W.steps.findIndex((x) => x.scene === +sp.dataset.i)); });
+    wrap._resume = () => { schedule(); };
     setPlay(); draw(); schedule();
     return wrap;
   }
@@ -1635,16 +1678,15 @@
         const ex = mapRepo === "main" ? X.root : X["g" + R.gid];
         const isMain = mapRepo === "main";
         explain.innerHTML = `<p class="mp-path">${esc(t(U.viewing))} · ${esc(R.name)} ${esc(t(U.onGithub))}</p>` +
-          `<h2>${esc(R.name)}</h2><div class="mp-chips">${chip(U.owner, t(M.OWNER[R.owner]))}</div>` +
+          `<h2>${esc(R.name)}</h2>` +
           (ex ? `<p class="mp-desc">${md(t(ex.say))}</p>` + (ex.eg && !isMain ? `<div class="mp-eg"><b>${esc(t(U.eg))}</b><p>${md(t(ex.eg))}</p></div>` : "") : "") +
           `<p class="mp-tip">${esc(t(U.hint))}</p>`;
         scrub(explain);
         if (isMain) {
           /* main: title line plus the anatomy; it keeps its place when the panel is redrawn */
-          explain.innerHTML = `<p class="mp-path">${esc(t(U.viewing))} · ${esc(R.name)} · ${esc(t(M.OWNER[R.owner]))}</p>`;
+          explain.innerHTML = `<p class="mp-path">${esc(t(U.viewing))} · ${esc(R.name)}</p>`;
           if (!anat) anat = mainAnatomy();
           explain.appendChild(anat);
-          explain.insertAdjacentHTML("beforeend", `<p class="mp-tip">${esc(t(U.hint))}</p>`);
           anat._resume();
         }
         return;
@@ -1655,7 +1697,7 @@
       if (!where && data.src) where = t(M.SRC[data.src].tag);
       const to = M.SHARE_OF[data.path.replace(/^<app>-main\//, "")];
       explain.innerHTML = `<p class="mp-path">${esc(data.path)}</p>${pin}<h2>${esc(data.name)}</h2>` +
-        `<div class="mp-chips">${chip(U.type, t(U.types[data.type || "file"]))}${chip(U.owner, t(M.OWNER[data.owner]))}</div>` +
+        `<div class="mp-chips">${chip(U.type, t(U.types[data.type || "file"]))}</div>` +
         (where ? `<p class="mp-where">${esc(where)}</p>` : "") +
         (to ? `<p class="mp-where">→ ${esc(t(U.pushedTo))} _shared/${esc(to.n)}</p>` : "") +
         `<p class="mp-desc">${md(t(ex && ex.say ? ex.say : data.d))}</p>` +
