@@ -141,6 +141,8 @@
       d: L("The whole project explained for AI: repos, folders, data, rules.", "写给 AI 的项目全貌：仓库、文件夹、数据、规则。") },
     { n: "html-layout/", from: ["siteframe_vis/html-layout/"], how: "copy",
       d: L("The HTML template of every page: open one in a browser to see roughly how the finished page will look and which slot is yours.", "每个页面的 HTML 样板：用浏览器打开，就能看到页面最后大概的样子，以及哪个空位是你的。") },
+    { n: "data.md", from: ["docs/data.md"], how: "copy",
+      d: L("The list of every table in the project: which repo it is in, what it holds, whether it is shared.", "全项目所有数据表的目录：在哪个仓库、存的是什么、是否已共享。") },
     { n: "api-public.md", from: ["docs/api.md"], how: L("script: anything about keys removed", "脚本：去掉所有和密钥有关的内容"),
       d: L("Endpoints you may call, and who may call them.", "可以调用的接口，以及谁能调用。") },
     { n: "data-core.md", from: ["data/tables.md", "login/data/tables.md"], how: L("script: the two merged into one page", "脚本：两份合并成一页"),

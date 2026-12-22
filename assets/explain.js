@@ -18,6 +18,9 @@
     "00/RULES.md": E(
       L("The rules everyone follows, in ten short lines. A copy lands in every sub-repo's _shared/.", "所有人都要遵守的 10 条规则，每条一句话。会复制到每个子仓库的 _shared/ 里。"),
       L("For example: “never change another repo's code or tables”; “you may use datasets and code in _shared/, but copy code into your own repo instead of importing it, because its owner may change it at any time”.", "比如“禁止跨仓库修改别人的代码和数据表”“可以用 _shared/ 里别人的数据集和代码，但代码建议复制一份，不要直接引用，因为别人随时可能修改”。")),
+    "*:data.md": E(
+      L("The list of every table in the project, copied from main's docs/data.md. Look here before asking for data: it may already be shared.", "全项目所有数据表的目录，从主仓库的 docs/data.md 原样复制过来。需要数据时先查这里：也许已经共享了。"),
+      L("Feature B needs product info; data.md shows products is in <app>-data and shared, so it reads _shared/core-mock/products.json.", "功能 B 需要产品信息，查 data.md 发现 products 在 <app>-data 里、已共享，直接用 _shared/core-mock/products.json 就行。")),
     "*:AI_README.md": E(
       L("The project explained for AI: how it is made, how changes go live, what AI may and may not do, how data is split. Every AI reads it before working.", "写给 AI 的项目说明：项目怎么组成、改动怎么上线、AI 能做什么和不能做什么、数据怎么分。每个 AI 干活前先读它。"),
       L("An AI working in <app>-login reads _shared/AI_README.md and knows: change only this repo; if another repo needs a change, remind the user to raise it at the team meeting.", "在 <app>-login 里干活的 AI 读了 _shared/AI_README.md 就知道：只改这个仓库；别的仓库需要改，就提醒用户在组会上向团队成员汇报。")),

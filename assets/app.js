@@ -1769,7 +1769,7 @@
       let where = data.where;
       if (!where && data.src) where = t(M.SRC[data.src].tag);
       const to = M.SHARE_OF[data.path.replace(/^<app>-main\//, "")];
-      const tpl = HB.TEMPLATES && HB.TEMPLATES[data.path.replace(/^<app>-main\//, "").replace(/^.*_shared\/(?=AI_README\.md$)/, "")];
+      const tpl = HB.TEMPLATES && HB.TEMPLATES[data.path.replace(/^<app>-main\//, "").replace(/^.*_shared\/(?=AI_README\.md$)/, "").replace(/^.*_shared\/data\.md$/, "docs/data.md")];
       explain.innerHTML = `<p class="mp-path">${esc(data.path)}</p>${pin}<h2>${esc(data.name)}</h2>` +
         `<div class="mp-chips">${chip(U.type, t(U.types[data.type || "file"]))}</div>` +
         (where ? `<p class="mp-where">${esc(where)}</p>` : "") +
