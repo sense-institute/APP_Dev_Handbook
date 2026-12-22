@@ -114,7 +114,7 @@
           { n: "deploy.sh", src: "main", d: L("Back up the database, update code, run table changes, build, restart, check health. Any failed step rolls back.", "部署：备份数据库 → 更新代码 → 执行数据表变更 → 构建 → 重启 → 检查网站是否正常；任何一步失败自动回滚。") },
           { n: "migrate.ts", src: "main", d: L("Run core and feature table changes in order.", "依次执行核心表和各功能表的变更。") },
           { n: "copy-to-staging.sh", src: "main", d: L("Every day, replace the staging database with a fresh copy of the production database.", "每天用正式数据库的最新副本替换测试数据库。") },
-          { n: "collect/", src: "main", d: L("Automatic data collection, if the app has any (for example a weekly activity collection). Optional.", "自动采集数据的程序，如果有的话（例如每周自动采集活动信息）。可选。") },
+          { n: "collect/", src: "main", d: L("Automatic data collection, if the app has any (for example a weekly fetch from an outside website). Optional.", "自动采集数据的程序，如果有的话（例如每周从外部网站抓取一次）。可选。") },
           { n: "backup.sh", src: "main", d: L("Back up the production database.", "备份正式数据库。") },
         ] },
         { n: ".github/workflows/", src: "main", d: L("Automatic jobs run by GitHub.", "GitHub 自动运行的任务。"), c: [
@@ -432,7 +432,7 @@
     { h: L("Table template", "数据表说明模板") },
     { p: L("Write every table in `tables.md` like this:", "每张表在 `tables.md` 里按这个格式写：") },
     { code: "## feature_a_items\n\n{PURPOSE}\n{OWNER}: feature-a\n{ACCESS}\n\n| column     | type | required | meaning          | example              |\n| ---------- | ---- | -------- | ---------------- | -------------------- |\n| id         | text | yes      | unique id        | i_01J8X...           |\n| user_id    | text | yes      | users.id         | u_01J7A...           |\n| title      | text | yes      | item title       | {TITLEX}             |\n| status     | text | yes      | draft/published  | published            |\n| created_at | time | yes      | created at       | 2026-12-01T10:00:00Z |\n\n{REL}",
-      vars: { PURPOSE: L("Purpose: items a user creates in feature A", "用途：保存用户在功能 A 里创建的条目"), OWNER: L("Owner", "归属"), ACCESS: L("Read/write: feature-a only", "读写：只有 feature-a"), TITLEX: L("Weekend family event", "周末亲子活动"), REL: L("Relation: user_id → users.id (deleted with the user)", "关联：user_id → users.id（用户删除时一并删除）") } },
+      vars: { PURPOSE: L("Purpose: items a user creates in feature A", "用途：保存用户在功能 A 里创建的条目"), OWNER: L("Owner", "归属"), ACCESS: L("Read/write: feature-a only", "读写：只有 feature-a"), TITLEX: L("Sample item", "示例条目"), REL: L("Relation: user_id → users.id (deleted with the user)", "关联：user_id → users.id（用户删除时一并删除）") } },
     { h: L("Fake data rules", "假数据的要求") },
     { ol: [
       L("Columns match `tables.md` exactly.", "栏位与 `tables.md` 完全一致。"),
@@ -548,28 +548,6 @@
     ] } },
   ] });
 
-  S.push({ id: "example", num: "13", title: L("Worked example: Growplora", "示例：用 Growplora 检验"), blocks: [
-    { p: L("Everything Growplora has today fits a slot in the template, so the template holds. Moving over needs three clean-ups in the existing code; the template itself does not change.", "Growplora 现有的内容都能放进模板对应的位置，说明模板可行；迁移时需要整理三处现有代码，模板本身不用改。") },
-    { table: { head: [L("Template slot", "模板位置"), L("Growplora today", "Growplora 对应的内容")], rows: [
-      ["vis", L("Shared UI parts, navigation bar, color and spacing config, global styles, fonts", "通用零件、导航栏、配色和间距配置、全局样式、字体")],
-      ["login", L("Google sign-in, invite codes, access requests, admin roles, child profiles and onboarding", "Google 登录、邀请码、访问申请、管理员角色、孩子资料和新用户引导")],
-      [L("core data", "核心数据"), L("Users and children (login); activities and organizations (data repo)", "用户和孩子（login 负责）；活动、组织（数据仓库）")],
-      [L("feature: event map", "功能：活动地图"), L("Map, filter bar, activity details, AI search", "地图、筛选栏、活动详情、AI 搜索")],
-      [L("feature: calendar", "功能：日历"), L("Calendar page, export to phone calendars", "日历页、导出到手机日历")],
-      [L("feature: community events", "功能：社区活动"), L("Events posted by parents", "家长发布的社区活动")],
-      [L("feature: organizer publishing", "功能：组织方发布"), L("Organizers publish and manage activities", "组织方发布和管理活动")],
-      [L("feature: feedback", "功能：反馈"), L("Feedback page", "用户反馈页")],
-      [L("feature: development goals", "功能：发展目标"), L("Development goals page", "发展目标页")],
-      ["data/pipeline", L("Weekly automatic activity collection into the core activities table", "每周自动抓取活动，写入核心表 activities")],
-    ] } },
-    { h: L("Three clean-ups", "需要整理的三处") },
-    { ol: [
-      L("**Split `GrowploraApp.tsx`.** It holds the site frame and five features at once. Split it into siteframe_vis page layouts plus each feature's own `design/views/`.", "**拆开 `GrowploraApp.tsx`。** 这个文件同时装着全站外框和五个功能，要拆成 siteframe_vis 的页面布局，加上各功能自己的 `design/views/`。"),
-      L("**Move shared rules down to core data.** The rule for whether an activity suits a child is used by both the map and the calendar, so it belongs in the core layer, not inside one feature.", "**把共用的规则移到核心数据层。** 例如“活动是否适合这个孩子”的匹配规则，地图和日历都在用，应该放进核心层，不能留在某一个功能里。"),
-      L("**Let each feature bring its own admin pages.** Today's admin console reads every feature's tables directly. Each feature should ship its own `admin/`, and main only gathers them.", "**管理后台改成由各功能自带。** 现在的后台直接读取所有功能的表，要改成每个功能自带 `admin/` 页面，主仓库只负责把它们汇集起来。"),
-    ] },
-  ] });
-
   /* ---------- server tree for the data section ---------- */
   const SERVER = { n: L("server", "服务器"), d: L("One machine, two isolated sites.", "一台服务器，两个隔离的站点。"), c: [
     { n: L("<production folder>/", "<主站目录>/"), d: L("Production, deployed from main's main branch.", "主站，来自主仓库 main 分支。"), c: [
@@ -633,7 +611,7 @@
     data: { t: "data", s: L("shared tables", "共用数据"), d: L("Shared data repo: tables more than one feature uses. The login team owns them; features only read.", "共用数据仓库：不止一个功能要用的表。由登录开发团队负责，功能只能读。") },
     release: { t: "release", s: L("deploy · monitor", "上线 · 监控"), d: L("Sync, automatic checks, deploy to staging and production, and monitoring.", "同步、自动检查、部署到测试站和主站，以及监控。") },
     collab: { t: L("Working together", "如何协作"), s: L("rules · daily development · _shared/", "规则 · 日常开发 · _shared/"), d: L("The rules every team follows, and the route a change takes from your own repo to production every Friday.", "所有团队遵守的规则，以及一个改动从自己的仓库到每周五上线主站的路线。") },
-    appendix: { t: L("Appendix", "附录"), s: L("glossary · worked example", "术语表 · 示例"), d: L("Terms, and a check of the template against Growplora.", "术语表，以及用 Growplora 检验模板。") },
+    appendix: { t: L("Appendix", "附录"), s: L("glossary", "术语表"), d: L("Terms.", "术语表。") },
   };
 
   /* anatomy (exploded view) figures */
@@ -754,9 +732,8 @@ export default guard(["user", "admin"], () => (
         { shared: true },
       ] },
     ] },
-    { id: "A", title: L("Appendix", "附录"), intro: L("Terms, and a check of the template against a real project.", "术语表，以及用真实项目检验模板。"), chapters: [
+    { id: "A", title: L("Appendix", "附录"), intro: L("Terms.", "术语表。"), chapters: [
       { id: "A.1", who: ALL, title: L("Glossary", "术语表"), blocks: byId("glossary") },
-      { id: "A.2", who: ["owner"], title: L("Worked example: Growplora", "示例：用 Growplora 检验"), blocks: byId("example") },
     ] },
   ];
 

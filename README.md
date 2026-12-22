@@ -2,9 +2,9 @@
 
 Author: Sense Institute · © 2026 Sense Institute
 
-A bilingual (English / 中文) handbook for building one app with a main repo and several team repos: repo structure, the `_shared/` folder, the data layer, project rules, workflows and monitoring. It is a general template; Growplora is the worked example.
+A bilingual (English / 中文) handbook for building one app with a main repo and several team repos: repo structure, the `_shared/` folder, the data layer, project rules, workflows and monitoring. It is a general template for any app.
 
-一份中英双语的手册，说明一个 App 如何由一个主仓库和多个团队仓库协作开发：仓库结构、共享文件夹、数据层、项目规则、工作流程与监控。它是通用模板，以 Growplora 为例检验。
+一份中英双语的手册，说明一个 App 如何由一个主仓库和多个团队仓库协作开发：仓库结构、共享文件夹、数据层、项目规则、工作流程与监控。它是通用模板，适用于任何 App。
 
 ## Files
 
