@@ -62,6 +62,50 @@
   };
 
   const featureCopy = hub("features/");
+  /* anatomy animation of <app>-main: boxes, then steps (paths walk box to box) */
+  const ANATOMY = {
+    boxes: {
+      user: { x: 10, y: 98, w: 96, n: L("Parent Wang", "家长小王"), out: true },
+      app: { x: 140, y: 20, w: 150, n: "05 app/", s: L("entry", "网址入口") },
+      docs: { x: 310, y: 20, w: 150, n: "00 Main_docs", s: L("handbook", "说明书") },
+      flow: { x: 480, y: 20, w: 150, n: "07 auto_workflow", s: L("conveyor", "传送带") },
+      vis: { x: 140, y: 98, w: 150, n: "01 siteframe_vis/", s: L("frame", "外框") },
+      login: { x: 310, y: 98, w: 150, n: "02 login/", s: L("gate + user data", "门卫 + 用户数据") },
+      feat: { x: 480, y: 98, w: 150, n: "03 <feature-a>/", s: L("activities", "活动功能") },
+      data: { x: 650, y: 98, w: 150, n: "04 data/", s: L("shared + offline", "共用表 + 离线数据") },
+      db: { x: 310, y: 180, w: 150, n: L("Database", "数据库"), s: L("in 06", "在 06 里") },
+      api: { x: 480, y: 180, w: 150, n: "06 API", s: L("weather, maps", "天气、地图") },
+      file: { x: 650, y: 180, w: 150, n: L("Offline files", "离线文件"), s: L("venues, schools", "场地、学校名单"), out: true },
+    },
+    scenes: [L("One visit", "一次访问"), L("Where data comes from", "数据从哪里来"), L("How it is assembled", "怎么拼起来")],
+    steps: [
+      { scene: 0, on: ["user", "app"], go: [["user", "app"]], h: L("Open an address", "打开网址"),
+        p: L("Wang opens /activities. app/ reads the address and calls the parts this page needs.", "小王打开 /activities。app/ 看到网址，就知道这一页要叫哪几个部分来拼。") },
+      { scene: 0, on: ["app", "vis"], go: [["app", "vis"]], h: L("Put on the frame", "套上外框"),
+        p: L("siteframe_vis/ gives every page the same navigation, footer and slots.", "siteframe_vis/ 给每一页套上同样的导航栏、页脚和板块位置。") },
+      { scene: 0, on: ["app", "login"], go: [["app", "login"]], h: L("Check at the gate", "门卫检查"),
+        p: L("login/ checks who Wang is: a signed-in parent, so he may sign up.", "login/ 确认小王已登录，身份是家长，可以报名。") },
+      { scene: 0, on: ["app", "feat", "db"], go: [["app", "feat", "db"]], h: L("Fill the slot", "填进板块"),
+        p: L("<feature-a>/ reads this week's activities from the database and fills its slot in the frame.", "<feature-a>/ 从数据库取出本周的活动，填进外框里留给它的位置。") },
+      { scene: 0, on: ["app", "user"], go: [["app", "user"]], h: L("Page sent back", "页面送回"),
+        p: L("The finished page goes back to Wang. All of this takes under a second.", "拼好的页面送回给小王，整个过程不到一秒。") },
+      { scene: 1, on: ["user", "login", "db"], go: [["user", "login", "db"]], h: L("User input: signing up", "用户输入：注册"),
+        p: L("When Wang registers, login/ writes his email, name and role into the user tables. login is a gate and also where user data comes in.", "小王注册时，login/ 把他的邮箱、名字和身份写进用户表。login 既是门卫，也是用户数据的入口。") },
+      { scene: 1, on: ["user", "feat", "db"], go: [["user", "feat", "db"]], h: L("User input: booking", "用户输入：报名"),
+        p: L("When he books a class, <feature-a>/ writes the booking into its own table.", "小王报名一个活动，<feature-a>/ 把报名记录写进它自己的表。") },
+      { scene: 1, on: ["file", "data", "db"], go: [["file", "data", "db"]], h: L("Collected: offline data", "收集的数据：离线"),
+        p: L("data/ imports files we prepared, such as venue and school lists, into the shared tables.", "data/ 把我们整理好的文件（比如场地、学校名单）导入共用表。") },
+      { scene: 1, on: ["api", "feat"], go: [["api", "feat"]], h: L("Collected: live data", "收集的数据：实时"),
+        p: L("Weather and maps come live through the API in 06 when a page needs them; they are not always stored.", "天气、地图等在页面需要时通过 06 的 API 实时获取，不一定存下来。") },
+      { scene: 2, on: ["flow", "vis", "login", "feat", "data"], go: [["flow", "vis"], ["flow", "login"], ["flow", "feat"], ["flow", "data"]], h: L("Pull from sub-repos", "从子仓库拉取"),
+        p: L("When a team merges a change in its own repo, auto_workflow copies it into folders 01 to 04.", "某个团队在自己的仓库合并改动后，auto_workflow 把它复制进 01 到 04 对应的文件夹。") },
+      { scene: 2, on: ["flow", "app"], go: [["flow", "app"]], h: L("Generate app/", "生成 app/"),
+        p: L("A script rewrites app/ so every address points to the right frame, gate and feature.", "脚本重新生成 app/，让每个网址都接到正确的外框、门卫和功能。") },
+      { scene: 2, on: ["docs"], go: [], h: L("Rules for everyone", "大家的规则"),
+        p: L("Main_docs is the handbook: it doesn't run, but tells every team the rules. Then the whole site goes to staging, and to production on Friday.", "Main_docs 是说明书：它不参与运行，但告诉每个团队规则。拼好的整站随后上到测试站，周五上主站。") },
+    ],
+  };
+
   const GROUPS = [
     { id: "00", no: "00", title: L("Main_docs", "Main_docs"), src: "main", owner: "pm", d: L("The first files everyone reads.", "所有人最先看到的文件。"),
       info: chap("2.2", [0]), items: hub("docs").c },
@@ -180,7 +224,7 @@
 
   HB.MAP = {
     FLOW, ROUTE_WHO, REPOS, TEAM_REPO,
-    GROUPS, EXTRA, SRC, OWNER, copyNote, TEAMS,
+    GROUPS, EXTRA, SRC, OWNER, ANATOMY, copyNote, TEAMS,
     /* source path in main -> where it lands in every sub-repo's _shared/ */
     SHARE_OF: HB.TREES.SHARED.c.reduce((m, k) => { (k.from || []).forEach((f) => { m[f] = { n: k.n, how: k.how }; }); return m; }, {}),
     sharedInfo: (repo) => [
@@ -216,6 +260,7 @@
       onlyHere: L("only in this repo; not copied into main", "只在这个仓库里，不复制到主仓库"),
       fromMain: L("pushed by main · read-only ← {f}", "主仓库推送 · 只读 ← {f}"),
       step: L("Step", "步骤"),
+      play: L("Play", "播放"), pause: L("Pause", "暂停"), prev: L("Back", "上一步"), next: L("Next", "下一步"),
       pulled: L("← auto-pulled from {r}", "← 从 {r} 自动拉取更新"),
       openRepo: L("Click to open {r}", "点击打开 {r} 查看里面的文件"),
       copied: L("copied as is", "原样复制"),

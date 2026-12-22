@@ -1355,6 +1355,79 @@
   };
 
   /* ---------- architecture diagram: repos, main, staging, production, with the six steps on it ---------- */
+  /* animated anatomy of <app>-main: one visit, where data comes from, how it is assembled */
+  function mainAnatomy() {
+    const A = HB.MAP.ANATOMY, U = HB.MAP.UI, B = A.boxes, H = 50;
+    const NS = "http://www.w3.org/2000/svg";
+    const mk = (tag, at, parent) => { const n = document.createElementNS(NS, tag); for (const k in at) n.setAttribute(k, at[k]); if (parent) parent.appendChild(n); return n; };
+    const c = (id) => [B[id].x + B[id].w / 2, B[id].y + H / 2];
+    const wrap = el("div", { class: "an" });
+    wrap.innerHTML = `<div class="an-stage"></div><div class="an-side"><div class="an-scenes"></div>
+      <div class="an-cap" aria-live="polite"><b></b><p></p></div>
+      <div class="an-ctl"><button type="button" data-a="prev"></button><button type="button" data-a="play"></button><button type="button" data-a="next"></button><span class="an-n"></span></div></div>`;
+    const scenes = $(".an-scenes", wrap);
+    A.scenes.forEach((sc, i) => { const sp = el("span", { "data-i": i }); sp.textContent = t(sc); scenes.appendChild(sp); });
+    const svg = mk("svg", { viewBox: "0 0 810 248", class: "an-svg", role: "img", "aria-label": "<app>-main" });
+    $(".an-stage", wrap).appendChild(svg);
+    mk("rect", { x: 124, y: 8, width: 682, height: 234, rx: 12, class: "an-main" }, svg);
+    const lines = mk("g", {}, svg), boxes = {}, dots = mk("g", {}, null);
+    Object.keys(B).forEach((id) => {
+      const b = B[id], g = mk("g", { class: "an-box" + (b.out ? " out" : "") }, svg);
+      mk("rect", { x: b.x, y: b.y, width: b.w, height: H, rx: 6 }, g);
+      const t1 = mk("text", { x: b.x + b.w / 2, y: b.y + (b.s ? 21 : 30), class: "an-t" }, g); t1.textContent = t(b.n);
+      if (b.s) { const t2 = mk("text", { x: b.x + b.w / 2, y: b.y + 39, class: "an-s" }, g); t2.textContent = t(b.s); }
+      boxes[id] = g;
+    });
+    svg.appendChild(dots);
+    let i = 0, playing = !(document.documentElement.hasAttribute("data-reduce-motion") || matchMedia("(prefers-reduced-motion: reduce)").matches), timer = null, raf = null;
+    const btn = (a) => $(`[data-a="${a}"]`, wrap);
+    btn("prev").textContent = "‹ " + t(U.prev); btn("next").textContent = t(U.next) + " ›";
+    const setPlay = () => { btn("play").textContent = playing ? "❚❚ " + t(U.pause) : "▶ " + t(U.play); };
+    function draw() {
+      const st = A.steps[i];
+      Object.keys(boxes).forEach((id) => boxes[id].classList.toggle("on", st.on.includes(id)));
+      scenes.querySelectorAll("span").forEach((sp) => sp.classList.toggle("on", +sp.dataset.i === st.scene));
+      $(".an-cap b", wrap).textContent = t(st.h);
+      $(".an-cap p", wrap).innerHTML = md(t(st.p));
+      $(".an-n", wrap).textContent = `${i + 1} / ${A.steps.length}`;
+      lines.innerHTML = ""; dots.innerHTML = "";
+      cancelAnimationFrame(raf);
+      const legs = st.go.map((ids) => {
+        const pts = ids.map(c);
+        mk("polyline", { points: pts.map((p) => p.join(",")).join(" "), class: "an-line" }, lines);
+        const seg = []; let tot = 0;
+        for (let k = 1; k < pts.length; k++) { const d = Math.hypot(pts[k][0] - pts[k - 1][0], pts[k][1] - pts[k - 1][1]); seg.push(d); tot += d; }
+        return { pts, seg, tot, dot: mk("circle", { r: 5, class: "an-dot", cx: pts[0][0], cy: pts[0][1] }, dots) };
+      });
+      const t0 = performance.now(), dur = 1500;
+      const tick = (now) => {
+        if (!wrap.isConnected) return;
+        const f = Math.min(1, (now - t0) / dur);
+        legs.forEach((L) => {
+          let d = f * L.tot, k = 0;
+          while (k < L.seg.length - 1 && d > L.seg[k]) { d -= L.seg[k]; k++; }
+          const r = L.seg[k] ? d / L.seg[k] : 0, a = L.pts[k], b = L.pts[k + 1] || a;
+          L.dot.setAttribute("cx", a[0] + (b[0] - a[0]) * r); L.dot.setAttribute("cy", a[1] + (b[1] - a[1]) * r);
+        });
+        if (f < 1) raf = requestAnimationFrame(tick);
+        else legs.forEach((L) => L.dot.classList.add("done"));
+      };
+      raf = requestAnimationFrame(tick);
+    }
+    function go(n) { i = (n + A.steps.length) % A.steps.length; draw(); schedule(); }
+    function schedule() {
+      clearTimeout(timer);
+      if (playing) timer = setTimeout(() => { if (wrap.isConnected) go(i + 1); else schedule(); }, 4200);
+    }
+    btn("prev").addEventListener("click", () => go(i - 1));
+    btn("next").addEventListener("click", () => go(i + 1));
+    btn("play").addEventListener("click", () => { playing = !playing; setPlay(); schedule(); });
+    scenes.addEventListener("click", (e) => { const sp = e.target.closest("span"); if (sp) go(A.steps.findIndex((x) => x.scene === +sp.dataset.i)); });
+    wrap._resume = () => { draw(); schedule(); };
+    setPlay(); draw(); schedule();
+    return wrap;
+  }
+
   function archMap(onPick) {
     const F = HB.MAP.FLOW, steps = HB.FIGS.release.steps;
     const svg = S("svg", { class: "mp-arch-svg", viewBox: "0 0 760 330", role: "img", "aria-label": t(F.title) });
@@ -1482,6 +1555,7 @@
     const arch = archMap((id) => { mapTeam = null; markTeam(null); setRepo(id); });
     $(".mp-arch-slot", app).appendChild(arch);
     let rows = [];
+    let anat = null;
     const chip = (label, value) => `<span class="mp-chip"><i>${esc(t(label))}</i>${esc(value)}</span>`;
     const typeOf = (name, kids) => (kids || /\/$/.test(name) ? "dir" : "file");
 
@@ -1559,11 +1633,20 @@
       if (!data) {
         const R = M.REPOS[mapRepo];
         const ex = mapRepo === "main" ? X.root : X["g" + R.gid];
+        const isMain = mapRepo === "main";
         explain.innerHTML = `<p class="mp-path">${esc(t(U.viewing))} · ${esc(R.name)} ${esc(t(U.onGithub))}</p>` +
           `<h2>${esc(R.name)}</h2><div class="mp-chips">${chip(U.owner, t(M.OWNER[R.owner]))}</div>` +
-          (ex ? `<p class="mp-desc">${md(t(ex.say))}</p>` + (ex.eg ? `<div class="mp-eg"><b>${esc(t(U.eg))}</b><p>${md(t(ex.eg))}</p></div>` : "") : "") +
+          (ex ? `<p class="mp-desc">${md(t(ex.say))}</p>` + (ex.eg && !isMain ? `<div class="mp-eg"><b>${esc(t(U.eg))}</b><p>${md(t(ex.eg))}</p></div>` : "") : "") +
           `<p class="mp-tip">${esc(t(U.hint))}</p>`;
         scrub(explain);
+        if (isMain) {
+          /* main: title line plus the anatomy; it keeps its place when the panel is redrawn */
+          explain.innerHTML = `<p class="mp-path">${esc(t(U.viewing))} · ${esc(R.name)} · ${esc(t(M.OWNER[R.owner]))}</p>`;
+          if (!anat) anat = mainAnatomy();
+          explain.appendChild(anat);
+          explain.insertAdjacentHTML("beforeend", `<p class="mp-tip">${esc(t(U.hint))}</p>`);
+          anat._resume();
+        }
         return;
       }
       const ex = data.ex;
