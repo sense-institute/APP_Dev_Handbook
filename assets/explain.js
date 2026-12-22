@@ -35,7 +35,7 @@
       L("“GET /api/items: list items, anyone may call it”; “POST /api/items/submit: send a form, sign-in needed”.", "比如“GET /api/items：获取条目列表，谁都能调用”；“POST /api/items/submit：提交表单，需要登录”。")),
     "00/docs/ops.md": E(
       L("Notes on running the server: where it is, how to release, how to roll back, where backups are.", "运维笔记：服务器在哪、怎么上线、出问题怎么退回、备份放在哪。"),
-      L("“Server at x.x.x.x; roll back with …; database backed up nightly at 2 a.m., last 14 kept.”", "比如“服务器地址 x.x.x.x；回滚命令是 ……；数据库每晚 2 点备份，保留 14 份”。")),
+      L("“Server at x.x.x.x; roll back with …; database backed up every night at 2 a.m., last 3 days kept.”", "比如“服务器地址 x.x.x.x；回滚命令是 ……；数据库每晚 2 点备份，保留最近 3 天”。")),
 
     /* _shared/ in every sub-repo */
     "*:_shared/": E(
@@ -200,7 +200,7 @@
     "07/scripts/migrate.ts": E(L("Runs every change in the migrations/ folders, in order.", "按顺序执行各处 migrations/ 里的表头修改。"), L("<app>-login added a phone column; on deploy, migrate.ts adds it to the real database.", "<app>-login 加了“电话”一列，部署时 migrate.ts 把这一列真正加到数据库里。")),
     "07/scripts/copy-to-staging.sh": E(L("Every day, copies the real database for the staging site, replacing yesterday's copy.", "每天把正式数据库复制一份给测试站，覆盖前一天的副本。"), L("It runs at 3 a.m., so staging shows real data up to yesterday.", "每天凌晨 3 点执行，测试站上看到的就是截至昨天的真实数据。")),
     "07/scripts/collect/": E(L("Programs that gather data on their own (optional).", "自动采集数据的程序（可选）。"), L("Once a week, a script fetches new records from an outside website and adds them to a table.", "每周一次，脚本自动从外部网站抓取新数据，写进数据表。")),
-    "07/scripts/backup.sh": E(L("Backs up the real database.", "备份正式数据库。"), L("A backup before every production release; the last 14 are kept, so a bad release can be undone.", "每次部署主站前自动备份一份，保留最近 14 份，出问题可以恢复。")),
+    "07/scripts/backup.sh": E(L("Backs up the real database.", "备份正式数据库。"), L("Every night at 2 a.m. it saves one copy of the real database and keeps the last 3 days: one copy per day. On the 4th night the oldest copy is deleted.", "每晚 2 点自动备份一份正式数据库，保留最近 3 天，每天一份；第 4 天生成新备份时，自动删掉最旧的那份。")),
     "07/.github/workflows/": E(L("Automatic jobs on GitHub: they run by themselves when their moment comes.", "GitHub 上的“自动任务”：条件一到就自己运行，不用人动手。"), L("Someone merges a change → sync runs → staging is deployed.", "有人合并了改动 → 自动同步 → 自动部署测试站。")),
     "07/.github/workflows/sync.yml": E(L("When a sub-repo merges something, bring it in, rebuild app/ and update the staging branch.", "子仓库一有合并，就自动拉取、重新生成 app/、更新测试站的分支。"), L("A change in <app>-login is merged at 10:00; by 10:05 main has the new login/.", "<app>-login 10:00 合并了改动，10:05 主仓库就有了最新的 login/。")),
     "07/.github/workflows/push-shared.yml": E(L("When shared content changes, send it to every sub-repo's _shared/.", "共享内容一变，就自动推到所有子仓库的 _shared/。"), L("home.html is updated in <app>-siteframe_vis; every repo's _shared/html-layout/home.html updates by itself.", "<app>-siteframe_vis 更新了 home.html，所有仓库的 _shared/html-layout/home.html 自动更新。")),

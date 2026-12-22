@@ -560,7 +560,7 @@
       { n: "data/app.db", d: L("Staging database: a copy of the production database, replaced every day.", "测试数据库：正式数据库的副本，每天替换一次。") },
       { n: ".env.local", d: L("Staging keys.", "测试站密钥。") },
     ] },
-    { n: L("<backup folder>/", "<备份目录>/"), d: L("Production backups: one before every deploy, 14 kept.", "正式数据库备份：每次部署前自动备份，保留 14 份。") },
+    { n: L("<backup folder>/", "<备份目录>/"), d: L("Production backups: one every night, the last 3 days kept.", "正式数据库备份：每晚自动备份一份，保留最近 3 天。") },
   ] };
 
 
