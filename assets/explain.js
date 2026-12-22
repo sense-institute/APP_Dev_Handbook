@@ -14,22 +14,19 @@
     /* 00 project docs */
     "00/README.md": E(
       L("The front page of the project. Anyone new reads this first.", "项目的“首页说明”，第一次接触项目的人先读它。"),
-      L("Four parts: one line on what the app is and who it is for, with the site, staging and handbook links; the teams and features; how to take part (PR in your sub-repo → smoke tests pass → the sub-repo manager merges into main → main pulls it in, staging updates → check it, email a note → Friday the site updates).", "四部分：一句话说明做什么、给谁用，附主站、测试站和手册网址；团队与功能介绍；怎么参与（在子仓库提 PR → 通过冒烟测试 → 子仓库 manager 合并到 main → 主仓库自动拉取、测试站更新 → 检查后发邮件说明 → 周五主站更新）。")),
+      L("Three parts: what the app is, who it is for and who funds it, with the site, staging and handbook links; a table of teams, sub-repos and managers; the rules for taking part (PR → smoke tests → manager merges → check on staging → update the work log on the portal and the README → Friday release).", "三部分：项目简介（做什么、给谁用、经费来源，附主站、测试站和手册网址）；团队与功能表（团队、子仓库、负责什么、manager）；参与规则（提 PR → 通过冒烟测试 → manager 合并 → 测试站检查 → 在 portal 更新工作日志和 README → 周五上线）。")),
     "00/RULES.md": E(
-      L("The project's rule list. Everyone follows it.", "全项目的规矩清单，所有人都要遵守。"),
-      L("For example: “change only your own repo” and “undo a change only with git revert on your own commit”. A copy lands in every sub-repo's _shared/.", "比如“只改自己的仓库”“撤销改动只用 git revert 撤销自己的那一次提交”。它会自动复制到每个子仓库的 _shared/ 里。")),
+      L("The rules everyone follows, in ten short lines. A copy lands in every sub-repo's _shared/.", "所有人都要遵守的 10 条规则，每条一句话。会复制到每个子仓库的 _shared/ 里。"),
+      L("For example: “never change another repo's code or tables”; “you may use datasets and code in _shared/, but copy code into your own repo instead of importing it, because its owner may change it at any time”.", "比如“禁止跨仓库修改别人的代码和数据表”“可以用 _shared/ 里别人的数据集和代码，但代码建议复制一份，不要直接引用，因为别人随时可能修改”。")),
     "*:AI_README.md": E(
-      L("The whole project explained for AI: which repos exist, what each folder of main is, the data rules and the main rules. Every Claude reads it before working.", "写给 AI 的项目全貌：有哪些仓库、主仓库每个文件夹是什么、数据怎么分、最重要的规则。每个 Claude 干活前先读它。"),
-      L("A Claude working in <app>-login reads _shared/AI_README.md and knows at once that app/ is generated in main and that it must not touch other features.", "在 <app>-login 里干活的 Claude 读了 _shared/AI_README.md，马上就知道 app/ 是主仓库生成的、不能碰其他功能。")),
-    "00/CLAUDE.md": E(
-      L("Instructions for Claude working in main: what it may change here, what it must not touch, and the commands to run.", "给在主仓库里干活的 Claude：这里能改什么、不能动什么、常用命令。"),
-      L("It says things like “read AI_README and RULES first; app/ is generated, change sync/generate.ts instead”.", "里面会写“先读 AI_README 和 RULES；app/ 是脚本生成的，要改就改 sync/generate.ts”。")),
+      L("The project explained for AI: how it is made, how changes go live, what AI may and may not do, how data is split. Every AI reads it before working.", "写给 AI 的项目说明：项目怎么组成、改动怎么上线、AI 能做什么和不能做什么、数据怎么分。每个 AI 干活前先读它。"),
+      L("An AI working in <app>-login reads _shared/AI_README.md and knows: change only this repo; if another repo needs a change, remind the user to raise it at the team meeting.", "在 <app>-login 里干活的 AI 读了 _shared/AI_README.md 就知道：只改这个仓库；别的仓库需要改，就提醒用户在组会上向团队成员汇报。")),
     "00/docs/": E(
       L("More detailed technical notes, kept together in one folder.", "更详细的技术文档，放在一个文件夹里。"),
       L("To find “which tables does the project have?” or “how do we deploy?”, look here.", "想查“项目里一共有哪些数据表”或“服务器怎么部署”，就来这里找。")),
     "00/docs/data.md": E(
-      L("A list of every table in the project, put together by a script. Nobody writes it by hand.", "全项目所有数据表的总目录，由脚本自动汇总，不用手写。"),
-      L("One line per table: users (login), organizations (preloaded), activities_signups (the sign-up feature's own)…", "每张表一行：用户表（login 管）、机构表（预装数据）、活动报名表（报名功能自己的）……")),
+      L("A list of every table in the project, made by a script. Nobody writes it by hand.", "全项目所有数据表的目录，由脚本自动生成，不用手写。"),
+      L("One line per table: its name, which repo it is in, what it holds, and whether it is shared.", "每张表一行：表名、在哪个仓库、存的是什么、是否已共享。")),
     "00/docs/api.md": E(
       L("A list of every endpoint. An endpoint is an address the page uses to ask the server for data or to send data to it.", "全项目所有“接口”的清单。接口就是页面向服务器要数据、或者把数据交给服务器的地址。"),
       L("“GET /api/activities: list activities, anyone may call it”; “POST /api/signup: sign up for an activity, sign-in needed”.", "比如“GET /api/activities：获取活动列表，谁都能调用”；“POST /api/signup：提交报名，需要登录”。")),

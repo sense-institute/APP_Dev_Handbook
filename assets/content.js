@@ -70,10 +70,9 @@
     n: "<app>-main/", d: L("The main repo: the whole project, assembled. Only the owner works here.", "主仓库：拼装好的完整项目，只有负责人在这里工作。"), g: "root", src: "main",
     c: [
       { n: "docs", hub: "DOC", g: "doc", label: L("00 Project docs", "00 项目说明"), d: L("The project's front page, rules and reference docs.", "项目首页、规则和详细文档。"), src: "main", virtual: true, c: [
-        { n: "README.md", src: "main", sh: "yes", d: L("Front page: intro, repo map, folder map, roles, how to contribute, doc index. Public information only.", "项目首页：项目介绍、仓库地图、文件夹地图、角色总览、怎么参与、文档索引。只写可以公开的内容。") },
-        { n: "RULES.md", src: "main", sh: "yes", d: L("Rules every team must follow (chapter 4.1). Pushed to every sub-repo.", "全项目规则，所有团队必须遵守（见 4.1）。推送给每个子仓库。") },
+        { n: "README.md", src: "main", sh: "yes", d: L("Front page: what the app is, who funds it, the teams and features, and the rules for taking part.", "项目首页：做什么、给谁用、经费来源、团队与功能、参与规则。") },
+        { n: "RULES.md", src: "main", sh: "yes", d: L("Rules everyone follows. Pushed to every sub-repo.", "所有人都要遵守的规则，推送给每个子仓库。") },
         { n: "AI_README.md", src: "main", sh: "yes", d: L("The whole project explained for AI. Pushed to every sub-repo.", "写给 AI 的项目全貌，推送给每个子仓库。") },
-        { n: "CLAUDE.md", src: "main", d: L("Instructions for Claude: read AI_README and RULES first.", "给 Claude 的说明：先读 AI_README 和 RULES。") },
         { n: "docs/", src: "main", d: L("Reference documents.", "详细文档。"), c: [
           { n: "data.md", src: "gen", sh: "part", d: L("Every data table in one place, merged from each tables.md. The core-table part is shared.", "全部数据表总览，由脚本从各处的 tables.md 自动汇总。核心表部分会共享。") },
           { n: "api.md", src: "main", sh: "part", d: L("Every endpoint (path, purpose, who may call it) and every outside service. Shared without anything about keys.", "全部接口（地址、作用、谁能调用）和外部服务清单。共享时去掉密钥相关部分。") },
