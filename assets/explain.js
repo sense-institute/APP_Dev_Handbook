@@ -17,10 +17,13 @@
       L("It answers: what the app does, where the handbook is, and how a newcomer gets started.", "打开它能看到：这个 App 是做什么的、手册在哪、新人怎么开始。")),
     "00/RULES.md": E(
       L("The project's rule list. Everyone follows it.", "全项目的规矩清单，所有人都要遵守。"),
-      L("For example: “only change your own repo” and “features never use each other's code”. A copy lands in every sub-repo's _shared/.", "比如“只改自己负责的仓库”“功能之间不能互相引用代码”。它会自动复制到每个子仓库的 _shared/ 里。")),
+      L("For example: “change only your own repo” and “undo a change only with git revert on your own commit”. A copy lands in every sub-repo's _shared/.", "比如“只改自己的仓库”“撤销改动只用 git revert 撤销自己的那一次提交”。它会自动复制到每个子仓库的 _shared/ 里。")),
+    "*:AI_README.md": E(
+      L("The whole project explained for AI: which repos exist, what each folder of main is, the data rules and the main rules. Every Claude reads it before working.", "写给 AI 的项目全貌：有哪些仓库、主仓库每个文件夹是什么、数据怎么分、最重要的规则。每个 Claude 干活前先读它。"),
+      L("A Claude working in <app>-login reads _shared/AI_README.md and knows at once that app/ is generated in main and that it must not touch other features.", "在 <app>-login 里干活的 Claude 读了 _shared/AI_README.md，马上就知道 app/ 是主仓库生成的、不能碰其他功能。")),
     "00/CLAUDE.md": E(
-      L("Instructions for the AI assistant (Claude): what to read before working in this repo, and what never to touch.", "写给 AI 助手（Claude）的说明书：在这个仓库干活前先读什么，哪些地方不能动。"),
-      L("It says things like “read README and RULES first; app/ is generated, never edit it by hand”.", "里面会写“先读 README 和 RULES；app/ 是脚本生成的，不要手改”。")),
+      L("Instructions for Claude working in main: what it may change here, what it must not touch, and the commands to run.", "给在主仓库里干活的 Claude：这里能改什么、不能动什么、常用命令。"),
+      L("It says things like “read AI_README and RULES first; app/ is generated, change sync/generate.ts instead”.", "里面会写“先读 AI_README 和 RULES；app/ 是脚本生成的，要改就改 sync/generate.ts”。")),
     "00/docs/": E(
       L("More detailed technical notes, kept together in one folder.", "更详细的技术文档，放在一个文件夹里。"),
       L("To find “which tables does the project have?” or “how do we deploy?”, look here.", "想查“项目里一共有哪些数据表”或“服务器怎么部署”，就来这里找。")),
