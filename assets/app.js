@@ -1465,11 +1465,14 @@
     mk("path", { d: "M14 286V291L40 302L70 293V288", class: "wt-book side" }, docs);
     mk("text", { x: 80, y: 296, class: "wt-n sm" }, docs).textContent = `${t(W.side.docs.n)} · ${W.side.docs.f}`;
     side.docs = docs;
+    /* assembly line: a short conveyor belt carrying a parts box */
     const dock = mk("g", { class: "wt-side" }, svg);
-    mk("ellipse", { cx: 330, cy: 292, rx: 22, ry: 8, class: "wt-dock" }, dock);
-    mk("ellipse", { cx: 330, cy: 288, rx: 22, ry: 8, class: "wt-dock top" }, dock);
-    mk("path", { d: "M352 290Q372 296 380 310", class: "wt-cable" }, dock);
-    mk("text", { x: 362, y: 286, class: "wt-n sm" }, dock).textContent = `${t(W.side.flow.n)} · ${W.side.flow.f}`;
+    mk("path", { d: "M300 284L372 270L412 282L340 296Z", class: "wt-belt" }, dock);
+    mk("path", { d: "M300 284V290L340 302L412 288V282L340 296Z", class: "wt-belt side" }, dock);
+    [[312, 293], [326, 297], [340, 301]].forEach(([cx, cy]) => mk("ellipse", { cx, cy, rx: 4, ry: 2.4, class: "wt-roller" }, dock));
+    mk("path", { d: "M342 276L360 272L372 276L354 280Z", class: "wt-box" }, dock);
+    mk("path", { d: "M342 276V284L354 288L372 284V276L354 280Z", class: "wt-box side" }, dock);
+    mk("text", { x: 422, y: 290, class: "wt-n sm" }, dock).textContent = `${t(W.side.flow.n)} · ${W.side.flow.f}`;
     side.flow = dock;
     const ship = mk("g", { class: "wt-ship" }, svg);
     mk("text", { x: 372, y: CLOSED + 40, class: "wt-n" }, ship).textContent = "→ " + t(U.tryOn);
