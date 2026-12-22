@@ -239,6 +239,7 @@
       team: L("I am", "我是"), teamClear: L("everyone", "全部"),
       teamOwns: L("Looks after", "负责的模块"),
       eg: L("For example", "举个例子"),
+      tpl: L("Template (templates/00_Main_docs/)", "文件模板（templates/00_Main_docs/）"),
       more: L("More detail", "更多说明"),
       viewing: L("Showing", "正在查看"), onGithub: L("repo on GitHub", "仓库（GitHub）"),
       pickRepo: L("Click a repo in the diagram to see its files on the right", "点击图中的仓库，右边显示它的文件"),

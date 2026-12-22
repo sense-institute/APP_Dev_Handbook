@@ -961,3 +961,6 @@ html[lang="zh-CN"] .mp-explain h3 { font-size: 14px; }
 .wt-part.on .wt-print { stroke: var(--accent); }
 .wt-bt-chip { fill: #14171c; stroke: rgba(255,255,255,.3); stroke-width: 1; vector-effect: non-scaling-stroke; }
 .wt-bt { fill: none; stroke: #7aa2ff; stroke-width: 2; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.mp-tpl { margin-top: 14px; }
+.mp-tpl b { font-size: 12px; color: var(--muted); font-weight: 500; }
+.mp-tpl pre { margin: 6px 0 0; padding: 12px 14px; background: #0f1012; border: 1px solid var(--lo); border-radius: 6px; font: 12.5px/1.6 var(--mono); color: var(--text); white-space: pre-wrap; word-break: break-word; }

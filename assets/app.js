@@ -1769,12 +1769,15 @@
       let where = data.where;
       if (!where && data.src) where = t(M.SRC[data.src].tag);
       const to = M.SHARE_OF[data.path.replace(/^<app>-main\//, "")];
+      const tpl = HB.TEMPLATES && HB.TEMPLATES[data.path.replace(/^<app>-main\//, "").replace(/^.*_shared\/(?=AI_README\.md$)/, "")];
       explain.innerHTML = `<p class="mp-path">${esc(data.path)}</p>${pin}<h2>${esc(data.name)}</h2>` +
         `<div class="mp-chips">${chip(U.type, t(U.types[data.type || "file"]))}</div>` +
         (where ? `<p class="mp-where">${esc(where)}</p>` : "") +
         (to ? `<p class="mp-where">→ ${esc(t(U.pushedTo))} _shared/${esc(to.n)}</p>` : "") +
         `<p class="mp-desc">${md(t(ex && ex.say ? ex.say : data.d))}</p>` +
-        (ex && ex.eg ? `<div class="mp-eg"><b>${esc(t(U.eg))}</b><p>${md(t(ex.eg))}</p></div>` : "");
+        (ex && ex.eg && !tpl ? `<div class="mp-eg"><b>${esc(t(U.eg))}</b><p>${md(t(ex.eg))}</p></div>` : "") +
+        /* 00 Main_docs files: show the template itself instead of an example */
+        (tpl ? `<div class="mp-tpl"><b>${esc(t(U.tpl))}</b><pre>${esc(tpl)}</pre></div>` : "");
       const info = (data.info || []).filter(Boolean);
       if (info.length) {
         const more = el("details", { class: "mp-more" });
