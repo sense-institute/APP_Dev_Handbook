@@ -14,7 +14,7 @@
     /* 00 project docs */
     "00/README.md": E(
       L("The front page of the project. Anyone new reads this first.", "项目的“首页说明”，第一次接触项目的人先读它。"),
-      L("It answers: what the app does, where the handbook is, and how a newcomer gets started.", "打开它能看到：这个 App 是做什么的、手册在哪、新人怎么开始。")),
+      L("Four parts: one line on what the app is and who it is for, with the site, staging and handbook links; the teams and features; how to take part (PR in your sub-repo → smoke tests pass → the sub-repo manager merges into main → main pulls it in, staging updates → check it, email a note → Friday the site updates).", "四部分：一句话说明做什么、给谁用，附主站、测试站和手册网址；团队与功能介绍；怎么参与（在子仓库提 PR → 通过冒烟测试 → 子仓库 manager 合并到 main → 主仓库自动拉取、测试站更新 → 检查后发邮件说明 → 周五主站更新）。")),
     "00/RULES.md": E(
       L("The project's rule list. Everyone follows it.", "全项目的规矩清单，所有人都要遵守。"),
       L("For example: “change only your own repo” and “undo a change only with git revert on your own commit”. A copy lands in every sub-repo's _shared/.", "比如“只改自己的仓库”“撤销改动只用 git revert 撤销自己的那一次提交”。它会自动复制到每个子仓库的 _shared/ 里。")),
