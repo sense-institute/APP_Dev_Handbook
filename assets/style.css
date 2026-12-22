@@ -959,3 +959,5 @@ html[lang="zh-CN"] .mp-explain h3 { font-size: 14px; }
 .wt-side.on .wt-belt { stroke: var(--accent); stroke-width: 1.5; }
 .wt-print { fill: none; stroke: #6f7680; stroke-width: 1.1; vector-effect: non-scaling-stroke; }
 .wt-part.on .wt-print { stroke: var(--accent); }
+.wt-bt-chip { fill: #14171c; stroke: rgba(255,255,255,.3); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.wt-bt { fill: none; stroke: #7aa2ff; stroke-width: 2; stroke-linejoin: round; vector-effect: non-scaling-stroke; }

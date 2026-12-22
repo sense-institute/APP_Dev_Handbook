@@ -1430,10 +1430,8 @@
         const top = slab(g, 18, 0, 32, "url(#wt-metal)");
         sq(top, 0, 32, { fill: "url(#wt-metal)", class: "wt-plate" });
         sq(top, 8, 26, { fill: "#1a1c20", class: "wt-mark" });
-        mk("rect", { x: 24, y: 28, width: 76, height: 84, rx: 10, fill: "url(#wt-cell)", class: "wt-mark" }, top);
-        mk("rect", { x: 50, y: 22, width: 24, height: 6, rx: 2, fill: "#8a8f98" }, top);
-        mk("path", { d: "M56 60L72 72L64 80V52L72 60L56 74", class: "wt-ink" }, top);
-        mk("path", { d: "M112 22V118", class: "wt-antenna" }, top);
+        mk("rect", { x: 40, y: 40, width: 60, height: 60, rx: 12, class: "wt-bt-chip" }, top);
+        mk("path", { d: "M58 56L82 76L70 86V44L82 54L58 74", class: "wt-bt" }, top);
       },
     };
     /* the band hangs off the case (the bottom part) */
@@ -1463,7 +1461,8 @@
     const docs = mk("g", { class: "wt-side" }, svg);
     mk("path", { d: "M14 286L44 278L70 288L40 297Z", class: "wt-book" }, docs);
     mk("path", { d: "M14 286V291L40 302L70 293V288", class: "wt-book side" }, docs);
-    mk("text", { x: 80, y: 296, class: "wt-n sm" }, docs).textContent = `${t(W.side.docs.n)} · ${W.side.docs.f}`;
+    mk("text", { x: 80, y: 287, class: "wt-n sm" }, docs).textContent = t(W.side.docs.n);
+    mk("text", { x: 80, y: 303, class: "wt-f" }, docs).textContent = W.side.docs.f;
     side.docs = docs;
     /* assembly line: a short conveyor belt carrying a parts box */
     const dock = mk("g", { class: "wt-side" }, svg);
@@ -1472,7 +1471,8 @@
     [[312, 293], [326, 297], [340, 301]].forEach(([cx, cy]) => mk("ellipse", { cx, cy, rx: 4, ry: 2.4, class: "wt-roller" }, dock));
     mk("path", { d: "M342 276L360 272L372 276L354 280Z", class: "wt-box" }, dock);
     mk("path", { d: "M342 276V284L354 288L372 284V276L354 280Z", class: "wt-box side" }, dock);
-    mk("text", { x: 422, y: 290, class: "wt-n sm" }, dock).textContent = `${t(W.side.flow.n)} · ${W.side.flow.f}`;
+    mk("text", { x: 422, y: 282, class: "wt-n sm" }, dock).textContent = t(W.side.flow.n);
+    mk("text", { x: 422, y: 298, class: "wt-f" }, dock).textContent = W.side.flow.f;
     side.flow = dock;
     const ship = mk("g", { class: "wt-ship" }, svg);
     mk("text", { x: 372, y: CLOSED + 40, class: "wt-n" }, ship).textContent = "→ " + t(U.tryOn);
