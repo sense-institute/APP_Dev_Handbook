@@ -964,3 +964,15 @@ html[lang="zh-CN"] .mp-explain h3 { font-size: 14px; }
 .mp-tpl { margin-top: 14px; }
 .mp-tpl b { font-size: 12px; color: var(--muted); font-weight: 500; }
 .mp-tpl pre { margin: 6px 0 0; padding: 12px 14px; background: #0f1012; border: 1px solid var(--lo); border-radius: 6px; font: 12.5px/1.6 var(--mono); color: var(--text); white-space: pre-wrap; word-break: break-word; }
+.mp-doc { margin-top: 6px; padding: 14px 18px; background: #0f1012; border: 1px solid var(--lo); border-radius: 6px; font-size: 13px; line-height: 1.65; color: var(--text); }
+.mp-doc h3 { font-size: 16px; margin: 0 0 8px; color: var(--strong); }
+.mp-doc h4 { font-size: 14px; margin: 14px 0 6px; color: var(--strong); }
+.mp-doc h5 { font-size: 13px; margin: 12px 0 4px; color: var(--strong); }
+.mp-doc p { margin: 6px 0; }
+.mp-doc ol, .mp-doc ul { margin: 6px 0; padding-left: 22px; }
+.mp-doc li { margin: 3px 0; }
+.mp-doc blockquote { margin: 6px 0; padding: 4px 10px; border-left: 2px solid var(--lo); color: var(--muted); }
+.mp-doc table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 12.5px; }
+.mp-doc th, .mp-doc td { border: 1px solid var(--lo); padding: 5px 8px; text-align: left; vertical-align: top; }
+.mp-doc th { color: var(--strong); font-weight: 500; background: #15161a; }
+.mp-doc code { font: 12px var(--mono); }

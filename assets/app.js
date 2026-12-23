@@ -18,6 +18,40 @@
   const t = (x) => (x == null ? "" : typeof x === "string" ? x : x[LANG] != null ? x[LANG] : x.en);
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const md = (s) => esc(s).replace(/`([^`]+)`/g, "<code>$1</code>").replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+  /* render a small Markdown file (headings, lists, tables, paragraphs, quotes) as HTML */
+  function mdDoc(src) {
+    const out = [], lines = src.split("\n");
+    let k = 0;
+    const cells = (l) => l.trim().replace(/^\||\|$/g, "").split("|").map((c) => c.trim());
+    while (k < lines.length) {
+      const l = lines[k];
+      if (!l.trim()) { k++; continue; }
+      let m;
+      if ((m = l.match(/^(#{1,3})\s+(.*)$/))) { out.push(`<h${m[1].length + 2}>${md(m[2])}</h${m[1].length + 2}>`); k++; continue; }
+      if (/^\s*\|/.test(l) && lines[k + 1] && /^\s*\|?\s*-{3,}/.test(lines[k + 1])) {
+        const head = cells(l); k += 2; const rows = [];
+        while (k < lines.length && /^\s*\|/.test(lines[k])) rows.push(cells(lines[k++]));
+        out.push(`<table><thead><tr>${head.map((c) => `<th>${md(c)}</th>`).join("")}</tr></thead><tbody>` +
+          rows.map((r) => `<tr>${r.map((c) => `<td>${md(c)}</td>`).join("")}</tr>`).join("") + `</tbody></table>`);
+        continue;
+      }
+      if (/^\s*(\d+\.|-)\s+/.test(l)) {
+        const ordered = /^\s*\d+\./.test(l), items = [];
+        let start = ordered ? parseInt(l, 10) : 1;
+        while (k < lines.length && /^\s*(\d+\.|-)\s+/.test(lines[k])) items.push(lines[k++].replace(/^\s*(\d+\.|-)\s+/, ""));
+        const tag = ordered ? "ol" : "ul";
+        out.push(`<${tag}${ordered && start !== 1 ? ` start="${start}"` : ""}>${items.map((x) => `<li>${md(x)}</li>`).join("")}</${tag}>`);
+        continue;
+      }
+      if (/^>\s?/.test(l)) {
+        const q = []; while (k < lines.length && /^>\s?/.test(lines[k])) q.push(lines[k++].replace(/^>\s?/, ""));
+        out.push(`<blockquote>${q.map(md).join("<br>")}</blockquote>`); continue;
+      }
+      const para = []; while (k < lines.length && lines[k].trim() && !/^(#|\s*\||\s*(\d+\.|-)\s|>)/.test(lines[k])) para.push(lines[k++]);
+      out.push(`<p>${para.map(md).join("<br>")}</p>`);
+    }
+    return out.join("");
+  }
   const slug = (s) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "root";
   const $ = (sel, root) => (root || document).querySelector(sel);
 
@@ -1777,7 +1811,7 @@
         `<p class="mp-desc">${md(t(ex && ex.say ? ex.say : data.d))}</p>` +
         (ex && ex.eg && !tpl ? `<div class="mp-eg"><b>${esc(t(U.eg))}</b><p>${md(t(ex.eg))}</p></div>` : "") +
         /* 00 Main_docs files: show the template itself instead of an example */
-        (tpl ? `<div class="mp-tpl"><b>${esc(t(U.tpl))}</b><pre>${esc(tpl)}</pre></div>` : "");
+        (tpl ? `<div class="mp-tpl"><b>${esc(t(U.tpl))}</b><div class="mp-doc">${mdDoc(tpl)}</div></div>` : "");
       const info = (data.info || []).filter(Boolean);
       if (info.length) {
         const more = el("details", { class: "mp-more" });
