@@ -19,7 +19,7 @@
       L("The rules everyone follows, in ten short lines. A copy lands in every sub-repo's _shared/.", "所有人都要遵守的 10 条规则，每条一句话。会复制到每个子仓库的 _shared/ 里。"),
       L("For example: “never change another repo's code or tables”; “you may use datasets and code in _shared/, but copy code into your own repo instead of importing it, because its owner may change it at any time”.", "比如“禁止跨仓库修改别人的代码和数据表”“可以用 _shared/ 里别人的数据集和代码，但代码建议复制一份，不要直接引用，因为别人随时可能修改”。")),
     "*:data.md": E(
-      L("The list of every table in the project, copied from main's docs/data.md. Look here before asking for data: it may already be shared.", "全项目所有数据表的目录，从主仓库的 docs/data.md 原样复制过来。需要数据时先查这里：也许已经共享了。"),
+      L("The list of every table and its endpoints, copied from main's docs/data.md. Look here before asking for data: it may already be shared.", "全项目所有数据表和对应接口的目录，从主仓库的 docs/data.md 原样复制过来。需要数据时先查这里：也许已经共享了。"),
       L("Feature B needs product info; data.md shows products is in <app>-data and shared, so it reads _shared/core-mock/products.json.", "功能 B 需要产品信息，查 data.md 发现 products 在 <app>-data 里、已共享，直接用 _shared/core-mock/products.json 就行。")),
     "*:AI_README.md": E(
       L("The project explained for AI: how it is made, how changes go live, what AI may and may not do, how data is split. Every AI reads it before working.", "写给 AI 的项目说明：项目怎么组成、改动怎么上线、AI 能做什么和不能做什么、数据怎么分。每个 AI 干活前先读它。"),
@@ -28,11 +28,8 @@
       L("More detailed technical notes, kept together in one folder.", "更详细的技术文档，放在一个文件夹里。"),
       L("To find “which tables does the project have?” or “how do we deploy?”, look here.", "想查“项目里一共有哪些数据表”或“服务器怎么部署”，就来这里找。")),
     "00/docs/data.md": E(
-      L("A list of every table in the project, made by a script. Nobody writes it by hand.", "全项目所有数据表的目录，由脚本自动生成，不用手写。"),
+      L("A list of every table in the project and its endpoints, made by a script. Nobody writes it by hand.", "全项目所有数据表和对应接口的目录，由脚本自动生成，不用手写。"),
       L("One line per table: its name, which repo it is in, what it holds, and whether it is shared.", "每张表一行：表名、在哪个仓库、存的是什么、是否已共享。")),
-    "00/docs/api.md": E(
-      L("A list of every endpoint. An endpoint is an address the page uses to ask the server for data or to send data to it.", "全项目所有“接口”的清单。接口就是页面向服务器要数据、或者把数据交给服务器的地址。"),
-      L("“GET /api/items: list items, anyone may call it”; “POST /api/items/submit: send a form, sign-in needed”.", "比如“GET /api/items：获取条目列表，谁都能调用”；“POST /api/items/submit：提交表单，需要登录”。")),
     "00/docs/ops.md": E(
       L("Notes on running the server: where it is, how to release, how to roll back, where backups are.", "运维笔记：服务器在哪、怎么上线、出问题怎么退回、备份放在哪。"),
       L("“Server at x.x.x.x; roll back with …; database backed up every night at 2 a.m., last 3 days kept.”", "比如“服务器地址 x.x.x.x；回滚命令是 ……；数据库每晚 2 点备份，保留最近 3 天”。")),

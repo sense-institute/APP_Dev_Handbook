@@ -75,7 +75,6 @@
         { n: "AI_README.md", src: "main", sh: "yes", d: L("The whole project explained for AI. Pushed to every sub-repo.", "写给 AI 的项目全貌，推送给每个子仓库。") },
         { n: "docs/", src: "main", d: L("Reference documents.", "详细文档。"), c: [
           { n: "data.md", src: "gen", sh: "part", d: L("Every data table in one place, merged from each tables.md. The core-table part is shared.", "全部数据表总览，由脚本从各处的 tables.md 自动汇总。核心表部分会共享。") },
-          { n: "api.md", src: "main", sh: "part", d: L("Every endpoint (path, purpose, who may call it) and every outside service. Shared without anything about keys.", "全部接口（地址、作用、谁能调用）和外部服务清单。共享时去掉密钥相关部分。") },
           { n: "ops.md", src: "main", sh: "no", d: L("Servers, deploy and rollback, backup and restore, monitoring tools and who owns each account. Never shared.", "服务器、部署与回滚、备份与恢复、监控工具与账号归属。不共享。") },
         ] },
       ] },
@@ -142,9 +141,7 @@
     { n: "html-layout/", from: ["siteframe_vis/html-layout/"], how: "copy",
       d: L("The HTML template of every page: open one in a browser to see roughly how the finished page will look and which slot is yours.", "每个页面的 HTML 样板：用浏览器打开，就能看到页面最后大概的样子，以及哪个空位是你的。") },
     { n: "data.md", from: ["docs/data.md"], how: "copy",
-      d: L("The list of every table in the project: which repo it is in, what it holds, whether it is shared.", "全项目所有数据表的目录：在哪个仓库、存的是什么、是否已共享。") },
-    { n: "api-public.md", from: ["docs/api.md"], how: L("script: anything about keys removed", "脚本：去掉所有和密钥有关的内容"),
-      d: L("Endpoints you may call, and who may call them.", "可以调用的接口，以及谁能调用。") },
+      d: L("The list of every table in the project: which repo it is in, what it holds, whether it is shared, its endpoints and who may use them.", "全项目所有数据表的目录：在哪个仓库、存的是什么、是否已共享、对应的接口和谁能用。") },
     { n: "data-core.md", from: ["data/tables.md", "login/data/tables.md"], how: L("script: the two merged into one page", "脚本：两份合并成一页"),
       d: L("Notes on every table more than one part of the app reads: the preloaded data and the user tables.", "预装数据表和用户表的说明：有哪些表、每张表有哪些列。") },
     { n: "core-mock/", from: ["data/mock/", "login/data/mock/"], how: "copy",
