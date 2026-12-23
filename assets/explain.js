@@ -6,12 +6,8 @@
   const E = (say, eg) => ({ say, eg });
   window.HB.EXPLAIN = {
     root: E(
-      L("The assembly line of the whole site. Every team builds its part in its own repo; main puts the parts together into the full site and publishes it.",
-        "整个网站的“总装车间”。各团队在自己的仓库里做各自的部分，主仓库把它们拼成完整的网站，再发布出去。"),
-      L("The main repo is called <app>-main. A few minutes after anyone merges a change in a sub-repo, the new version shows up here on its own.",
-        "主仓库叫 <app>-main。任何一个子仓库合并改动后，几分钟内，最新内容就会自动出现在这里。")),
-
-    /* 00 project docs */
+      L("Puts every sub-repo's content together into the full website, and publishes it.", "把所有子仓库的内容合在一起，变成完整的网站，并发布出去。"),
+      L("The main repo is called <app>-main. A few minutes after a sub-repo merges a change, the new version shows up here on its own.", "主仓库叫 <app>-main。任何一个子仓库合并改动后，几分钟内，最新内容就会自动出现在这里。")),
     "00/README.md": E(
       L("The front page of the project. Anyone new reads this first.", "项目的“首页说明”，第一次接触项目的人先读它。"),
       L("Three parts: what the app is, who it is for and who funds it, with the site, staging and handbook links; a table of teams, sub-repos and managers; the rules for taking part (PR → smoke tests → manager merges → check on staging → update the work log on the portal and the README → Friday release).", "三部分：项目简介（做什么、给谁用、经费来源，附主站、测试站和手册网址）；团队与功能表（团队、子仓库、负责什么、manager）；参与规则（提 PR → 通过冒烟测试 → manager 合并 → 测试站检查 → 在 portal 更新工作日志和 README → 周五上线）。")),
@@ -40,21 +36,30 @@
       L("A developer who wants to know “which slots does the home page have?” opens _shared/html-layout/home.html. To test with fake users, they use the data in _shared/core-mock/.", "想知道“首页有哪几个空位”，打开 _shared/html-layout/home.html 就行；要用假用户测试，直接用 _shared/core-mock/ 里的数据。")),
 
     /* names that mean the same everywhere */
-    "*:CLAUDE.md": E(
-      L("Instructions for the AI assistant: what to read before starting, and what is special about this repo.", "写给 AI 助手的说明：开工前先读哪些文件，这个仓库有什么特别要注意的。"),
-      L("login's CLAUDE.md says “read _shared/RULES.md first; never put a password in the code”.", "比如 login 的 CLAUDE.md 会写“先读 _shared/RULES.md；密码永远不能写进代码”。")),
+    "*:siteframe_vis_AI_README.md": E(
+      L("Notes for AI that only apply to this repo. Everything general is in _shared/AI_README.md and _shared/RULES.md.", "只写这个仓库特有的 AI 注意事项；通用的内容在 _shared/AI_README.md 和 _shared/RULES.md 里。"),
+      L("If you change layout/, update the samples in html-layout/ too; before renaming or removing a part of a page, remind the user to raise it at the team meeting.", "改了 layout/，同步改 html-layout/ 里的样板；页面里的某一块要改名或删除，先提醒用户在组会上说明。")),
+    "*:login_AI_README.md": E(
+      L("Notes for AI that only apply to this repo. Everything general is in _shared/AI_README.md and _shared/RULES.md.", "只写这个仓库特有的 AI 注意事项；通用的内容在 _shared/AI_README.md 和 _shared/RULES.md 里。"),
+      L("Never store plain passwords; any change to who may open what needs a smoke test; user tables only gain columns.", "不保存明文密码；改了权限一定要加冒烟测试；用户表只加列，不删不改名。")),
+    "*:data_AI_README.md": E(
+      L("Notes for AI that only apply to this repo. Everything general is in _shared/AI_README.md and _shared/RULES.md.", "只写这个仓库特有的 AI 注意事项；通用的内容在 _shared/AI_README.md 和 _shared/RULES.md 里。"),
+      L("Only preloaded and collected data lives here; when data changes, update tables.md and mock/ in the same PR.", "这里只放预装数据和采集来的数据；改了数据，在同一个 PR 里更新 tables.md 和 mock/。")),
+    "*:feature-<name>_AI_README.md": E(
+      L("Notes for AI that only apply to this repo. Everything general is in _shared/AI_README.md and _shared/RULES.md.", "只写这个仓库特有的 AI 注意事项；通用的内容在 _shared/AI_README.md 和 _shared/RULES.md 里。"),
+      L("Table names start with the feature name; the feature goes only in the part of the page the page map gives it; copy code from _shared/ instead of importing it.", "表名以功能名开头；只放进页面地图给的那一块；用 _shared/ 里的代码要复制一份，不要直接引用。")),
     "*:tables.md": E(
       L("Plain-words notes on each table: what it stores and what each column means. Written for people.", "数据表的文字说明：每张表存什么、每一列是什么意思。写给人看的。"),
       L("“users: one row per registered person. Columns: id, email, role, created_at (sign-up date).”", "“users 表：每个注册用户一行。列：id（编号）、email（邮箱）、role（角色）、created_at（注册时间）。”")),
     "*:schema.ts": E(
-      L("The same tables written as code: the header row the program uses to build each table.", "同样的表用代码写出来的“表头”，程序靠它建表。"),
-      L("users has four columns, id, email, role and created_at, and no two users may share an email.", "users 表有 id、email、role、created_at 四列，邮箱不能重复。")),
+      L("The same tables written as code: which columns each table has. The program creates the tables from it.", "同样的表用代码写出来：每张表有哪些列。程序根据它建表。"),
+      L("users has four columns: id, email, role, created_at; no two users share an email.", "users 表有 id、email、role、created_at 四列，邮箱不能重复。")),
     "*:migrations/": E(
-      L("The change log of the table headers: one file per change, run in order. A tool writes them; nobody edits them.", "表头的修改记录：一次修改一个文件，按顺序执行。工具自动生成，不手写。"),
+      L("A record of every column added to the tables, one file per change, run in order. Made by a tool.", "数据表加列的记录，一次修改一个文件，按顺序执行。由工具自动生成，不手写。"),
       L("0003_add_phone.sql: “add a phone column to users; it may be empty”.", "0003_add_phone.sql：“给 users 表加一列 phone（电话），可以为空”。")),
     "*:access.ts": E(
-      L("The only window onto these tables. All code gets data through it and never touches the database directly.", "读写这些表的“唯一窗口”。所有代码都通过它拿数据，不直接碰数据库。"),
-      L("Code calls getUser(42) and gets user 42. During development that answer comes from fake data; on the live site it comes from the real database. The calling code never changes.", "代码调用 getUser(42) 就拿到 42 号用户。开发时答案来自假数据，上线后来自真实数据库，调用它的代码一行不改。")),
+      L("All reading and writing of these tables goes through this file; no code connects to the database directly.", "读写这些表都通过这个文件，代码不直接连数据库。"),
+      L("Code calls getUser(42) to get user 42. During development the answer comes from fake data, after release from the real database; the calling code never changes.", "代码调用 getUser(42) 就拿到 42 号用户。开发时来自假数据，上线后来自真实数据库，调用它的代码一行不改。")),
     "*:mock/": E(
       L("Fake data that stands in for real data during development and testing.", "假数据，开发和测试时用来代替真实数据。"),
       L("users.json holds five made-up people: user A, editor B, an admin…", "users.json 里写着 5 个编出来的人：普通用户 A、编辑 B、管理员……")),
@@ -88,8 +93,8 @@
       L("What this repo holds: what the site frame looks like, which pages exist, what each slot is called.", "这个仓库的说明：网站外框长什么样、有哪些页面、每个空位叫什么。"),
       L("Read it to find out “on which page, and in which spot, will my feature appear?”", "想知道“一个功能会出现在哪一页、哪个位置”，看这里。")),
     "01/sitemap.ts": E(
-      L("The site's seating plan: which pages exist, how many slots each has, and which feature sits in each slot. Main builds app/ from it.", "网站的“座位表”：有哪些页面，每页有几个空位，每个空位坐哪个功能。主仓库靠它生成网站目录 app/。"),
-      L("The home page / has two slots: feature A's list on the left, feature B's map on the right.", "首页 / 有两个空位：左边放功能 A 的列表，右边放功能 B 的地图。")),
+      L("Which pages the site has, how many parts each page has, and which feature goes in each part. Main uses it to build app/.", "网站有哪些页面，每个页面分成几块，每块放哪个功能。主仓库根据它生成 app/。"),
+      L("The home page / has two parts: feature A's list on the left, feature B's map on the right.", "首页 / 分两块：左边放功能 A 的列表，右边放功能 B 的地图。")),
     "01/tokens/": E(
       L("The basic style values of the site frame, all in one place: colors, type, spacing. Change one value and the whole frame follows.", "网站外框的基础样式值，集中放在一起：颜色、字体、间距。改一处，整个外框都跟着变。"),
       L("Changing the main color from green to blue is one line in colors.ts; the navigation bar and footer both change.", "把主色从绿色改成蓝色，只改 colors.ts 一行，导航栏和页脚就都变了。")),
@@ -112,20 +117,23 @@
     "02/design/": E(L("The sign-in screens, only how they look.", "登录相关的界面，只负责“长什么样”。"), L("The sign-in page, the sign-up page, the account settings page.", "登录页、注册页、账号设置页。")),
     "02/design/ui/": E(L("Small parts on the sign-in screens.", "登录界面上的小零件。"), L("The “Sign in with Google” button, the invite-code box, the small “admin” tag.", "“用 Google 登录”按钮、邀请码输入框、显示“管理员”的角色小标签。")),
     "02/design/views/": E(L("Whole sign-in screens, built from the small parts.", "完整的登录页面，由小零件拼成。"), L("Sign-in page = logo + email box + password box + “Sign in” button.", "登录页 = Logo + 邮箱输入框 + 密码输入框 + “登录”按钮。")),
-    "02/function/": E(L("What happens when someone signs in, not what it looks like.", "登录背后的逻辑，只负责“怎么做”。"), L("After “Sign in” is pressed: check the password, hand out a pass, note the person's role.", "用户点“登录”后：检查密码对不对、发一张通行证、记下这个人的角色。")),
+    "02/function/": E(L("What happens when someone signs in, not what it looks like.", "登录背后的逻辑，只负责“怎么做”。"), L("After “Sign in” is pressed: check the password, remember who signed in, note their role.", "用户点“登录”后：检查密码对不对、记住登录的是谁、记下这个人的角色。")),
     "02/function/providers/": E(L("Each way of signing in, one file each.", "各种登录方式，每种一个文件。"), L("email.ts handles email and password; google.ts handles “Sign in with Google”.", "email.ts 处理邮箱加密码登录，google.ts 处理“用 Google 账号登录”。")),
     "02/function/session.ts": E(
-      L("The sign-in pass. After signing in, the person gets a pass, and from then on the site knows who they are on every click.", "登录凭证。用户登录后拿到一张“通行证”，之后每次点击网站都能认出“这是谁”。"),
-      L("User A signs in and opens “My records”; the pass tells the site to show A's records and nobody else's.", "用户 A 登录后点开“我的记录”，网站靠这张通行证知道要显示 A 的记录，而不是别人的。")),
+      L("Remembers who is signed in, so the user does not have to sign in again on every click.", "记住“现在登录的是谁”，用户不用每点一次都重新登录。"),
+      L("User A signs in and opens “My records”; the site knows to show A's records and nobody else's.", "用户 A 登录后点开“我的记录”，网站知道要显示 A 的记录，而不是别人的。")),
     "02/function/roles.ts": E(L("The list of roles: what kinds of people use the app.", "角色的定义：有哪几种身份。"), L("user, editor, admin.", "user（普通用户）、editor（编辑）、admin（管理员）。")),
     "02/function/guard.ts": E(
-      L("The gatekeeper. It stands in front of every page and endpoint and checks whether the current person may go in.", "“门卫”。每个页面、每个接口前面都有它，检查当前用户有没有资格进去。"),
-      L("A regular user tries to open /admin; the gatekeeper sees the role is user and turns them away.", "普通用户想打开 /admin 管理后台，门卫一看角色是 user，直接拦下来。")),
+      L("Checks whether the current user may open this page or use this endpoint.", "检查当前用户有没有权限打开这个页面、使用这个接口。"),
+      L("A regular user tries to open /admin and is turned away, because only admins may.", "普通用户想打开 /admin 管理后台，会被拦下，因为只有管理员可以。")),
     "02/function/api/": E(L("The sign-in endpoints: sign in, sign out, read and change your profile.", "登录相关的接口：登录、退出、读写个人资料。"), L("POST /api/login signs in; GET /api/me answers “who am I”; PUT /api/me changes your nickname.", "POST /api/login 登录；GET /api/me 获取“我是谁”；PUT /api/me 修改昵称。")),
     "02/data/": E(L("Tables about people. Only this repo changes them.", "和“人”有关的数据表，只能在这个仓库里改。"), L("users, roles, profiles, invite codes.", "用户表、角色表、个人资料表、邀请码表。")),
     "02/mock/": E(
       L("Pretend sign-in: during development, become any fake person with one click instead of really signing up.", "模拟登录：开发时不用真的注册登录，一键切换成某个假用户。"),
       L("To see what a regular user sees, pick “sign in as user A”.", "想看“普通用户看到的页面”，选“以用户 A 身份登录”就行。")),
+    "02/playground/": E(
+      L("A small shell that runs this repo on its own with pretend sign-in and fake data; no main needed.", "让这个仓库自己就能跑起来的小外壳：模拟登录 + 假数据，不需要主仓库。"),
+      L("Run it, pick a fake user, and try signing in, signing out and editing the profile, without touching the real site.", "运行它，选一个假用户，就能试登录、退出和改资料，完全不碰真实网站。")),
     "02/tests/smoke/": E(L("Smoke tests for login.", "登录的冒烟测试。"), L("Someone not signed in cannot open a members-only page; a regular user cannot open the admin pages.", "没登录的人进不了需要登录的页面；普通用户进不了管理后台。")),
 
     /* 03 one feature */
@@ -136,8 +144,8 @@
       L("The product description of this feature, in a fixed eight-part layout: what it does, for whom, which pages…", "这个功能的产品说明，按固定的 8 项写：做什么、给谁用、有哪些页面……"),
       L("feature-a/README.md: “Shows a searchable list of items. Users: everyone signed in. Pages: item list, item details…”", "feature-a/README.md：“显示一个可以搜索的条目列表。用户：所有登录用户。页面：条目列表、条目详情……”")),
     "03/feature.config.ts": E(
-      L("The feature's form for main: which pages and endpoints it has, which roles may use it, which slot it goes in.", "功能交给主仓库的“登记表”：我有哪些页面、哪些接口、哪些角色能用、要放进哪个空位。"),
-      L("Feature A: page /items; goes into the home slot home.left; users and editors may see it.", "功能 A：页面 /items；放进首页空位 home.left；普通用户和编辑都能看。")),
+      L("This feature's basic facts: which pages it has, which part of a page it goes in, and who may see it.", "这个功能的基本信息：有哪些页面、放在页面的哪一块、谁能看。"),
+      L("Feature A: page /items; goes in the left part of the home page; regular users and editors may see it.", "功能 A：页面 /items；放在首页左边那一块；普通用户和编辑都能看。")),
     "03/design/": E(L("How the feature looks, designed in this repo. Only display.", "功能的界面和视觉，在这个仓库里自己设计，只负责显示。"), L("The item cards, the filter bar, the item details page.", "条目卡片、筛选栏、条目详情页的样子。")),
     "03/design/ui/": E(L("The feature's own small parts.", "这个功能自己的小零件。"), L("One item card: picture, title, date, a small tag.", "一张条目卡片：图片、标题、日期、一个小标签。")),
     "03/design/views/": E(L("The feature's whole screens, filling the slot siteframe_vis left for it.", "这个功能的完整画面，填进 siteframe_vis 留的空位。"), L("The item list page = filter bar + a column of item cards + page buttons.", "“条目列表”整页 = 筛选栏 + 一列条目卡片 + 翻页按钮。")),
@@ -145,8 +153,8 @@
     "03/function/": E(L("The feature's logic: what happens, not what it looks like.", "功能的逻辑，只负责“怎么做”。"), L("Filter items by category, sort them by date, submit a form.", "按类别筛选条目、按日期排序、提交表单。")),
     "03/function/logic/": E(L("Pure rules and sums. Touches neither the screen nor the database.", "纯粹的规则和计算，不碰界面，也不碰数据库。"), L("“Show only items in the chosen category”; “sort from newest to oldest”.", "“只显示所选类别的条目”；“按时间从新到旧排序”。")),
     "03/function/state/": E(
-      L("The go-between: fetch the data, hand it to logic, pass the result to design to show.", "中间人：去拿数据 → 交给 logic 计算 → 把结果交给 design 显示。"),
-      L("A user changes the filter → state fetches items again → logic filters and sorts → the list refreshes.", "用户改了筛选条件 → state 重新取条目 → logic 过滤排序 → 列表刷新。")),
+      L("Looks after the data on the screen: fetches it, has logic/ work out the result, and updates what is shown.", "管理页面上的数据：取数据、交给 logic/ 计算、更新显示。"),
+      L("A user changes the filter → new items are fetched → they are filtered and sorted → the list refreshes.", "用户改了筛选条件 → 重新取条目 → 过滤排序 → 列表刷新。")),
     "03/function/api/": E(L("The feature's endpoints, one file each.", "这个功能的接口，每个接口一个文件。"), L("GET /api/items returns the list; POST /api/items/123/submit sends a form for item 123.", "GET /api/items 返回条目列表；POST /api/items/123/submit 为第 123 号条目提交表单。")),
     "03/admin/": E(
       L("The feature's own management pages for admins. Main gathers every feature's admin pages into one admin area.", "这个功能自己的管理页面，给管理员用。主仓库会把各功能的管理页汇集到后台。"),
@@ -154,19 +162,52 @@
     "03/data/": E(
       L("The feature's own tables. Their names start with the feature's name, and only this feature reads or writes them.", "这个功能自己的数据表，表名以功能名开头，只有这个功能读写。"),
       L("feature_a_records (who submitted what), feature_a_favorites (saved items).", "feature_a_records（提交记录表）、feature_a_favorites（收藏表）。")),
+    "03/data/tables.md": E(
+      L("Notes on this feature's tables: what each holds and what each column means. Written for people.", "这个功能的数据表说明：每张表存什么、每一列是什么意思。写给人看的。"),
+      L("“feature_a_records: one row per form sent. Columns: id, user_id, item_id, created_at.”", "“feature_a_records 表：每提交一次表单一行。列：id、user_id（谁提交的）、item_id（哪个条目）、created_at（提交时间）。”")),
+    "03/data/schema.ts": E(
+      L("This feature's tables written as code: which columns each table has.", "这个功能的数据表用代码写出来：每张表有哪些列。"),
+      L("feature_a_records has id, user_id, item_id and created_at.", "feature_a_records 表有 id、user_id、item_id、created_at 四列。")),
+    "03/data/migrations/": E(
+      L("A record of every column added to this feature's tables. Made by a tool.", "这个功能的数据表加列的记录。由工具自动生成。"),
+      L("0002_add_note.sql: “add a note column to feature_a_records”.", "0002_add_note.sql：“给 feature_a_records 加一列 note（备注）”。")),
+    "03/data/access.ts": E(
+      L("All reading and writing of this feature's tables goes through this file.", "读写这个功能的表都通过这个文件。"),
+      L("Code calls saveRecord(...) to store a form; during development it is saved to fake data.", "代码调用 saveRecord(...) 保存一次提交；开发时存进假数据。")),
+    "03/data/mock/": E(
+      L("Fake data for this feature's tables.", "这个功能的假数据。"),
+      L("feature_a_records.json holds 20 made-up submissions.", "feature_a_records.json 里有 20 条编出来的提交记录。")),
     "03/tests/smoke/": E(L("Smoke tests for this feature.", "这个功能的冒烟测试。"), L("The item list shows up; pressing “Submit” succeeds.", "条目列表能显示出来；点“提交”能成功。")),
 
     /* 04 app */
-    "04/layout.tsx": E(L("The outermost shell of the site: it wraps every page in the siteframe_vis frame.", "网站最外层的壳，用 siteframe_vis 做的外框把所有页面包起来。"), L("A few lines: put siteframe_vis's navigation bar and footer around every page.", "只有几行：用 siteframe_vis 的导航栏和页脚把每个页面包起来。")),
+    "04/layout.tsx": E(
+      L("Puts the site frame (navigation bar and footer) around every page. Written by a script.", "给每个页面套上外框（导航栏和页脚）。由脚本自动生成。"),
+      L("A few lines: every page gets the navigation bar on top and the footer at the bottom.", "只有几行：每个页面上面加导航栏，下面加页脚。")),
     "04/<page>/page.tsx": E(
       L("One file per address: which page sketch it uses, which feature goes in each slot, who may enter. A script writes it.", "一个网址一个文件：用哪个版面、每个空位放哪个功能、谁能进。由脚本自动写。"),
       L("app/page.tsx (the home page) = siteframe_vis's home layout + feature A on the left + feature B on the right.", "app/page.tsx（首页）= siteframe_vis 的首页版面 + 左边放功能 A + 右边放功能 B。")),
     "04/admin/": E(L("The door to the admin area, gathering every feature's admin pages.", "管理后台的入口，把各功能自带的管理页面汇集到一起。"), L("Under /admin: tabs for feature A, feature B and users, each from a different repo.", "/admin 下有“功能 A 管理”“功能 B 管理”“用户管理”几个标签，分别来自不同的仓库。")),
     "04/api/<feature>/": E(
-      L("The front door of each feature's endpoints: the gatekeeper checks first, then the request goes to the feature's own code.", "各功能接口的总入口：先由门卫检查身份，通过后再交给功能自己的代码。"),
-      L("A call to /api/items/… is checked by login's gatekeeper, then handed to feature A's api/.", "有人调用 /api/items/…，先由 login 的门卫检查身份，通过后交给功能 A 的 api/ 处理。")),
-
-    /* 05 data */
+      L("Where every feature's endpoints start: login first checks whether the user may use it, then the feature's own code runs.", "各功能接口的入口：先由 login 检查用户有没有权限，通过后再交给功能自己的代码。"),
+      L("A call to /api/items/… is checked by login, then handed to feature A.", "有人调用 /api/items/…，先由 login 检查权限，通过后交给功能 A 处理。")),
+    "05/tables.md": E(
+      L("Notes on each preloaded table: what it holds, what each column means. Written for people.", "每张预装数据表的文字说明：存什么、每一列是什么意思。写给人看的。"),
+      L("“products: one row per product. Columns: id, name, price, source (typed in / collected).”", "“products 表：每个产品一行。列：id（编号）、name（名称）、price（价格）、source（来源：手工整理 / 自动采集）。”")),
+    "05/schema.ts": E(
+      L("The preloaded tables written as code: which columns each table has.", "预装数据表用代码写出来：每张表有哪些列。"),
+      L("products has id, name, price and source.", "products 表有 id、name、price、source 四列。")),
+    "05/migrations/": E(
+      L("A record of every column added to the preloaded tables, one file per change. Made by a tool.", "预装数据表加列的记录，一次修改一个文件。由工具自动生成。"),
+      L("0002_add_category.sql: “add a category column to products”.", "0002_add_category.sql：“给 products 表加一列 category（类别）”。")),
+    "05/access.ts": E(
+      L("Every feature reads preloaded data through this file.", "所有功能都通过这个文件读取预装数据。"),
+      L("Feature A calls getProducts() and gets the product list.", "功能 A 调用 getProducts()，就拿到产品列表。")),
+    "05/mock/": E(
+      L("Fake preloaded data for development and tests, one file per table.", "开发和测试用的假预装数据，每张表一个文件。"),
+      L("products.json holds 20 made-up products.", "products.json 里有 20 个编出来的产品。")),
+    "05/collect/": E(
+      L("Scripts that collect data automatically from outside sources. Main runs them on the server on a schedule; during development they run on fake data.", "自动采集数据的脚本，从外部来源抓取数据。由主仓库在服务器上定时运行；开发时用假数据测试。"),
+      L("Once a week, a script fetches new products from an outside website and adds them to products.", "每周一次，脚本从外部网站抓取新产品，写进 products 表。")),
     "05/README.md": E(
       L("The preloaded data's description: which tables exist and which features read them.", "预装数据的说明：有哪些表、被哪些功能读取。"),
       L("products: read by feature A and feature B.", "products（产品信息表）：被功能 A 和功能 B 读取。")),
@@ -175,59 +216,70 @@
     /* 06 */
     "06/external/": E(L("Code that talks to outside services, one file per service.", "和外部服务打交道的代码，每个服务一个文件。"), L("maps.ts asks a map service for distances; email.ts sends confirmation emails; storage.ts keeps uploaded pictures.", "maps.ts 调用地图服务算距离；email.ts 发确认邮件；storage.ts 存上传的图片。")),
     "06/database/": E(
-      L("The plug to the real database. Features use fake data during development; on the live site, this connects them to the real database on the server.", "连接真实数据库的“转接头”。开发时各功能用假数据，上线后靠它接到服务器上的真实数据库。"),
-      L("Staging plugs into the daily copy of the database, production into the real one, and no feature changes a line of code.", "测试站接的是每天复制的数据库副本，主站接的是正式数据库，各功能代码一行不改。")),
+      L("Connects the website to the real database. During development features use fake data instead.", "让网站连上真实数据库。开发时各功能用假数据，不用它。"),
+      L("Staging connects to the daily copy of the database, production to the real one; the feature code is the same.", "测试站连的是每天复制的数据库副本，主站连的是正式数据库，功能代码完全一样。")),
     "06/.env.example": E(
       L("A blank form listing every secret key: which keys are needed and what each is for, without the real values.", "密钥清单的“空白表格”：列出需要哪些密钥、每个做什么用，但不写真实的值。"),
       L("MAP_API_KEY= (key for the map service), DATABASE_URL= (where the database is). The real values live only on the server and in GitHub Secrets.", "MAP_API_KEY=（地图服务的密钥）、DATABASE_URL=（数据库地址）。真实的值只存在服务器和 GitHub Secrets 里。")),
 
     /* 07 */
     "07/sync/": E(L("The scripts that carry things between main and the sub-repos.", "在主仓库和子仓库之间“搬东西”的脚本。"), L("A sub-repo changed → bring it in; the rules changed → send them out.", "子仓库有更新 → 拉进来；规则有更新 → 推出去。")),
-    "07/sync/pull.ts": E(L("Upstream: bring every sub-repo's newest content into main.", "上行：把各子仓库的最新内容拉进主仓库。"), L("Someone just changed the sign-in page in <app>-login; pull.ts copies the new login/ into main.", "<app>-login 刚改了登录页，pull.ts 把新的 login/ 复制进主仓库。")),
+    "07/sync/pull.ts": E(
+      L("Brings every sub-repo's newest content into main.", "把各子仓库的最新内容拉进主仓库。"),
+      L("A change is merged in <app>-login; pull.ts copies the new login/ into main.", "<app>-login 合并了改动，pull.ts 把新的 login/ 复制进主仓库。")),
     "07/sync/generate.ts": E(
-      L("Writes app/ from the page map (sitemap.ts) and every feature's form (feature.config.ts).", "根据页面地图（sitemap.ts）和各功能的登记表（feature.config.ts）自动写出 app/。"),
-      L("A new feature fills in its form; generate.ts adds its page to app/.", "新功能填好登记表后，generate.ts 就会在 app/ 里生成它的页面。")),
+      L("Builds app/ from the page map (sitemap.ts) and every feature's basic facts (feature.config.ts).", "根据页面地图（sitemap.ts）和各功能的基本信息（feature.config.ts），自动生成 app/。"),
+      L("A new feature writes its feature.config.ts; generate.ts adds its page to app/.", "新功能写好 feature.config.ts 后，generate.ts 就会在 app/ 里生成它的页面。")),
     "07/sync/push-shared.ts": E(
-      L("Downstream: builds every sub-repo's _shared/ and sends it over.", "下行：给每个子仓库生成 _shared/ 并推过去。"),
-      L("When RULES.md changes; push-shared.ts puts the new rules into every sub-repo's _shared/RULES.md.", "RULES.md 一改，push-shared.ts 会把新规则放进所有子仓库的 _shared/RULES.md。")),
+      L("Puts together each sub-repo's _shared/ folder and sends it out.", "整理好每个子仓库的 _shared/ 文件夹，发给它们。"),
+      L("RULES.md changes; push-shared.ts puts the new rules into every sub-repo's _shared/RULES.md.", "RULES.md 一改，push-shared.ts 就把新规则放进所有子仓库的 _shared/RULES.md。")),
     "07/scripts/": E(L("Scripts that run on the server.", "在服务器上运行的脚本。"), L("Deploying, backing up, copying the database every day.", "部署、备份、每天复制数据库。")),
     "07/scripts/deploy.sh": E(
-      L("One-step release: back up → update the code → update the table headers → build → restart → check the site opens. If any step fails, it goes back to the previous version.", "一键上线：先备份 → 更新代码 → 改表头 → 打包 → 重启 → 检查网站能不能打开；任何一步失败就自动退回上一版。"),
-      L("This is what runs when production updates on Friday.", "每周五主站更新时，跑的就是它。")),
-    "07/scripts/migrate.ts": E(L("Runs every change in the migrations/ folders, in order.", "按顺序执行各处 migrations/ 里的表头修改。"), L("<app>-login added a phone column; on deploy, migrate.ts adds it to the real database.", "<app>-login 加了“电话”一列，部署时 migrate.ts 把这一列真正加到数据库里。")),
+      L("Releases the site in one go: backs up first, then updates the site; if anything fails, it goes back to the last version.", "一键上线：先备份，再更新网站；出错就自动退回上一版。"),
+      L("Every Friday the production release runs this.", "每周五主站更新时，跑的就是它。")),
+    "07/scripts/migrate.ts": E(
+      L("Adds the new columns from every migrations/ folder to the real database, in order.", "按顺序把各处 migrations/ 里新加的列，真正加到数据库里。"),
+      L("<app>-login added a phone column; on release, migrate.ts adds it to the real database.", "<app>-login 加了“电话”一列，上线时 migrate.ts 把这一列真正加到数据库里。")),
     "07/scripts/copy-to-staging.sh": E(L("Every day, copies the real database for the staging site, replacing yesterday's copy.", "每天把正式数据库复制一份给测试站，覆盖前一天的副本。"), L("It runs at 3 a.m., so staging shows real data up to yesterday.", "每天凌晨 3 点执行，测试站上看到的就是截至昨天的真实数据。")),
     "07/scripts/collect/": E(L("Programs that gather data on their own (optional).", "自动采集数据的程序（可选）。"), L("Once a week, a script fetches new records from an outside website and adds them to a table.", "每周一次，脚本自动从外部网站抓取新数据，写进数据表。")),
     "07/scripts/backup.sh": E(L("Backs up the real database.", "备份正式数据库。"), L("Every night at 2 a.m. it saves one copy of the real database and keeps the last 3 days: one copy per day. On the 4th night the oldest copy is deleted.", "每晚 2 点自动备份一份正式数据库，保留最近 3 天，每天一份；第 4 天生成新备份时，自动删掉最旧的那份。")),
     "07/.github/workflows/": E(L("Automatic jobs on GitHub: they run by themselves when their moment comes.", "GitHub 上的“自动任务”：条件一到就自己运行，不用人动手。"), L("Someone merges a change → sync runs → staging is deployed.", "有人合并了改动 → 自动同步 → 自动部署测试站。")),
-    "07/.github/workflows/sync.yml": E(L("When a sub-repo merges something, bring it in, rebuild app/ and update the staging branch.", "子仓库一有合并，就自动拉取、重新生成 app/、更新测试站的分支。"), L("A change in <app>-login is merged at 10:00; by 10:05 main has the new login/.", "<app>-login 10:00 合并了改动，10:05 主仓库就有了最新的 login/。")),
+    "07/.github/workflows/sync.yml": E(
+      L("As soon as a sub-repo merges a change, pulls it into main and updates staging.", "子仓库一合并改动，就自动拉进主仓库，并更新测试站。"),
+      L("A change in <app>-login is merged at 10:00; by 10:05 staging has it.", "<app>-login 10:00 合并了改动，10:05 测试站就更新了。")),
     "07/.github/workflows/push-shared.yml": E(L("When shared content changes, send it to every sub-repo's _shared/.", "共享内容一变，就自动推到所有子仓库的 _shared/。"), L("home.html is updated in <app>-siteframe_vis; every repo's _shared/html-layout/home.html updates by itself.", "<app>-siteframe_vis 更新了 home.html，所有仓库的 _shared/html-layout/home.html 自动更新。")),
     "07/.github/workflows/check.yml": E(L("Automatic checks: does the code build, do the smoke tests pass?", "自动检查：代码能不能打包成功、冒烟测试能不能通过。"), L("Someone deletes a file by mistake and the build breaks; this turns red.", "有人不小心删了一个文件导致报错，这里就会变红。")),
     "07/.github/workflows/notify.yml": E(L("When a check fails, opens an Issue (a to-do note) in the sub-repo at fault, so the right person hears about it.", "检查失败时，自动在出问题的子仓库开一个 Issue（问题单），通知对应的人。"), L("Feature A's test fails → an Issue “smoke test failed” appears in feature A's repo.", "功能 A 的测试没通过 → 功能 A 的仓库里自动出现一条“测试失败”的 Issue。")),
     "07/.github/workflows/deploy-staging.yml": E(L("Deploys the staging site automatically.", "自动部署测试站。"), L("A few minutes after main updates, staging runs the newest version and developers can check it there.", "主仓库一更新，几分钟后测试站就是最新版本，开发者可以上去检查。")),
-    "07/.github/workflows/deploy-prod.yml": E(L("Deploys the live site every Friday on a schedule.", "每周五定时部署主站。"), L("All the changes confirmed this week reach real users together on Friday.", "本周所有确认过的改动，周五统一上线给真实用户。")),
-    /* group headings and the folder each group copies in */
+    "07/.github/workflows/deploy-prod.yml": E(
+      L("Releases production automatically every Friday.", "每周五自动更新主站。"),
+      L("Everything merged this week goes live to real users on Friday.", "本周合并的所有改动，周五自动上线给真实用户。")),
     g00: E(L("The first files everyone reads: what the project is, its rules, and the detailed notes.", "所有人最先读的文件：项目是什么、规则是什么，以及更详细的技术文档。"),
       L("A new developer joins: they read README to see the big picture, then RULES to know what they may and may not do.", "新开发者加入：先读 README 了解全貌，再读 RULES 知道哪些能做、哪些不能做。")),
-    g01: E(L("The site frame: which pages exist, how each page is split into slots, and the navigation bar and footer around them. It is built in <app>-siteframe_vis; main gets a copy.", "网站的外框：有哪些页面、每页分成哪些空位，以及包在外面的导航栏和页脚。在 <app>-siteframe_vis 里做，主仓库拿到的是复制品。"),
-      L("Like the floor plan of a shopping mall: siteframe_vis decides where the shops are and builds the corridors; each feature runs its own shop inside.", "就像商场的平面图：siteframe_vis 决定每家店在哪、修好走廊，每个功能在自己的店里开店。")),
-    g02: E(L("Who you are and what you may do: signing in, roles, the gatekeeper, and the tables about people. It is built in <app>-login; main gets a copy.", "“你是谁、你能做什么”：登录、角色、门卫，以及和“人”有关的数据表。在 <app>-login 里做，主仓库拿到的是复制品。"),
-      L("User A signs in with Google, is recognised as a regular user, can submit forms, but cannot open the admin pages.", "用户 A 用 Google 登录，被认出是“普通用户”，可以提交表单，但进不了管理后台。")),
+    g01: E(
+      L("The site frame: which pages exist, how each page is split into parts, and the navigation bar and footer. It is built in <app>-siteframe_vis; main gets a copy.", "网站的外框：有哪些页面、每页分成哪几块，以及导航栏和页脚。在 <app>-siteframe_vis 里做，主仓库拿到的是复制品。"),
+      L("The home page has two parts: feature A on the left, feature B on the right.", "首页分左右两块：左边放功能 A，右边放功能 B。")),
+    g02: E(
+      L("Signing in, users and roles, and checking who may open what. It is built in <app>-login; main gets a copy.", "登录、用户和角色，以及检查谁能打开哪些页面。在 <app>-login 里做，主仓库拿到的是复制品。"),
+      L("User A signs in with Google and is a regular user: they can submit forms but cannot open the admin pages.", "用户 A 用 Google 登录，是普通用户：可以提交表单，但打不开管理后台。")),
     g03: E(L("One feature: a small, standalone product with its own repo. Main copies each feature in as its own folder; features are never nested inside each other.", "一个功能：一个独立的小产品，有自己的仓库。主仓库把每个功能复制进来，各自一个文件夹，互不嵌套。"),
       L("The app has feature-a/ (a list) and feature-b/ (a map). They sit side by side in main, each built in its own repo.", "项目有 feature-a/（列表）和 feature-b/（地图）两个功能，在主仓库里并排放着，各自在自己的仓库里做。")),
-    g04: E(L("The site's index, written by a script: which addresses exist and, for each one, which page sketch, which features and which roles. No real code of its own.", "网站的目录，由脚本自动写：有哪些网址，每个网址用哪个版面、放哪些功能、哪些角色能进。它自己几乎没有代码。"),
-      L("Like a mall directory board: it lists “2nd floor, shop 3: feature B” but the shop itself is elsewhere. It lives in main, not in siteframe_vis, because it combines siteframe_vis, login and every feature, and only main sees them all. The folder itself must be called app/: the web framework (Next.js) finds the site's pages by that name.", "就像商场门口的楼层指引牌：写着“2 楼 3 号：功能 B”，但店本身在别处。它放在主仓库而不是 siteframe_vis 里，因为它要把 siteframe_vis、login 和所有功能拼在一起，只有主仓库能同时看到它们。文件夹本身必须叫 app/：网站框架（Next.js）靠这个名字找到网站的页面。")),
-    g05: E(L("Preloaded data, such as product info: every feature may read it, none may change it. It is kept in <app>-data; main gets a copy. Each feature keeps its own tables in its own folder.", "预装数据，比如产品信息：所有功能都能读，都不能改。在 <app>-data 里维护，主仓库拿到的是复制品。每个功能自己的表放在各自的文件夹里。"),
-      L("Product info is loaded here once; feature A and feature B both read it. feature_a_records is written by feature A, so it stays in feature A.", "产品信息在这里预先装好，功能 A 和功能 B 都读它；feature_a_records（提交记录表）由功能 A 自己写，就留在功能 A 里。")),
+    g04: E(
+      L("The site's list of web addresses, written by a script: for each address, which frame, which features and who may open it. Never edited by hand.", "网站的网址清单，由脚本自动生成：每个网址用哪个外框、放哪些功能、谁能打开。不用手改。"),
+      L("The home page address = the frame + feature A on the left + feature B on the right.", "首页这个网址 = 外框 + 左边功能 A + 右边功能 B。")),
+    g05: E(
+      L("Preloaded data, such as product info, and data collected automatically. Every feature may read it, none may change it. It is kept in <app>-data; main gets a copy.", "预装数据（比如产品信息）和自动采集来的数据：所有功能都能读，都不能改。在 <app>-data 里维护，主仓库拿到的是复制品。"),
+      L("Product info is loaded here once; feature A and feature B both read it.", "产品信息在这里提前装好，功能 A 和功能 B 都读它。")),
     g06: E(L("Everything that needs a secret key: outside services, the connection to the real database, and the list of keys. Only main has these.", "所有需要密钥的东西：外部服务、连接真实数据库的部分、密钥清单。只有主仓库有。"),
       L("Sending a confirmation email needs the email service's key, which only main holds. During development, sub-repos use a fake email sender.", "发确认邮件要用邮件服务的密钥，这个密钥只在主仓库里。子仓库开发时用的是假的发信器。")),
-    g07: E(L("The machinery that keeps everything moving: carrying content between repos, publishing the site, copying and backing up the database, and automatic checks.", "让一切自动运转的“机器”：在仓库之间搬内容、发布网站、复制和备份数据库、自动检查。"),
-      L("A developer merges at 10:00 → main pulls it in → staging updates → they check it and send an email note → Friday it goes live.", "开发者 10:00 合并改动 → 主仓库拉进来 → 测试站更新 → 开发者检查后发邮件说明 → 周五上线。")),
-    /* only in the sub-repos */
+    g07: E(
+      L("Scripts and automatic tasks: bring sub-repo changes into main, publish the site, back up the database, run checks.", "脚本和自动任务：把子仓库的更新拉进主仓库、发布网站、备份数据库、自动检查。"),
+      L("A change is merged at 10:00 → main pulls it in → staging updates → the developer checks it and updates the work log on the portal → Friday it goes live.", "10:00 合并改动 → 主仓库拉取 → 测试站更新 → 开发者检查后在 portal 更新工作日志 → 周五上线。")),
     "*:playground/": E(
       L("A small shell that runs this repo on its own: pretend sign-in plus fake data, no main needed. Claude and the automatic tests use it.", "让这个仓库自己就能跑起来的小外壳：模拟登录 + 假数据，不需要主仓库。Claude 开发和自动测试都用它。"),
       L("Whoever builds feature A runs it, signs in as fake user A, and sees the list filled with fake items, all without touching the real site.", "做功能 A 的人运行它，以假用户 A 的身份登录，就能看到填满假条目的列表，完全不碰真实网站。")),
     "*:.github/workflows/check.yml": E(
-      L("This repo's own automatic check: every time someone opens a PR, it builds the code and runs the smoke tests on fake data.", "这个仓库自己的自动检查：每次有人提 PR，就自动打包代码，并用假数据跑冒烟测试。"),
-      L("A login change breaks the sign-in page; the PR shows a red cross before anyone merges it.", "某次改动把登录页弄坏了，PR 上会先出现一个红叉，合并之前就能发现。")),
+      L("This repo's own automatic check: every PR is built and the smoke tests are run on fake data.", "这个仓库自己的自动检查：每次提 PR，都会自动打包代码，并用假数据跑冒烟测试。"),
+      L("A change makes a test fail; the PR shows a red cross before anyone merges it.", "某次改动让测试没通过，PR 上会出现红叉，合并之前就能发现。")),
   };
 })();
