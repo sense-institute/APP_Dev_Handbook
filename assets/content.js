@@ -53,20 +53,33 @@
   ];
 
   const loginBody = () => [
-    { n: "README.md", d: L("Sign-in methods, the role list, the permission table, and how new users get access.", "登录方式、角色清单、权限表，以及新用户如何获得权限。") },
-    { n: "design/", d: L("Screens of the login area.", "登录相关的界面。"), c: [
-      { n: "ui/", d: L("Sign-in button, invite-code box, role tag.", "登录按钮、邀请码输入框、角色标签。") },
-      { n: "views/", d: L("Sign-in, sign-up, access request, account settings and profile pages.", "登录页、注册页、申请访问页、账号设置页、用户资料页。") },
+    { n: "README.md", d: L("What this repo does: sign-in methods, roles and what each role may do.", "这个仓库的说明：登录方式、角色，以及每个角色能做什么。") },
+    { n: "pages/", d: L("Which pages this small app has, and each page's screen.", "这个小 App 有哪些页面，以及每页的画面。"), c: [
+      { n: "config.ts", d: L("Its pages, their addresses and who may see them. Main reads it.", "有哪些页面、网址、谁能看。主仓库会读它。") },
+      { n: "views/", d: L("Sign in, sign up, forgot password, account settings.", "登录、注册、忘记密码、账号设置。") },
     ] },
-    { n: "function/", d: L("Login logic.", "登录逻辑。"), c: [
-      { n: "providers/", d: L("Each sign-in method: third-party sign-in, invite code, development login. Keys come from main's external/.", "各种登录方式：第三方登录、邀请码、开发用登录。密钥从主仓库的 external/ 读取。") },
-      { n: "session.ts", d: L("Issues the sign-in token, so every later request knows who is calling.", "登录后发放登录凭证，之后每次请求都能判断“当前是谁”。") },
-      { n: "roles.ts", d: L("Role definitions, for example user, organizer and admin.", "角色定义，例如普通用户、组织方、管理员。") },
-      { n: "guard.ts", d: L("Access rules. Main calls it in front of every page and endpoint, using the roles each feature.config.ts declares.", "访问规则。主仓库在每个页面和接口前调用它，按各功能 feature.config.ts 声明的角色放行或拦截。") },
-      { n: "api/", d: L("Sign in, sign out, current user, edit profile, delete account.", "登录、退出、获取当前用户、修改资料、删除账号。") },
+    { n: "design/", d: L("How the sign-in pages look.", "登录页面的样子。"), c: [
+      { n: "styles/", d: L("Colors and type of the sign-in pages.", "登录页面的颜色和字体。") },
+      { n: "ui/", d: L("Small parts: input boxes, sign-in button, role tag.", "小零件：输入框、登录按钮、角色标签。") },
+      { n: "preview/", d: L("One HTML preview per page.", "每个页面一张 HTML 预览图。") },
     ] },
-    { n: "data/", d: L("User tables: users, roles, profiles, invite codes, access requests. They are core data, so every feature may read them.", "用户相关的表：用户、角色、个人资料、邀请码、访问申请。属于核心数据，所有功能都可以读。"), c: dataKids(false) },
-    { n: "mock/", d: L("Mock sign-in and fake users, at least one per role. Pushed to every sub-repo.", "模拟登录和假用户，每种角色至少一个。推送给所有子仓库。") },
+    { n: "function/", d: L("General account logic.", "账号的通用逻辑。"), c: [
+      { n: "account.ts", d: L("What an account holds: user name, email, password (stored encrypted), avatar.", "账号有哪些信息：用户名、邮箱、密码（加密保存）、头像。") },
+      { n: "roles.ts", d: L("The roles and what each may do.", "有哪些角色，每个角色能做什么。") },
+      { n: "signin/", d: L("Ways to sign in: email and password (required), Google (optional).", "登录方式：邮箱 + 密码（必须）、Google（可选）。") },
+      { n: "signup.ts", d: L("Creating a new account.", "注册新账号。") },
+      { n: "password.ts", d: L("Forgot password and reset password.", "忘记密码、重设密码。") },
+      { n: "session.ts", d: L("Remembers who is signed in.", "记住现在登录的是谁。") },
+      { n: "guard.ts", d: L("Checks whether the user may open a page.", "检查有没有权限打开页面。") },
+      { n: "api/", d: L("Sign in, sign out, sign up, get and edit my profile.", "登录、退出、注册、获取和修改“我的资料”。") },
+    ] },
+    { n: "data/", d: L("Tables about users. Only this repo changes them; every feature may read them.", "用户相关的表。只能在这个仓库里改，所有功能都能读。"), c: [
+      { n: "tables.md", d: L("Notes on each user table.", "每张用户表的说明。") },
+      { n: "schema.ts", d: L("The user tables written as code.", "用户表的代码定义。") },
+      { n: "migrations/", d: L("Record of columns added. Made by a tool.", "加列记录，由工具自动生成。") },
+      { n: "access.ts", d: L("All reading and writing of user tables goes through here.", "读写用户表都通过这个文件。") },
+    ] },
+    { n: "mock/", d: L("Fake users (at least one per role) and pretend sign-in. Shared with every repo.", "假用户（每种角色至少一个）和模拟登录，共享给所有仓库。") },
     { n: "assets/", d: L("Pictures and icons of the sign-in pages. Shared as _shared/assets/login/.", "登录页面用到的图片和图标，以 _shared/assets/login/ 的形式共享。") },
     { n: "tests/smoke/", d: L("Signed-out visitors are blocked; each role reaches only its own pages.", "未登录访问会被拦截；每种角色只能进入自己有权限的页面。") },
   ];
@@ -143,6 +156,8 @@
       d: L("The rules everyone follows.", "所有人都要遵守的规则。") },
     { n: "AI_README.md", from: ["AI_README.md"], how: "copy",
       d: L("The whole project explained for AI: repos, folders, data, rules.", "写给 AI 的项目全貌：仓库、文件夹、数据、规则。") },
+    { n: "sitemap.ts", from: ["siteframe_vis/pages/sitemap.ts"], how: "copy",
+      d: L("The site plan from <app>-siteframe_vis: which pages exist and which small app goes in each part. Look here to see where your pages go.", "来自 <app>-siteframe_vis 的全站安排：有哪些页面、每块放哪个小 App。想知道自己的页面放在哪，看这里。") },
     { n: "preview/", from: ["siteframe_vis/design/preview/"], how: "copy",
       d: L("One HTML preview per page, from <app>-siteframe_vis: see where your feature goes before you build it.", "每个页面的 HTML 预览图，来自 <app>-siteframe_vis：动手前先看自己的功能放在哪。") },
     { n: "assets/", d: L("Pictures and icons from every sub-repo, one folder per repo, including this repo's own copy. Use them as they are; to change your own, edit assets/ in your repo.", "所有子仓库的图片和图标，每个仓库一个文件夹，也包括本仓库自己的那一份。原样使用；要改自己的，去改本仓库的 assets/。"), c: [
@@ -186,7 +201,7 @@
   });
   const LOGIN_REPO = withExtras("<app>-login/", L("Login repo, owned by the login team.", "登录仓库，由登录开发团队负责。"), loginBody(), {
     ai: "login",
-    claude: L("Every change here needs the owner's review.", "这里的每个改动都需要负责人审核。"),
+    claude: L("Never store plain passwords.", "不保存明文密码。"),
     playground: L("the login flow", "登录流程"),
   });
   const DATA_REPO = withExtras("<app>-data/", L("Shared data repo: tables more than one feature uses. Owned by the login team; feature teams only read them.", "共用数据仓库：不止一个功能要用的表。由登录开发团队负责，功能开发团队只能读。"), [

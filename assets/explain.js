@@ -99,7 +99,7 @@
       L("The core of this repo: which pages the site has (sitemap.ts) and the skeleton of each page (views/). The two always match.", "这个仓库的核心：网站有哪些页面（sitemap.ts），以及每页的骨架（views/）。两者一一对应。"),
       L("sitemap.ts lists the home page with two parts; views/home.tsx draws a page with those two empty parts.", "sitemap.ts 里写了首页分两块；views/home.tsx 就画出一个留着这两个空位的页面。")),
     "01/pages/sitemap.ts": E(
-      L("Which parts each page has and which feature goes in each part. Main reads it to build the site: without it, nothing can be put together.", "每页分几块、每块放哪个功能。主仓库照着它拼出网站：没有它，网站就拼不起来。"),
+      L("Which parts each page has and which feature goes in each part. Main reads it to build the site: without it, nothing can be put together. It is also sent to every repo as _shared/sitemap.ts, so everyone sees where they go.", "每页分几块、每块放哪个功能。主仓库照着它拼出网站：没有它，网站就拼不起来。它也会发到每个仓库的 _shared/sitemap.ts，大家都能看到自己放在哪。"),
       L("The home page / has two parts: feature A on the left, feature B on the right.", "首页 / 分两块：左边放功能 A，右边放功能 B。")),
     "01/pages/views/": E(
       L("The skeleton of each page as code: navigation bar, footer, and empty parts named in sitemap.ts.", "每个页面骨架的代码：导航栏、页脚，以及 sitemap.ts 里写的那几个空位。"),
@@ -132,25 +132,62 @@
       L("Smoke tests for the frame.", "外框的冒烟测试。"),
       L("Every page opens; every page in sitemap.ts has a skeleton in views/; every empty part has a feature named.", "每个页面都能打开；sitemap.ts 里的每个页面在 views/ 里都有骨架；每个空位都写了放什么功能。")),
     "02/README.md": E(
-      L("The login description: which ways to sign in, which roles exist, what each role may do.", "登录模块的说明：支持哪些登录方式、有哪些角色、每个角色能做什么。"),
+      L("What this repo does: how people sign in, which roles exist, and what each role may do.", "这个仓库的说明：怎么登录、有哪些角色、每个角色能做什么。"),
       L("Sign in with email or Google; roles are user, editor and admin; only admins reach the admin pages.", "支持邮箱和 Google 登录；角色有普通用户、编辑、管理员；只有管理员能进后台。")),
-    "02/design/": E(L("The sign-in screens, only how they look.", "登录相关的界面，只负责“长什么样”。"), L("The sign-in page, the sign-up page, the account settings page.", "登录页、注册页、账号设置页。")),
-    "02/design/ui/": E(L("Small parts on the sign-in screens.", "登录界面上的小零件。"), L("The “Sign in with Google” button, the invite-code box, the small “admin” tag.", "“用 Google 登录”按钮、邀请码输入框、显示“管理员”的角色小标签。")),
-    "02/design/views/": E(L("Whole sign-in screens, built from the small parts.", "完整的登录页面，由小零件拼成。"), L("Sign-in page = logo + email box + password box + “Sign in” button.", "登录页 = Logo + 邮箱输入框 + 密码输入框 + “登录”按钮。")),
-    "02/function/": E(L("What happens when someone signs in, not what it looks like.", "登录背后的逻辑，只负责“怎么做”。"), L("After “Sign in” is pressed: check the password, remember who signed in, note their role.", "用户点“登录”后：检查密码对不对、记住登录的是谁、记下这个人的角色。")),
-    "02/function/providers/": E(L("Each way of signing in, one file each.", "各种登录方式，每种一个文件。"), L("email.ts handles email and password; google.ts handles “Sign in with Google”.", "email.ts 处理邮箱加密码登录，google.ts 处理“用 Google 账号登录”。")),
+    "02/pages/": E(
+      L("Which pages this small app has (config.ts) and each page's screen (views/).", "这个小 App 有哪些页面（config.ts），以及每页的画面（views/）。"),
+      L("config.ts lists /login; views/login.tsx draws the sign-in page.", "config.ts 里写了 /login；views/login.tsx 画出登录页。")),
+    "02/pages/config.ts": E(
+      L("This small app introducing itself to main: its pages, their addresses and who may see them. Where they go on the site is decided only by siteframe_vis's sitemap.ts.", "这个小 App 交给主仓库的自我介绍：有哪些页面、什么网址、谁能看。放在网站哪个位置，只由 siteframe_vis 的 sitemap.ts 决定。"),
+      L("/login and /signup: everyone; /account: signed-in users only.", "/login 和 /signup：所有人能看；/account：登录后才能看。")),
+    "02/pages/views/": E(
+      L("The full screen of each page.", "每个页面的完整画面。"),
+      L("The sign-in page = email box + password box + “Sign in” button + “Forgot password?” link.", "登录页 = 邮箱输入框 + 密码输入框 + “登录”按钮 + “忘记密码？”链接。")),
+    "02/design/": E(
+      L("How the sign-in pages look: colors, type, small parts and previews.", "登录页面的样子：颜色、字体、小零件和预览图。"),
+      L("The sign-in button and input boxes are designed here.", "登录按钮、输入框都在这里设计。")),
+    "02/design/styles/": E(
+      L("Colors and type of the sign-in pages; they may differ from the frame.", "登录页面的颜色和字体，可以和外框不同。"),
+      L("The sign-in page uses a calm blue as its main color.", "登录页用沉稳的蓝色做主色。")),
+    "02/design/ui/": E(
+      L("Small parts used on the sign-in pages.", "登录页面上的小零件。"),
+      L("An email box, a “Sign in with Google” button, a role tag showing “Admin”.", "邮箱输入框、“用 Google 登录”按钮、显示“管理员”的角色标签。")),
+    "02/design/preview/": E(
+      L("One HTML preview per page, to see the pages before building them.", "每个页面一张 HTML 预览图，动手前先看到大概的样子。"),
+      L("login.html shows the sign-in page with its boxes and buttons.", "login.html 是登录页的预览：输入框和按钮的位置一目了然。")),
+    "02/function/": E(
+      L("General account logic: what an account holds, roles, ways to sign in, sign-up, passwords, and checking permission.", "账号的通用逻辑：账号有哪些信息、角色、登录方式、注册、密码、检查权限。"),
+      L("Pressing “Sign in”: check the password, remember who signed in, note their role.", "点“登录”后：检查密码、记住登录的是谁、记下这个人的角色。")),
+    "02/function/account.ts": E(
+      L("What an account holds. The password is always stored encrypted.", "账号有哪些信息。密码一律加密保存。"),
+      L("user name, email, password (encrypted), avatar, created date.", "用户名、邮箱、密码（加密）、头像、注册时间。")),
+    "02/function/roles.ts": E(
+      L("The roles and what each may do. Main and every feature read it.", "有哪些角色，每个角色能做什么。主仓库和各功能都会读它。"),
+      L("user: browse and submit; editor: also post items; admin: everything, including the admin pages.", "普通用户：浏览和提交；编辑：还能发布条目；管理员：全部，包括管理后台。")),
+    "02/function/signin/": E(
+      L("Each way to sign in, one file each. Email and password is required; Google is optional.", "每种登录方式一个文件。邮箱 + 密码是必须的，Google 是可选的。"),
+      L("email.ts checks email and password; google.ts handles “Sign in with Google”.", "email.ts 检查邮箱和密码；google.ts 处理“用 Google 登录”。")),
+    "02/function/signup.ts": E(
+      L("Creating a new account.", "注册新账号。"),
+      L("A new user enters email and password; an account is created with the role user.", "新用户填邮箱和密码，系统建好账号，角色默认是普通用户。")),
+    "02/function/password.ts": E(
+      L("Forgot password and reset password.", "忘记密码、重设密码。"),
+      L("The user clicks “Forgot password?”, gets an email with a link, and sets a new password.", "用户点“忘记密码？”，收到一封带链接的邮件，点开设置新密码。")),
+    "02/function/api/": E(
+      L("The endpoints of this small app.", "这个小 App 的接口。"),
+      L("POST /api/login, POST /api/logout, POST /api/signup, GET /api/me, PUT /api/me.", "POST /api/login 登录、POST /api/logout 退出、POST /api/signup 注册、GET /api/me 获取我的资料、PUT /api/me 修改资料。")),
+    "02/data/": E(
+      L("Tables about users. Only this repo changes them; every feature may read them.", "用户相关的表。只能在这个仓库里改，所有功能都能读。"),
+      L("users, roles, profiles.", "用户表、角色表、个人资料表。")),
+    "02/mock/": E(
+      L("Fake users, at least one per role, and pretend sign-in: during development nobody needs a real account. Shared with every repo.", "假用户（每种角色至少一个）和模拟登录：开发时不用真的注册登录。共享给所有仓库。"),
+      L("users.json holds user A, editor B and admin C; pick one to sign in as.", "users.json 里有普通用户 A、编辑 B、管理员 C，选一个就能以他的身份登录。")),
     "02/function/session.ts": E(
       L("Remembers who is signed in, so the user does not have to sign in again on every click.", "记住“现在登录的是谁”，用户不用每点一次都重新登录。"),
       L("User A signs in and opens “My records”; the site knows to show A's records and nobody else's.", "用户 A 登录后点开“我的记录”，网站知道要显示 A 的记录，而不是别人的。")),
-    "02/function/roles.ts": E(L("The list of roles: what kinds of people use the app.", "角色的定义：有哪几种身份。"), L("user, editor, admin.", "user（普通用户）、editor（编辑）、admin（管理员）。")),
     "02/function/guard.ts": E(
       L("Checks whether the current user may open this page or use this endpoint.", "检查当前用户有没有权限打开这个页面、使用这个接口。"),
       L("A regular user tries to open /admin and is turned away, because only admins may.", "普通用户想打开 /admin 管理后台，会被拦下，因为只有管理员可以。")),
-    "02/function/api/": E(L("The sign-in endpoints: sign in, sign out, read and change your profile.", "登录相关的接口：登录、退出、读写个人资料。"), L("POST /api/login signs in; GET /api/me answers “who am I”; PUT /api/me changes your nickname.", "POST /api/login 登录；GET /api/me 获取“我是谁”；PUT /api/me 修改昵称。")),
-    "02/data/": E(L("Tables about people. Only this repo changes them.", "和“人”有关的数据表，只能在这个仓库里改。"), L("users, roles, profiles, invite codes.", "用户表、角色表、个人资料表、邀请码表。")),
-    "02/mock/": E(
-      L("Pretend sign-in: during development, become any fake person with one click instead of really signing up.", "模拟登录：开发时不用真的注册登录，一键切换成某个假用户。"),
-      L("To see what a regular user sees, pick “sign in as user A”.", "想看“普通用户看到的页面”，选“以用户 A 身份登录”就行。")),
     "02/playground/": E(
       L("A small shell that runs this repo on its own with pretend sign-in and fake data; no main needed.", "让这个仓库自己就能跑起来的小外壳：模拟登录 + 假数据，不需要主仓库。"),
       L("Run it, pick a fake user, and try signing in, signing out and editing the profile, without touching the real site.", "运行它，选一个假用户，就能试登录、退出和改资料，完全不碰真实网站。")),
@@ -164,8 +201,8 @@
       L("The product description of this feature, in a fixed eight-part layout: what it does, for whom, which pages…", "这个功能的产品说明，按固定的 8 项写：做什么、给谁用、有哪些页面……"),
       L("feature-a/README.md: “Shows a searchable list of items. Users: everyone signed in. Pages: item list, item details…”", "feature-a/README.md：“显示一个可以搜索的条目列表。用户：所有登录用户。页面：条目列表、条目详情……”")),
     "03/feature.config.ts": E(
-      L("This feature's basic facts: which pages it has, which part of a page it goes in, and who may see it.", "这个功能的基本信息：有哪些页面、放在页面的哪一块、谁能看。"),
-      L("Feature A: page /items; goes in the left part of the home page; regular users and editors may see it.", "功能 A：页面 /items；放在首页左边那一块；普通用户和编辑都能看。")),
+      L("This feature's basic facts: its pages, their addresses and who may see them. Where it goes on the site is decided only by siteframe_vis's sitemap.ts.", "这个功能的基本信息：有哪些页面、什么网址、谁能看。放在网站哪个位置，只由 siteframe_vis 的 sitemap.ts 决定。"),
+      L("Feature A: page /items; regular users and editors may see it.", "功能 A：页面 /items；普通用户和编辑都能看。")),
     "03/design/": E(L("How the feature looks, designed in this repo. Only display.", "功能的界面和视觉，在这个仓库里自己设计，只负责显示。"), L("The item cards, the filter bar, the item details page.", "条目卡片、筛选栏、条目详情页的样子。")),
     "03/design/ui/": E(L("The feature's own small parts.", "这个功能自己的小零件。"), L("One item card: picture, title, date, a small tag.", "一张条目卡片：图片、标题、日期、一个小标签。")),
     "03/design/views/": E(L("The feature's whole screens, filling the slot siteframe_vis left for it.", "这个功能的完整画面，填进 siteframe_vis 留的空位。"), L("The item list page = filter bar + a column of item cards + page buttons.", "“条目列表”整页 = 筛选栏 + 一列条目卡片 + 翻页按钮。")),
