@@ -33,7 +33,7 @@
     /* _shared/ in every sub-repo */
     "*:_shared/": E(
       L("The shared cupboard inside each sub-repo, filled by main: project intro, rules, the page templates, notes and fake data for the preloaded data. Use it; never change it.", "每个子仓库里的“公共资料柜”，由主仓库自动放进来：项目说明、规则、页面样板、预装数据说明和假数据等。只能看和用，不能改。"),
-      L("A developer who wants to know “which slots does the home page have?” opens _shared/preview/home.html. To test with fake users, they use the data in _shared/core-mock/.", "想知道“首页有哪几个空位”，打开 _shared/preview/home.html 就行；要用假用户测试，直接用 _shared/core-mock/ 里的数据。")),
+      L("A developer who wants to know “which slots does the home page have?” opens _shared/preview/home.html. To test with fake users, they use _shared/mock/login/.", "想知道“首页有哪几个空位”，打开 _shared/preview/home.html 就行；要用假用户测试，直接用 _shared/mock/login/。")),
 
     /* names that mean the same everywhere */
     "*:siteframe_vis_AI_README.md": E(
@@ -200,8 +200,8 @@
     "02/data/": E(
       L("Tables about users: parents, their children and roles. Only this repo changes them; every feature may read them.", "用户相关的表：家长、孩子、角色。只能在这个仓库里改，所有功能都能读。"),
       L("users (parents), family_members (children), roles.", "users（家长）、family_members（孩子）、roles（角色）。")),
-    "02/mock/": E(
-      L("Fake parents and children made up from schema.ts, at least one user per role, plus pretend sign-in. Never real people. Shared with every repo.", "根据 schema.ts 编出来的假家长和假孩子，每种角色至少一个用户，外加模拟登录。绝不是真实的人。共享给所有仓库。"),
+    "02/data/mock/": E(
+      L("Fake parents and children made up from schema.ts, at least one user per role. Never real people. Shared with every repo as _shared/mock/login/.", "根据 schema.ts 编出来的假家长和假孩子，每种角色至少一个用户。绝不是真实的人。以 _shared/mock/login/ 的形式共享给所有仓库。"),
       L("users.json: user A, editor B, admin C; family_members.json: user A's child “Doudou, girl, 3–5”.", "users.json 里有普通用户 A、编辑 B、管理员 C；family_members.json 里有用户 A 的孩子“豆豆、女、3–5 岁”。")),
     "02/function/session.ts": E(
       L("Remembers who is signed in, so the user does not have to sign in again on every click.", "记住“现在登录的是谁”，用户不用每点一次都重新登录。"),
@@ -210,8 +210,8 @@
       L("Checks whether the current user may open this page or use this endpoint.", "检查当前用户有没有权限打开这个页面、使用这个接口。"),
       L("A regular user tries to open /admin and is turned away, because only admins may.", "普通用户想打开 /admin 管理后台，会被拦下，因为只有管理员可以。")),
     "02/playground/": E(
-      L("A small shell that runs this repo on its own with pretend sign-in and fake data; no main needed.", "让这个仓库自己就能跑起来的小外壳：模拟登录 + 假数据，不需要主仓库。"),
-      L("Run it, pick a fake user, and try signing in, signing out and editing the profile, without touching the real site.", "运行它，选一个假用户，就能试登录、退出和改资料，完全不碰真实网站。")),
+      L("A small shell that runs login on its own: a simple page frame, the pretend sign-in and the fake data in data/mock/. No main needed. The pretend sign-in is also shared as _shared/mock/login/, so other repos' playgrounds can use it.", "让 login 自己就能跑起来的小外壳：一个简单的页面框、模拟登录，加上 data/mock/ 里的假数据，不需要主仓库。模拟登录也会以 _shared/mock/login/ 的形式共享，其他仓库的 playground 也能用。"),
+      L("Run it, pick fake user A, and try signing in, adding a child and signing out, without touching the real site.", "运行它，选假用户 A，就能试登录、添加孩子、退出，完全不碰真实网站。")),
     "02/tests/smoke/": E(
       L("Smoke tests for login.", "登录的冒烟测试。"),
       L("Signed-out visitors cannot open members-only pages; a regular user cannot open the admin pages; a parent sees only their own children.", "没登录的人进不了需要登录的页面；普通用户进不了管理后台；家长只能看到自己的孩子。")),

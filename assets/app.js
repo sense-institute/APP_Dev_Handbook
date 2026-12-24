@@ -630,7 +630,7 @@
     if (is("preview")) return "grid";
     if (n.includes("test") || n.includes("smoke")) return "check";
     if (n.endsWith(".yml") || is(".github", "workflows", "sync")) return "pipeline";
-    if (is("mock", "core-mock")) return "cards";
+    if (is("mock")) return "cards";
     if (is("migrations")) return "timeline";
     if (is("access.ts")) return "gateway";
     if (is("feature.config.ts")) return "form";
