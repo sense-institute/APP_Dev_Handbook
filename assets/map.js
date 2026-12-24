@@ -38,7 +38,7 @@
 
   /* extra blocks for individual items, keyed by group id + path inside the group */
   const EXTRA = {
-    "01/sitemap.ts": chap("2.3", [6, 7, 8]),
+    "01/pages/sitemap.ts": chap("2.3", [6, 7, 8]),
     "03/feature.config.ts": sec("feature", [5, 6]),
     "05/tables.md": sec("data", [8, 9, 10]),
     "05/mock/": sec("data", [11, 12]),
@@ -138,7 +138,7 @@
         L("01 siteframe_vis/: site map, page layouts and slots, frame parts, frame colors and type.", "01 siteframe_vis/：页面地图、页面布局和板块位置、外框零件、外框的配色和字体。"),
         L("Does not design feature screens: each feature developer designs inside their own slot.", "不设计功能内部的界面：功能开发在自己的板块里自行设计。"),
         L("Before renaming, moving or removing a slot, tell the feature developer who fills it.", "改名、移动或删除板块位置前，先通知填这个位置的功能开发。"),
-        L("Your sitemap.ts and layout/ decide what main generates in app/: which addresses exist and how each page is laid out.", "你的 sitemap.ts 和 layout/ 决定了主仓库在 app/ 里生成出来的样子：有哪些网址、每页怎么排版。"),
+        L("Your pages/sitemap.ts and pages/views/ decide what main generates in app/: which addresses exist and how each page is laid out.", "你的 pages/sitemap.ts 和 pages/views/ 决定了主仓库在 app/ 里生成出来的样子：有哪些网址、每页怎么排版。"),
       ] },
       { h: L("Can use, never change", "可以用，不能改") },
       { ul: [L("Everything in `_shared/`.", "`_shared/` 里的全部内容。")] },

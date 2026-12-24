@@ -33,12 +33,12 @@
     /* _shared/ in every sub-repo */
     "*:_shared/": E(
       L("The shared cupboard inside each sub-repo, filled by main: project intro, rules, the page templates, notes and fake data for the preloaded data. Use it; never change it.", "每个子仓库里的“公共资料柜”，由主仓库自动放进来：项目说明、规则、页面样板、预装数据说明和假数据等。只能看和用，不能改。"),
-      L("A developer who wants to know “which slots does the home page have?” opens _shared/html-layout/home.html. To test with fake users, they use the data in _shared/core-mock/.", "想知道“首页有哪几个空位”，打开 _shared/html-layout/home.html 就行；要用假用户测试，直接用 _shared/core-mock/ 里的数据。")),
+      L("A developer who wants to know “which slots does the home page have?” opens _shared/preview/home.html. To test with fake users, they use the data in _shared/core-mock/.", "想知道“首页有哪几个空位”，打开 _shared/preview/home.html 就行；要用假用户测试，直接用 _shared/core-mock/ 里的数据。")),
 
     /* names that mean the same everywhere */
     "*:siteframe_vis_AI_README.md": E(
       L("Notes for AI that only apply to this repo. Everything general is in _shared/AI_README.md and _shared/RULES.md.", "只写这个仓库特有的 AI 注意事项；通用的内容在 _shared/AI_README.md 和 _shared/RULES.md 里。"),
-      L("If you change layout/, update the samples in html-layout/ too; before renaming or removing a part of a page, remind the user to raise it at the team meeting.", "改了 layout/，同步改 html-layout/ 里的样板；页面里的某一块要改名或删除，先提醒用户在组会上说明。")),
+      L("If you change pages/views/, update the previews in design/preview/ too; before renaming or removing a part of a page, remind the user to raise it at the team meeting.", "改了 pages/views/，同步改 design/preview/ 里的预览图；页面里的某一块要改名或删除，先提醒用户在组会上说明。")),
     "*:login_AI_README.md": E(
       L("Notes for AI that only apply to this repo. Everything general is in _shared/AI_README.md and _shared/RULES.md.", "只写这个仓库特有的 AI 注意事项；通用的内容在 _shared/AI_README.md 和 _shared/RULES.md 里。"),
       L("Never store plain passwords; any change to who may open what needs a smoke test; user tables only gain columns.", "不保存明文密码；改了权限一定要加冒烟测试；用户表只加列，不删不改名。")),
@@ -92,25 +92,42 @@
     "01/README.md": E(
       L("What this repo holds: what the site frame looks like, which pages exist, what each slot is called.", "这个仓库的说明：网站外框长什么样、有哪些页面、每个空位叫什么。"),
       L("Read it to find out “on which page, and in which spot, will my feature appear?”", "想知道“一个功能会出现在哪一页、哪个位置”，看这里。")),
-    "01/sitemap.ts": E(
-      L("Which pages the site has, how many parts each page has, and which feature goes in each part. Main uses it to build app/.", "网站有哪些页面，每个页面分成几块，每块放哪个功能。主仓库根据它生成 app/。"),
-      L("The home page / has two parts: feature A's list on the left, feature B's map on the right.", "首页 / 分两块：左边放功能 A 的列表，右边放功能 B 的地图。")),
-    "01/tokens/": E(
-      L("The basic style values of the site frame, all in one place: colors, type, spacing. Change one value and the whole frame follows.", "网站外框的基础样式值，集中放在一起：颜色、字体、间距。改一处，整个外框都跟着变。"),
-      L("Changing the main color from green to blue is one line in colors.ts; the navigation bar and footer both change.", "把主色从绿色改成蓝色，只改 colors.ts 一行，导航栏和页脚就都变了。")),
-    "01/tokens/colors.ts": E(L("Every color the frame uses.", "外框用到的所有颜色。"), L("Main green #2E7D32, background white #FFFFFF, error red #D32F2F.", "主色 #2E7D32、背景色 #FFFFFF、错误提示红色 #D32F2F。")),
-    "01/tokens/typography.ts": E(L("The fonts and text sizes of the frame.", "外框用到的字体和字号。"), L("Headings 24 px bold, body text 16 px regular.", "标题用 24 号粗体，正文用 16 号常规体。")),
-    "01/tokens/spacing.ts": E(L("Gaps between things, and how round the corners are.", "元素之间的距离和圆角的大小。"), L("16 px between cards; buttons with 8 px rounded corners.", "卡片之间隔 16 像素，按钮圆角 8 像素。")),
-    "01/components/": E(L("Small parts that the frame itself uses.", "外框自己用的小零件。"), L("The menu in the top bar, the “are you sure you want to sign out?” box, the “saved” message.", "顶部导航里的菜单、“确定退出登录吗？”的确认框、“已保存”提示条。")),
-    "01/layout/": E(
-      L("The real code of the frame and the page layouts: the shell around every page (navigation bar, footer, side bar) and each page's slots, built to match the html-layout/ templates.", "外框和页面布局的正式代码：每个页面都套着的“外壳”（导航栏、页脚、侧边栏），以及每页的空位，照着 html-layout/ 的样板写。"),
-      L("Whichever page you open, the app's logo and menu are at the top and the contact details at the bottom. Those live here.", "不管打开哪一页，最上面都有项目的 Logo 和菜单，最下面都有联系方式——这些都在这里。")),
-    "01/html-layout/": E(
-      L("Page templates as plain HTML files, one per page. Made with Claude, so everyone can see roughly what the finished site will look like before building their part. They are sent to every repo's _shared/html-layout/.", "每个页面一个 HTML 样板文件。用 Claude 做出来，让大家在动手之前就能看到网站最后大概的样子。它会推送到所有子仓库的 _shared/html-layout/。"),
-      L("home.html shows the home page: a banner at the top, and below it a grey box labelled “home.left · feature A” beside one labelled “home.right · feature B”. Whoever builds feature A opens it and sees exactly how much room it gets.", "home.html 是首页的样板：上面一条横幅，下面左边一个灰框写着“home.left · 功能 A”，右边一个写着“home.right · 功能 B”。做功能 A 的人打开它，就知道自己的功能占多大地方、旁边是什么。")),
-    "01/assets/": E(L("Pictures and other files the frame uses.", "外框用到的图片类素材。"), L("The logo, the small icon in the browser tab, the drawing shown when a list is empty.", "Logo 图片、浏览器标签上的小图标、列表为空时显示的插画。")),
-
-    /* 02 login */
+    "01/pages/": E(
+      L("The core of this repo: which pages the site has (sitemap.ts) and the skeleton of each page (views/). The two always match.", "这个仓库的核心：网站有哪些页面（sitemap.ts），以及每页的骨架（views/）。两者一一对应。"),
+      L("sitemap.ts lists the home page with two parts; views/home.tsx draws a page with those two empty parts.", "sitemap.ts 里写了首页分两块；views/home.tsx 就画出一个留着这两个空位的页面。")),
+    "01/pages/sitemap.ts": E(
+      L("Which parts each page has and which feature goes in each part. Main reads it to build the site: without it, nothing can be put together.", "每页分几块、每块放哪个功能。主仓库照着它拼出网站：没有它，网站就拼不起来。"),
+      L("The home page / has two parts: feature A on the left, feature B on the right.", "首页 / 分两块：左边放功能 A，右边放功能 B。")),
+    "01/pages/views/": E(
+      L("The skeleton of each page as code: navigation bar, footer, and empty parts named in sitemap.ts.", "每个页面骨架的代码：导航栏、页脚，以及 sitemap.ts 里写的那几个空位。"),
+      L("home.tsx: navigation bar on top, two empty parts called left and right, footer at the bottom.", "home.tsx：上面导航栏，中间两个空位 left 和 right，下面页脚。")),
+    "01/design/": E(
+      L("How the frame looks: colors, type, small parts and previews.", "外框的样子：颜色、字体、小零件和预览图。"),
+      L("Change the main color here and the whole frame changes.", "在这里改主色，整个外框都跟着变。")),
+    "01/design/styles/": E(
+      L("Colors, type and spacing of the frame, kept in one place. Features keep their own.", "外框的颜色、字体、间距，集中放在一起。各功能有自己的样式，不受它限制。"),
+      L("Change the main color from green to blue in one line; the navigation bar and footer both change.", "把主色从绿色改成蓝色，只改一行，导航栏和页脚都会变。")),
+    "01/design/styles/colors.ts": E(
+      L("Every color the frame uses.", "外框用到的所有颜色。"),
+      L("Main green #2E7D32, white background, error red #D32F2F.", "主色 #2E7D32、背景白色、错误提示红色 #D32F2F。")),
+    "01/design/styles/typography.ts": E(
+      L("Fonts and text sizes of the frame.", "外框用到的字体和字号。"),
+      L("Headings 24 px bold, body text 16 px.", "标题 24 号粗体，正文 16 号。")),
+    "01/design/styles/spacing.ts": E(
+      L("Gaps between things and how round the corners are.", "元素之间的距离和圆角大小。"),
+      L("16 px between cards, 8 px rounded corners on buttons.", "卡片之间隔 16 像素，按钮圆角 8 像素。")),
+    "01/design/ui/": E(
+      L("Small parts the frame itself uses.", "外框自己用的小零件。"),
+      L("The menu in the top bar, the “Sign out?” confirm box.", "顶部导航里的菜单、“确定退出吗？”的确认框。")),
+    "01/design/preview/": E(
+      L("One HTML preview per page, made with Claude, so everyone sees roughly what the site will look like before building. Sent to every other repo's _shared/preview/.", "每个页面一张 HTML 预览图，用 Claude 做出来，让大家动手前就看到网站大概的样子。会发到其他每个仓库的 _shared/preview/。"),
+      L("home.html: a grey box “left · feature A” beside one “right · feature B”. Whoever builds feature A sees how much room it gets.", "home.html：左边灰框写着“left · 功能 A”，右边写着“right · 功能 B”。做功能 A 的人一看就知道自己占多大地方。")),
+    "01/assets/": E(
+      L("Logo, icons and pictures. Sent to every other repo's _shared/assets/.", "Logo、图标和图片。会发到其他每个仓库的 _shared/assets/。"),
+      L("The logo, the small icon in the browser tab.", "Logo、浏览器标签上的小图标。")),
+    "01/tests/smoke/": E(
+      L("Smoke tests for the frame.", "外框的冒烟测试。"),
+      L("Every page opens; every page in sitemap.ts has a skeleton in views/; every empty part has a feature named.", "每个页面都能打开；sitemap.ts 里的每个页面在 views/ 里都有骨架；每个空位都写了放什么功能。")),
     "02/README.md": E(
       L("The login description: which ways to sign in, which roles exist, what each role may do.", "登录模块的说明：支持哪些登录方式、有哪些角色、每个角色能做什么。"),
       L("Sign in with email or Google; roles are user, editor and admin; only admins reach the admin pages.", "支持邮箱和 Google 登录；角色有普通用户、编辑、管理员；只有管理员能进后台。")),
@@ -228,7 +245,7 @@
       L("Brings every sub-repo's newest content into main.", "把各子仓库的最新内容拉进主仓库。"),
       L("A change is merged in <app>-login; pull.ts copies the new login/ into main.", "<app>-login 合并了改动，pull.ts 把新的 login/ 复制进主仓库。")),
     "07/sync/generate.ts": E(
-      L("Builds app/ from the page map (sitemap.ts) and every feature's basic facts (feature.config.ts).", "根据页面地图（sitemap.ts）和各功能的基本信息（feature.config.ts），自动生成 app/。"),
+      L("Builds app/ from the page map (pages/sitemap.ts) and every feature's basic facts (feature.config.ts).", "根据页面地图（pages/sitemap.ts）和各功能的基本信息（feature.config.ts），自动生成 app/。"),
       L("A new feature writes its feature.config.ts; generate.ts adds its page to app/.", "新功能写好 feature.config.ts 后，generate.ts 就会在 app/ 里生成它的页面。")),
     "07/sync/push-shared.ts": E(
       L("Puts together each sub-repo's _shared/ folder and sends it out.", "整理好每个子仓库的 _shared/ 文件夹，发给它们。"),
@@ -247,7 +264,7 @@
     "07/.github/workflows/sync.yml": E(
       L("As soon as a sub-repo merges a change, pulls it into main and updates staging.", "子仓库一合并改动，就自动拉进主仓库，并更新测试站。"),
       L("A change in <app>-login is merged at 10:00; by 10:05 staging has it.", "<app>-login 10:00 合并了改动，10:05 测试站就更新了。")),
-    "07/.github/workflows/push-shared.yml": E(L("When shared content changes, send it to every sub-repo's _shared/.", "共享内容一变，就自动推到所有子仓库的 _shared/。"), L("home.html is updated in <app>-siteframe_vis; every repo's _shared/html-layout/home.html updates by itself.", "<app>-siteframe_vis 更新了 home.html，所有仓库的 _shared/html-layout/home.html 自动更新。")),
+    "07/.github/workflows/push-shared.yml": E(L("When shared content changes, send it to every sub-repo's _shared/.", "共享内容一变，就自动推到所有子仓库的 _shared/。"), L("home.html is updated in <app>-siteframe_vis; every repo's _shared/preview/home.html updates by itself.", "<app>-siteframe_vis 更新了 home.html，所有仓库的 _shared/preview/home.html 自动更新。")),
     "07/.github/workflows/check.yml": E(L("Automatic checks: does the code build, do the smoke tests pass?", "自动检查：代码能不能打包成功、冒烟测试能不能通过。"), L("Someone deletes a file by mistake and the build breaks; this turns red.", "有人不小心删了一个文件导致报错，这里就会变红。")),
     "07/.github/workflows/notify.yml": E(L("When a check fails, opens an Issue (a to-do note) in the sub-repo at fault, so the right person hears about it.", "检查失败时，自动在出问题的子仓库开一个 Issue（问题单），通知对应的人。"), L("Feature A's test fails → an Issue “smoke test failed” appears in feature A's repo.", "功能 A 的测试没通过 → 功能 A 的仓库里自动出现一条“测试失败”的 Issue。")),
     "07/.github/workflows/deploy-staging.yml": E(L("Deploys the staging site automatically.", "自动部署测试站。"), L("A few minutes after main updates, staging runs the newest version and developers can check it there.", "主仓库一更新，几分钟后测试站就是最新版本，开发者可以上去检查。")),

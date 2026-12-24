@@ -33,18 +33,22 @@
   ];
 
   const visBody = () => [
-    { n: "README.md", d: L("Guide to the site frame: its pages, slots, navigation, and the colors and type of the frame.", "全站外框说明：页面、板块位置、导航，以及外框本身的配色和字体。") },
-    { n: "sitemap.ts", d: L("Site map: every page, the slots on each page, and which feature fills each slot.", "页面地图：有哪些页面，每页有哪些板块位置（slot），每个位置放哪个功能。") },
-    { n: "tokens/", d: L("Colors, type and spacing of the site frame. Features keep their own.", "全站外框的配色、字体和间距。各功能的视觉由功能开发团队自己定。"), c: [
-      { n: "colors.ts", d: L("Primary, secondary, background and text colors, plus success, warning and error.", "主色、辅助色、背景色、文字色，以及成功、警告、错误色。") },
-      { n: "typography.ts", d: L("Font, size and weight for titles, body text and captions.", "标题、正文、说明文字各用什么字体、多大、多粗。") },
-      { n: "spacing.ts", d: L("Standard spacing, corner radius and shadow values.", "间距、圆角、阴影的标准值。") },
+    { n: "README.md", d: L("What this repo does: the pages of the site and how each page is split.", "这个仓库的说明：网站有哪些页面、每页怎么分块。") },
+    { n: "pages/", d: L("The core: which pages the site has and the skeleton of each page.", "核心：网站有哪些页面，每页的骨架。"), c: [
+      { n: "sitemap.ts", d: L("Which parts each page has and which feature goes in each part. Main reads it.", "每页分几块、每块放哪个功能。主仓库会读它。") },
+      { n: "views/", d: L("The skeleton of each page: navigation bar, footer and empty parts.", "每个页面的骨架：导航栏、页脚、空位。") },
     ] },
-    { n: "components/", d: L("UI parts of the site frame: menus, buttons, dialogs and toasts used by the frame itself.", "全站外框用到的零件：菜单、按钮、弹窗、提示条。") },
-    { n: "layout/", d: L("The site frame and page layouts as real code: navigation bar, footer, sidebar, and each page's layout with its slots, built to match html-layout/.", "全站外框和各页面布局的正式代码：导航栏、页脚、侧边栏，以及每个页面带空位的布局，照着 html-layout/ 的样板来写。") },
-    { n: "html-layout/", d: L("One HTML file per page, made with Claude: what the page will look like and where each slot is. Shared with every team as a template.", "每个页面一个 HTML 文件，由网页开发让 Claude 做：页面大概长什么样、每个空位在哪里。作为样板分享给所有团队。") },
-    { n: "assets/", d: L("Logo, icons, illustrations and font files.", "Logo、图标、插画、字体文件。") },
-    { n: "tests/smoke/", d: L("Smoke tests: the site frame and every page layout render.", "冒烟测试：外框和每个页面布局都能正常显示。") },
+    { n: "design/", d: L("How the frame looks.", "外框的样子。"), c: [
+      { n: "styles/", d: L("Colors, type and spacing of the frame.", "外框的颜色、字体、间距。"), c: [
+        { n: "colors.ts", d: L("Colors.", "颜色。") },
+        { n: "typography.ts", d: L("Fonts and text sizes.", "字体和字号。") },
+        { n: "spacing.ts", d: L("Spacing and rounded corners.", "间距和圆角。") },
+      ] },
+      { n: "ui/", d: L("Small parts of the frame: menus, confirm boxes.", "外框的小零件：菜单、确认框。") },
+      { n: "preview/", d: L("One HTML preview per page. Shared with every repo.", "每个页面一张 HTML 预览图，共享给所有仓库。") },
+    ] },
+    { n: "assets/", d: L("Logo, icons and pictures. Shared with every repo.", "Logo、图标和图片，共享给所有仓库。") },
+    { n: "tests/smoke/", d: L("Smoke tests: every page opens, and sitemap.ts matches views/.", "冒烟测试：每个页面都能打开，sitemap.ts 和 views/ 对得上。") },
   ];
 
   const loginBody = () => [
@@ -86,7 +90,7 @@
         { n: "<feature-c>/", src: "feature", d: L("Team C. Same structure as <feature-a>.", "C 团队，结构与 <feature-a> 完全相同。") },
       ] },
       { n: "app/", hub: "APP", g: "app", label: L("04 app/ · site index", "04 app/ · 网站目录"), src: "gen", d: L("The site's index: which URLs exist, and for each one which siteframe_vis layout, which feature screens and which roles. The real code stays in siteframe_vis/, login/ and each feature's folder. Generated, never edited by hand.", "网站的目录：有哪些网址，每个网址用 siteframe_vis 的哪个布局、放哪些功能的画面、哪些角色能进。真正的代码仍在 siteframe_vis/、login/ 和各功能文件夹里。自动生成，不手动修改。"), c: [
-        { n: "layout.tsx", src: "gen", d: L("The site frame, using siteframe_vis/layout/.", "全站外框，套用 siteframe_vis/layout/。") },
+        { n: "layout.tsx", src: "gen", d: L("The site frame, using siteframe_vis/pages/views/.", "全站外框，套用 siteframe_vis/pages/views/。") },
         { n: "<page>/page.tsx", src: "gen", d: L("One file per URL: a siteframe_vis page layout with each feature's views placed in its slot.", "一个网址一个文件：siteframe_vis 的页面布局，加上填入的各功能 design/views/。") },
         { n: "admin/", src: "gen", d: L("Admin console frame that gathers every feature's admin/ pages.", "管理后台外框，汇集各功能自带的 admin/ 页面。") },
         { n: "api/<feature>/", src: "gen", d: L("Entry to each feature's endpoints, with login's permission check in front.", "各功能接口的入口，前面加上 login 的权限检查。") },
@@ -132,13 +136,15 @@
      `how` is "copy" (copied as is) or a short note on what the script does. */
   const SHARED = { n: "_shared/", d: L("Pushed by main into every sub-repo. Read-only; overwritten on each sync.", "由主仓库推送到每个子仓库，只读，每次同步都会被覆盖。"), c: [
     { n: "README.md", from: ["README.md"], how: "copy",
-      d: L("The project's front page: what the app is, where the handbook is, how to start.", "项目首页说明：这个 App 是什么、手册在哪、怎么开始。") },
+      d: L("The project's front page: what the app is, the teams and features, the rules for taking part.", "项目首页说明：项目简介、团队与功能、参与规则。") },
     { n: "RULES.md", from: ["RULES.md"], how: "copy",
       d: L("The rules everyone follows.", "所有人都要遵守的规则。") },
     { n: "AI_README.md", from: ["AI_README.md"], how: "copy",
       d: L("The whole project explained for AI: repos, folders, data, rules.", "写给 AI 的项目全貌：仓库、文件夹、数据、规则。") },
-    { n: "html-layout/", from: ["siteframe_vis/html-layout/"], how: "copy",
-      d: L("The HTML template of every page: open one in a browser to see roughly how the finished page will look and which slot is yours.", "每个页面的 HTML 样板：用浏览器打开，就能看到页面最后大概的样子，以及哪个空位是你的。") },
+    { n: "preview/", from: ["siteframe_vis/design/preview/"], how: "copy", notFor: ["vis"],
+      d: L("One HTML preview per page, from <app>-siteframe_vis: see where your feature goes before you build it.", "每个页面的 HTML 预览图，来自 <app>-siteframe_vis：动手前先看自己的功能放在哪。") },
+    { n: "assets/", from: ["siteframe_vis/assets/"], how: "copy", notFor: ["vis"],
+      d: L("Logo, icons and pictures from <app>-siteframe_vis. Use them as they are; copy them if you need to change them.", "来自 <app>-siteframe_vis 的 Logo、图标和图片。原样使用；要修改就复制一份到自己仓库。") },
     { n: "data.md", from: ["docs/data.md"], how: "copy",
       d: L("The list of every table in the project: which repo it is in, what it holds, whether it is shared, its endpoints and who may use them.", "全项目所有数据表的目录：在哪个仓库、存的是什么、是否已共享、对应的接口和谁能用。") },
     { n: "data-core.md", from: ["data/tables.md", "login/data/tables.md"], how: L("script: the two merged into one page", "脚本：两份合并成一页"),
