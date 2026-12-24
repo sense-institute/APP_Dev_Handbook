@@ -15,8 +15,8 @@
       L("The rules everyone follows, in twelve short lines. A copy lands in every sub-repo's _shared/.", "所有人都要遵守的 12 条规则，每条一句话。会复制到每个子仓库的 _shared/ 里。"),
       L("For example: “never change another repo's code or tables”; “you may use datasets and code in _shared/, but copy code into your own repo instead of importing it, because its owner may change it at any time”.", "比如“禁止跨仓库修改别人的代码和数据表”“可以用 _shared/ 里别人的数据集和代码，但代码建议复制一份，不要直接引用，因为别人随时可能修改”。")),
     "*:data.md": E(
-      L("The list of every table and its endpoints, copied from main's docs/data.md. Look here before asking for data: it may already be shared.", "全项目所有数据表和对应接口的目录，从主仓库的 docs/data.md 原样复制过来。需要数据时先查这里：也许已经共享了。"),
-      L("Feature B needs product info; data.md shows products is in <app>-data and shared, so it reads _shared/core-mock/products.json.", "功能 B 需要产品信息，查 data.md 发现 products 在 <app>-data 里、已共享，直接用 _shared/core-mock/products.json 就行。")),
+      L("Every table in the project and every column of each table, made from each repo's schema.ts. Before building, look here to see which data exists and what each column holds.", "全项目所有数据表和每张表的列，由各仓库的 schema.ts 自动生成。开发前先看这里：有哪些数据、每一列存什么。"),
+      L("Feature B needs a child's age: data.md shows family_members in login has age_group (e.g. 3–5) and can be read with GET /api/children.", "功能 B 需要孩子的年龄：查 data.md 发现 login 的 family_members 表有 age_group（年龄段，比如 3–5），用 GET /api/children 就能取。")),
     "*:AI_README.md": E(
       L("The project explained for AI: how it is made, how changes go live, what AI may and may not do, how data is split. Every AI reads it before working.", "写给 AI 的项目说明：项目怎么组成、改动怎么上线、AI 能做什么和不能做什么、数据怎么分。每个 AI 干活前先读它。"),
       L("An AI working in <app>-login reads _shared/AI_README.md and knows: change only this repo; if another repo needs a change, remind the user to raise it at the team meeting.", "在 <app>-login 里干活的 AI 读了 _shared/AI_README.md 就知道：只改这个仓库；别的仓库需要改，就提醒用户在组会上向团队成员汇报。")),
@@ -24,8 +24,8 @@
       L("More detailed technical notes, kept together in one folder.", "更详细的技术文档，放在一个文件夹里。"),
       L("To find “which tables does the project have?” or “how do we deploy?”, look here.", "想查“项目里一共有哪些数据表”或“服务器怎么部署”，就来这里找。")),
     "00/docs/data.md": E(
-      L("A list of every table in the project and its endpoints, made by a script. Nobody writes it by hand.", "全项目所有数据表和对应接口的目录，由脚本自动生成，不用手写。"),
-      L("One line per table, with a column saying whether it holds personal information: users and family_members are marked “yes”.", "每张表一行，其中“含个人信息”一列标出要小心的表：users 和 family_members 都是“是”。")),
+      L("Every table in the project and every column of each table, with its endpoints. Made by a script from each repo's schema.ts; nobody writes it by hand. Sent to every repo as _shared/data.md.", "全项目所有数据表、每张表的列和对应接口，由脚本根据各仓库的 schema.ts 自动生成，不用手写。会发到每个仓库的 _shared/data.md。"),
+      L("Part one lists every table (with a “personal info” column); part two lists each table's columns, for example family_members: parent_id, nickname, gender, age_group.", "第一部分列出所有表（其中“含个人信息”一列标出要小心的表）；第二部分列出每张表的列，比如 family_members：parent_id、nickname、gender、age_group。")),
     "00/docs/ops.md": E(
       L("Notes on running the server: where it is, how to release, how to roll back, where backups are.", "运维笔记：服务器在哪、怎么上线、出问题怎么退回、备份放在哪。"),
       L("“Server at x.x.x.x; roll back with …; database backed up every night at 2 a.m., last 3 days kept.”", "比如“服务器地址 x.x.x.x；回滚命令是 ……；数据库每晚 2 点备份，保留最近 3 天”。")),
