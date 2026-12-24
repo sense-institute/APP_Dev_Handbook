@@ -159,7 +159,7 @@
     { n: "sitemap.ts", from: ["siteframe_vis/pages/sitemap.ts"], how: "copy",
       d: L("The site plan from <app>-siteframe_vis: which pages exist and which small app goes in each part. Look here to see where your pages go.", "来自 <app>-siteframe_vis 的全站安排：有哪些页面、每块放哪个小 App。想知道自己的页面放在哪，看这里。") },
     { n: "preview/", from: ["siteframe_vis/design/preview/"], how: "copy",
-      d: L("One HTML preview per page, from <app>-siteframe_vis: see where your feature goes before you build it.", "每个页面的 HTML 预览图，来自 <app>-siteframe_vis：动手前先看自己的功能放在哪。") },
+      d: L("Previews of every page from <app>-siteframe_vis. Want to know what your pages will look like inside the site? Look here.", "来自 <app>-siteframe_vis 的每个页面的预览图。想知道你的界面放进网站后长什么样，看这里。") },
     { n: "assets/", d: L("Pictures and icons from every sub-repo, one folder per repo, including this repo's own copy. Use them as they are; to change your own, edit assets/ in your repo.", "所有子仓库的图片和图标，每个仓库一个文件夹，也包括本仓库自己的那一份。原样使用；要改自己的，去改本仓库的 assets/。"), c: [
       { n: "siteframe_vis/", from: ["siteframe_vis/assets/"], how: "copy", d: L("Logo, icons and pictures of the site frame.", "外框的 Logo、图标和图片。") },
       { n: "login/", from: ["login/assets/"], how: "copy", d: L("Pictures and icons of the sign-in pages.", "登录页面的图片和图标。") },
