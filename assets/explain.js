@@ -48,6 +48,9 @@
     "*:feature-<name>_AI_README.md": E(
       L("Notes for AI that only apply to this repo. Everything general is in _shared/AI_README.md and _shared/RULES.md.", "只写这个仓库特有的 AI 注意事项；通用的内容在 _shared/AI_README.md 和 _shared/RULES.md 里。"),
       L("Table names start with the feature name; the feature goes only in the part of the page the page map gives it; copy code from _shared/ instead of importing it.", "表名以功能名开头；只放进页面地图给的那一块；用 _shared/ 里的代码要复制一份，不要直接引用。")),
+    "*:assets/": E(
+      L("Pictures and icons this repo uses. Main sends them to every other repo's _shared/assets/<this repo>/.", "这个仓库用到的图片和图标。主仓库会把它们发到其他每个仓库的 _shared/assets/<本仓库名>/。"),
+      L("Feature B wants to show feature A's icon: it finds it in _shared/assets/<feature-a>/ and uses it as it is.", "功能 B 想显示功能 A 的图标，在 _shared/assets/<feature-a>/ 里找到，原样使用就行。")),
     "*:tables.md": E(
       L("Plain-words notes on each table: what it stores and what each column means. Written for people.", "数据表的文字说明：每张表存什么、每一列是什么意思。写给人看的。"),
       L("“users: one row per registered person. Columns: id, email, role, created_at (sign-up date).”", "“users 表：每个注册用户一行。列：id（编号）、email（邮箱）、role（角色）、created_at（注册时间）。”")),
@@ -123,7 +126,7 @@
       L("One HTML preview per page, made with Claude, so everyone sees roughly what the site will look like before building. Sent to every other repo's _shared/preview/.", "每个页面一张 HTML 预览图，用 Claude 做出来，让大家动手前就看到网站大概的样子。会发到其他每个仓库的 _shared/preview/。"),
       L("home.html: a grey box “left · feature A” beside one “right · feature B”. Whoever builds feature A sees how much room it gets.", "home.html：左边灰框写着“left · 功能 A”，右边写着“right · 功能 B”。做功能 A 的人一看就知道自己占多大地方。")),
     "01/assets/": E(
-      L("Logo, icons and pictures. Sent to every other repo's _shared/assets/.", "Logo、图标和图片。会发到其他每个仓库的 _shared/assets/。"),
+      L("Logo, icons and pictures. Sent to every other repo as _shared/assets/siteframe_vis/.", "Logo、图标和图片。会发到其他每个仓库的 _shared/assets/siteframe_vis/。"),
       L("The logo, the small icon in the browser tab.", "Logo、浏览器标签上的小图标。")),
     "01/tests/smoke/": E(
       L("Smoke tests for the frame.", "外框的冒烟测试。"),

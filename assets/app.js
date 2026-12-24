@@ -1770,7 +1770,7 @@
               ex: X[`${R.gid}/${path}`] || X[`${R.gid}:${name}`] || X[`*:${name}`] || { say: k.d }, info: M.EXTRA[R.gid + "/" + path] || [] };
           }
           addRow(prefix + (last ? "└── " : "├── "), esc(name), data, data.type === "dir" ? "dir" : "file");
-          const kids = isShared && ctx !== "shared" ? shared.filter((x) => !(x.notFor || []).includes(id)) : k.c;
+          const kids = (isShared && ctx !== "shared" ? shared : k.c || []).filter((x) => !(x.notFor || []).includes(id));
           if (kids && kids.length) walk(kids, prefix + (last ? "    " : "│   "), isShared && ctx !== "shared" ? "" : path, isShared ? "shared" : only ? "only" : ctx);
         });
       };

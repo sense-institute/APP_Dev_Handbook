@@ -29,6 +29,7 @@
     ] },
     { n: "admin/", d: L("This feature's own admin pages: review, statistics, reports. Main gathers them into the admin console.", "这个功能自己的管理页面：审核、统计、处理举报。主仓库把它们汇集成管理后台。") },
     { n: "data/", d: L("This feature's own tables, each name starting with the feature name, plus their fake data.", "这个功能自己的数据表（表名以功能名开头）和假数据。"), c: dataKids(true) },
+    { n: "assets/", d: L("Pictures and icons this feature uses. Shared as _shared/assets/<feature-a>/.", "这个功能用到的图片和图标，以 _shared/assets/<feature-a>/ 的形式共享。") },
     { n: "tests/smoke/", d: L("Smoke tests: the 2–3 things this feature must never break.", "冒烟测试：这个功能最不能坏的 2 到 3 件事。") },
   ];
 
@@ -47,7 +48,7 @@
       { n: "ui/", d: L("Small parts of the frame: menus, confirm boxes.", "外框的小零件：菜单、确认框。") },
       { n: "preview/", d: L("One HTML preview per page. Shared with every repo.", "每个页面一张 HTML 预览图，共享给所有仓库。") },
     ] },
-    { n: "assets/", d: L("Logo, icons and pictures. Shared with every repo.", "Logo、图标和图片，共享给所有仓库。") },
+    { n: "assets/", d: L("Logo, icons and pictures. Shared as _shared/assets/siteframe_vis/.", "Logo、图标和图片，以 _shared/assets/siteframe_vis/ 的形式共享。") },
     { n: "tests/smoke/", d: L("Smoke tests: every page opens, and sitemap.ts matches views/.", "冒烟测试：每个页面都能打开，sitemap.ts 和 views/ 对得上。") },
   ];
 
@@ -66,6 +67,7 @@
     ] },
     { n: "data/", d: L("User tables: users, roles, profiles, invite codes, access requests. They are core data, so every feature may read them.", "用户相关的表：用户、角色、个人资料、邀请码、访问申请。属于核心数据，所有功能都可以读。"), c: dataKids(false) },
     { n: "mock/", d: L("Mock sign-in and fake users, at least one per role. Pushed to every sub-repo.", "模拟登录和假用户，每种角色至少一个。推送给所有子仓库。") },
+    { n: "assets/", d: L("Pictures and icons of the sign-in pages. Shared as _shared/assets/login/.", "登录页面用到的图片和图标，以 _shared/assets/login/ 的形式共享。") },
     { n: "tests/smoke/", d: L("Signed-out visitors are blocked; each role reaches only its own pages.", "未登录访问会被拦截；每种角色只能进入自己有权限的页面。") },
   ];
 
@@ -143,8 +145,12 @@
       d: L("The whole project explained for AI: repos, folders, data, rules.", "写给 AI 的项目全貌：仓库、文件夹、数据、规则。") },
     { n: "preview/", from: ["siteframe_vis/design/preview/"], how: "copy", notFor: ["vis"],
       d: L("One HTML preview per page, from <app>-siteframe_vis: see where your feature goes before you build it.", "每个页面的 HTML 预览图，来自 <app>-siteframe_vis：动手前先看自己的功能放在哪。") },
-    { n: "assets/", from: ["siteframe_vis/assets/"], how: "copy", notFor: ["vis"],
-      d: L("Logo, icons and pictures from <app>-siteframe_vis. Use them as they are; copy them if you need to change them.", "来自 <app>-siteframe_vis 的 Logo、图标和图片。原样使用；要修改就复制一份到自己仓库。") },
+    { n: "assets/", d: L("Pictures and icons from every sub-repo, one folder per repo. Use them as they are; copy them if you need to change them.", "所有子仓库的图片和图标，每个仓库一个文件夹。原样使用；要修改就复制一份到自己仓库。"), c: [
+      { n: "siteframe_vis/", from: ["siteframe_vis/assets/"], how: "copy", notFor: ["vis"], d: L("Logo, icons and pictures of the site frame.", "外框的 Logo、图标和图片。") },
+      { n: "login/", from: ["login/assets/"], how: "copy", notFor: ["login"], d: L("Pictures and icons of the sign-in pages.", "登录页面的图片和图标。") },
+      { n: "data/", from: ["data/assets/"], how: "copy", notFor: ["data"], d: L("Pictures that go with the preloaded data, such as product photos.", "预装数据配套的图片，比如产品照片。") },
+      { n: "<feature-…>/", from: ["<feature-…>/assets/"], how: "copy", d: L("One folder per feature with its pictures and icons. A feature repo does not get its own folder back.", "每个功能一个文件夹，放它的图片和图标。功能仓库不会收到自己的那一份。") },
+    ] },
     { n: "data.md", from: ["docs/data.md"], how: "copy",
       d: L("The list of every table in the project: which repo it is in, what it holds, whether it is shared, its endpoints and who may use them.", "全项目所有数据表的目录：在哪个仓库、存的是什么、是否已共享、对应的接口和谁能用。") },
     { n: "data-core.md", from: ["data/tables.md", "login/data/tables.md"], how: L("script: the two merged into one page", "脚本：两份合并成一页"),
@@ -191,6 +197,7 @@
     { n: "access.ts", d: L("Read functions for the preloaded tables. Features read preloaded data only through here.", "预装数据表的读取函数。各功能只通过这里读取预装数据。") },
     { n: "mock/", d: L("Fake data, one JSON file per table. Shared as _shared/core-mock/.", "假数据，每张表一个 JSON 文件。以 _shared/core-mock/ 的形式共享。") },
     { n: "collect/", d: L("Scripts that collect data automatically from outside sources. Main runs them on the server on a schedule.", "自动采集数据的脚本，从外部来源抓取数据。由主仓库在服务器上定时运行。") },
+    { n: "assets/", d: L("Pictures that go with the preloaded data, such as product photos. Shared as _shared/assets/data/.", "预装数据配套的图片，比如产品照片，以 _shared/assets/data/ 的形式共享。") },
     { n: "tests/smoke/", d: L("Every table in schema.ts has notes in tables.md and fake data in mock/.", "schema.ts 里的每张表在 tables.md 里都有说明，在 mock/ 里都有假数据。") },
   ], {
     ai: "data",
