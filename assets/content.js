@@ -49,7 +49,7 @@
       { n: "preview/", d: L("One HTML preview per page. Shared with every repo.", "每个页面一张 HTML 预览图，共享给所有仓库。") },
     ] },
     { n: "assets/", d: L("Logo, icons and pictures. Shared as _shared/assets/siteframe_vis/.", "Logo、图标和图片，以 _shared/assets/siteframe_vis/ 的形式共享。") },
-    { n: "tests/smoke/", d: L("Smoke tests: every page opens, and sitemap.ts matches views/.", "冒烟测试：每个页面都能打开，sitemap.ts 和 views/ 对得上。") },
+    { n: "tests/smoke/", d: L("Smoke tests: every page opens; sitemap.ts, views/ and preview/ match.", "冒烟测试：每个页面都能打开；sitemap.ts、views/ 和 preview/ 三者对得上。") },
   ];
 
   const loginBody = () => [
@@ -156,10 +156,8 @@
       d: L("The rules everyone follows.", "所有人都要遵守的规则。") },
     { n: "AI_README.md", from: ["AI_README.md"], how: "copy",
       d: L("The whole project explained for AI: repos, folders, data, rules.", "写给 AI 的项目全貌：仓库、文件夹、数据、规则。") },
-    { n: "sitemap.ts", from: ["siteframe_vis/pages/sitemap.ts"], how: "copy",
-      d: L("The site plan from <app>-siteframe_vis: which pages exist and which small app goes in each part. Look here to see where your pages go.", "来自 <app>-siteframe_vis 的全站安排：有哪些页面、每块放哪个小 App。想知道自己的页面放在哪，看这里。") },
     { n: "preview/", from: ["siteframe_vis/design/preview/"], how: "copy",
-      d: L("Previews of every page from <app>-siteframe_vis. Want to know what your pages will look like inside the site? Look here.", "来自 <app>-siteframe_vis 的每个页面的预览图。想知道你的界面放进网站后长什么样，看这里。") },
+      d: L("Previews of every page from <app>-siteframe_vis; each empty part is labelled with the small app that goes there. Want to know where your pages go and what they will look like? Look here.", "来自 <app>-siteframe_vis 的每个页面的预览图，每个空位都标着放哪个小 App。想知道你的界面放在哪、长什么样，看这里。") },
     { n: "assets/", d: L("Pictures and icons from every sub-repo, one folder per repo, including this repo's own copy. Use them as they are; to change your own, edit assets/ in your repo.", "所有子仓库的图片和图标，每个仓库一个文件夹，也包括本仓库自己的那一份。原样使用；要改自己的，去改本仓库的 assets/。"), c: [
       { n: "siteframe_vis/", from: ["siteframe_vis/assets/"], how: "copy", d: L("Logo, icons and pictures of the site frame.", "外框的 Logo、图标和图片。") },
       { n: "login/", from: ["login/assets/"], how: "copy", d: L("Pictures and icons of the sign-in pages.", "登录页面的图片和图标。") },

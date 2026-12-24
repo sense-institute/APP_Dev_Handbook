@@ -12,7 +12,7 @@
       L("The front page of the project. Anyone new reads this first.", "项目的“首页说明”，第一次接触项目的人先读它。"),
       L("Three parts: what the app is, who it is for and who funds it, with the site, staging and handbook links; a table of teams, sub-repos and managers; the rules for taking part (PR → smoke tests → manager merges → check on staging → update the work log on the portal and the README → Friday release).", "三部分：项目简介（做什么、给谁用、经费来源，附主站、测试站和手册网址）；团队与功能表（团队、子仓库、负责什么、manager）；参与规则（提 PR → 通过冒烟测试 → manager 合并 → 测试站检查 → 在 portal 更新工作日志和 README → 周五上线）。")),
     "00/RULES.md": E(
-      L("The rules everyone follows, in ten short lines. A copy lands in every sub-repo's _shared/.", "所有人都要遵守的 10 条规则，每条一句话。会复制到每个子仓库的 _shared/ 里。"),
+      L("The rules everyone follows, in eleven short lines. A copy lands in every sub-repo's _shared/.", "所有人都要遵守的 11 条规则，每条一句话。会复制到每个子仓库的 _shared/ 里。"),
       L("For example: “never change another repo's code or tables”; “you may use datasets and code in _shared/, but copy code into your own repo instead of importing it, because its owner may change it at any time”.", "比如“禁止跨仓库修改别人的代码和数据表”“可以用 _shared/ 里别人的数据集和代码，但代码建议复制一份，不要直接引用，因为别人随时可能修改”。")),
     "*:data.md": E(
       L("The list of every table and its endpoints, copied from main's docs/data.md. Look here before asking for data: it may already be shared.", "全项目所有数据表和对应接口的目录，从主仓库的 docs/data.md 原样复制过来。需要数据时先查这里：也许已经共享了。"),
@@ -38,7 +38,7 @@
     /* names that mean the same everywhere */
     "*:siteframe_vis_AI_README.md": E(
       L("Notes for AI that only apply to this repo. Everything general is in _shared/AI_README.md and _shared/RULES.md.", "只写这个仓库特有的 AI 注意事项；通用的内容在 _shared/AI_README.md 和 _shared/RULES.md 里。"),
-      L("If you change pages/views/, update the previews in design/preview/ too; before renaming or removing a part of a page, remind the user to raise it at the team meeting.", "改了 pages/views/，同步改 design/preview/ 里的预览图；页面里的某一块要改名或删除，先提醒用户在组会上说明。")),
+      L("preview/ is the standard: build pages/views/ strictly from it, label every empty part in preview/ with the small app that goes there, and keep sitemap.ts the same; before renaming or removing a part of a page, remind the user to raise it at the team meeting.", "preview/ 是标准：pages/views/ 严格照着它写；preview/ 里每个空位都要标明放哪个小 App，并和 sitemap.ts 保持一致；页面里的某一块要改名或删除，先提醒用户在组会上说明。")),
     "*:login_AI_README.md": E(
       L("Notes for AI that only apply to this repo. Everything general is in _shared/AI_README.md and _shared/RULES.md.", "只写这个仓库特有的 AI 注意事项；通用的内容在 _shared/AI_README.md 和 _shared/RULES.md 里。"),
       L("Never store plain passwords; any change to who may open what needs a smoke test; user tables only gain columns.", "不保存明文密码；改了权限一定要加冒烟测试；用户表只加列，不删不改名。")),
@@ -99,10 +99,10 @@
       L("The core of this repo: which pages the site has (sitemap.ts) and the skeleton of each page (views/). The two always match.", "这个仓库的核心：网站有哪些页面（sitemap.ts），以及每页的骨架（views/）。两者一一对应。"),
       L("sitemap.ts lists the home page with two parts; views/home.tsx draws a page with those two empty parts.", "sitemap.ts 里写了首页分两块；views/home.tsx 就画出一个留着这两个空位的页面。")),
     "01/pages/sitemap.ts": E(
-      L("Which parts each page has and which feature goes in each part. Main reads it to build the site: without it, nothing can be put together. It is also sent to every repo as _shared/sitemap.ts, so everyone sees where they go.", "每页分几块、每块放哪个功能。主仓库照着它拼出网站：没有它，网站就拼不起来。它也会发到每个仓库的 _shared/sitemap.ts，大家都能看到自己放在哪。"),
+      L("Which parts each page has and which feature goes in each part. Main reads it to build the site: without it, nothing can be put together.", "每页分几块、每块放哪个功能。主仓库照着它拼出网站：没有它，网站就拼不起来。"),
       L("The home page / has two parts: feature A on the left, feature B on the right.", "首页 / 分两块：左边放功能 A，右边放功能 B。")),
     "01/pages/views/": E(
-      L("The skeleton of each page as code: navigation bar, footer, and empty parts named in sitemap.ts.", "每个页面骨架的代码：导航栏、页脚，以及 sitemap.ts 里写的那几个空位。"),
+      L("The skeleton of each page as code, built strictly from design/preview/: navigation bar, footer and the empty parts.", "每个页面骨架的代码，严格照着 design/preview/ 写：导航栏、页脚和空位。"),
       L("home.tsx: navigation bar on top, two empty parts called left and right, footer at the bottom.", "home.tsx：上面导航栏，中间两个空位 left 和 right，下面页脚。")),
     "01/design/": E(
       L("How the frame looks: colors, type, small parts and previews.", "外框的样子：颜色、字体、小零件和预览图。"),
@@ -123,14 +123,14 @@
       L("Small parts the frame itself uses.", "外框自己用的小零件。"),
       L("The menu in the top bar, the “Sign out?” confirm box.", "顶部导航里的菜单、“确定退出吗？”的确认框。")),
     "01/design/preview/": E(
-      L("One HTML preview per page, made with Claude, so everyone sees roughly what the site will look like before building. Sent to every repo's _shared/preview/.", "每个页面一张 HTML 预览图，用 Claude 做出来，让大家动手前就看到网站大概的样子。会发到每个仓库的 _shared/preview/。"),
+      L("The standard for how the site looks: one HTML page per page, each empty part labelled with the small app that goes there. pages/views/ is built strictly from it. Sent to every repo's _shared/preview/.", "网站长什么样的标准：每个页面一张 HTML 预览图，每个空位都标着放哪个小 App。pages/views/ 严格照着它写。会发到每个仓库的 _shared/preview/。"),
       L("home.html: a grey box “left · feature A” beside one “right · feature B”. Whoever builds feature A sees how much room it gets.", "home.html：左边灰框写着“left · 功能 A”，右边写着“right · 功能 B”。做功能 A 的人一看就知道自己占多大地方。")),
     "01/assets/": E(
       L("Logo, icons and pictures. Sent to every repo as _shared/assets/siteframe_vis/.", "Logo、图标和图片。会发到每个仓库的 _shared/assets/siteframe_vis/。"),
       L("The logo, the small icon in the browser tab.", "Logo、浏览器标签上的小图标。")),
     "01/tests/smoke/": E(
       L("Smoke tests for the frame.", "外框的冒烟测试。"),
-      L("Every page opens; every page in sitemap.ts has a skeleton in views/; every empty part has a feature named.", "每个页面都能打开；sitemap.ts 里的每个页面在 views/ 里都有骨架；每个空位都写了放什么功能。")),
+      L("Every page opens; sitemap.ts, views/ and preview/ list the same pages and the same empty parts.", "每个页面都能打开；sitemap.ts、views/ 和 preview/ 里的页面和空位完全对得上。")),
     "02/README.md": E(
       L("What this repo does: how people sign in, which roles exist, and what each role may do.", "这个仓库的说明：怎么登录、有哪些角色、每个角色能做什么。"),
       L("Sign in with email or Google; roles are user, editor and admin; only admins reach the admin pages.", "支持邮箱和 Google 登录；角色有普通用户、编辑、管理员；只有管理员能进后台。")),
@@ -138,7 +138,7 @@
       L("Which pages this small app has (config.ts) and each page's screen (views/).", "这个小 App 有哪些页面（config.ts），以及每页的画面（views/）。"),
       L("config.ts lists /login; views/login.tsx draws the sign-in page.", "config.ts 里写了 /login；views/login.tsx 画出登录页。")),
     "02/pages/config.ts": E(
-      L("This small app introducing itself to main: its pages, their addresses and who may see them. Where they go on the site is decided only by siteframe_vis's sitemap.ts.", "这个小 App 交给主仓库的自我介绍：有哪些页面、什么网址、谁能看。放在网站哪个位置，只由 siteframe_vis 的 sitemap.ts 决定。"),
+      L("This small app introducing itself to main: its pages, their addresses and who may see them. Where they go on the site is set by siteframe_vis; see _shared/preview/.", "这个小 App 交给主仓库的自我介绍：有哪些页面、什么网址、谁能看。放在网站哪个位置，由 siteframe_vis 决定，看 _shared/preview/。"),
       L("/login and /signup: everyone; /account: signed-in users only.", "/login 和 /signup：所有人能看；/account：登录后才能看。")),
     "02/pages/views/": E(
       L("The full screen of each page.", "每个页面的完整画面。"),
@@ -201,7 +201,7 @@
       L("The product description of this feature, in a fixed eight-part layout: what it does, for whom, which pages…", "这个功能的产品说明，按固定的 8 项写：做什么、给谁用、有哪些页面……"),
       L("feature-a/README.md: “Shows a searchable list of items. Users: everyone signed in. Pages: item list, item details…”", "feature-a/README.md：“显示一个可以搜索的条目列表。用户：所有登录用户。页面：条目列表、条目详情……”")),
     "03/feature.config.ts": E(
-      L("This feature's basic facts: its pages, their addresses and who may see them. Where it goes on the site is decided only by siteframe_vis's sitemap.ts.", "这个功能的基本信息：有哪些页面、什么网址、谁能看。放在网站哪个位置，只由 siteframe_vis 的 sitemap.ts 决定。"),
+      L("This feature's basic facts: its pages, their addresses and who may see them. Where it goes on the site is set by siteframe_vis; see _shared/preview/.", "这个功能的基本信息：有哪些页面、什么网址、谁能看。放在网站哪个位置，由 siteframe_vis 决定，看 _shared/preview/。"),
       L("Feature A: page /items; regular users and editors may see it.", "功能 A：页面 /items；普通用户和编辑都能看。")),
     "03/design/": E(L("How the feature looks, designed in this repo. Only display.", "功能的界面和视觉，在这个仓库里自己设计，只负责显示。"), L("The item cards, the filter bar, the item details page.", "条目卡片、筛选栏、条目详情页的样子。")),
     "03/design/ui/": E(L("The feature's own small parts.", "这个功能自己的小零件。"), L("One item card: picture, title, date, a small tag.", "一张条目卡片：图片、标题、日期、一个小标签。")),
