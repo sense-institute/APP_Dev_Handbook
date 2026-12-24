@@ -25,7 +25,7 @@
       L("To find “which tables does the project have?” or “how do we deploy?”, look here.", "想查“项目里一共有哪些数据表”或“服务器怎么部署”，就来这里找。")),
     "00/docs/data.md": E(
       L("A list of every table in the project and its endpoints, made by a script. Nobody writes it by hand.", "全项目所有数据表和对应接口的目录，由脚本自动生成，不用手写。"),
-      L("One line per table: its name, which repo it is in, what it holds, and whether it is shared.", "每张表一行：表名、在哪个仓库、存的是什么、是否已共享。")),
+      L("One line per table, with a column saying whether it holds personal information: users and family_members are marked “yes”.", "每张表一行，其中“含个人信息”一列标出要小心的表：users 和 family_members 都是“是”。")),
     "00/docs/ops.md": E(
       L("Notes on running the server: where it is, how to release, how to roll back, where backups are.", "运维笔记：服务器在哪、怎么上线、出问题怎么退回、备份放在哪。"),
       L("“Server at x.x.x.x; roll back with …; database backed up every night at 2 a.m., last 3 days kept.”", "比如“服务器地址 x.x.x.x；回滚命令是 ……；数据库每晚 2 点备份，保留最近 3 天”。")),
@@ -162,8 +162,20 @@
       L("General account logic: what an account holds, roles, ways to sign in, sign-up, passwords, and checking permission.", "账号的通用逻辑：账号有哪些信息、角色、登录方式、注册、密码、检查权限。"),
       L("Pressing “Sign in”: check the password, remember who signed in, note their role.", "点“登录”后：检查密码、记住登录的是谁、记下这个人的角色。")),
     "02/function/account.ts": E(
-      L("What an account holds. The password is always stored encrypted.", "账号有哪些信息。密码一律加密保存。"),
+      L("The parent's own account. The password is always stored encrypted.", "家长本人的账号。密码一律加密保存。"),
       L("user name, email, password (encrypted), avatar, created date.", "用户名、邮箱、密码（加密）、头像、注册时间。")),
+    "02/function/family.ts": E(
+      L("Family members under the parent's account, usually the children. Other features read them to tailor what they show.", "家长账号下的家庭成员，通常是孩子。其他功能会读这些信息，推送合适的内容。"),
+      L("A parent adds a child: nickname “Doudou”, girl, 3–5 years. The recommend feature then shows content for 3–5-year-olds.", "家长添加孩子：昵称“豆豆”，女孩，3–5 岁。推荐功能就会推送适合 3–5 岁孩子的内容。")),
+    "02/pages/family.tsx": E(
+      L("The “My children” page: add, edit or remove a child.", "“我的孩子”页面：添加、修改、删除孩子信息。"),
+      L("After signing up, parents are invited to add their children here; they can skip it.", "注册后会引导家长来这里添加孩子，也可以先跳过。")),
+    "02/data/tables.md": E(
+      L("Notes on each user table: what it holds and what each column means. Written for people.", "每张用户表的说明：存什么、每一列是什么意思。写给人看的。"),
+      L("“family_members: one row per child. Columns: parent_id (which parent), nickname, gender, age_group.”", "“family_members 表：每个孩子一行。列：parent_id（属于哪个家长）、nickname（昵称）、gender（性别）、age_group（年龄段）。”")),
+    "02/data/access.ts": E(
+      L("All reading and writing of user tables goes through this file. Other features read parents and children through it.", "读写用户表都通过这个文件。其他功能读取家长和孩子的信息，也通过它。"),
+      L("The recommend feature calls getChildren(parentId) and gets each child's age group and gender.", "推荐功能调用 getChildren(家长 id)，就拿到每个孩子的年龄段和性别。")),
     "02/function/roles.ts": E(
       L("The roles and what each may do. Main and every feature read it.", "有哪些角色，每个角色能做什么。主仓库和各功能都会读它。"),
       L("user: browse and submit; editor: also post items; admin: everything, including the admin pages.", "普通用户：浏览和提交；编辑：还能发布条目；管理员：全部，包括管理后台。")),
@@ -180,8 +192,8 @@
       L("The endpoints of this small app.", "这个小 App 的接口。"),
       L("POST /api/login, POST /api/logout, POST /api/signup, GET /api/me, PUT /api/me.", "POST /api/login 登录、POST /api/logout 退出、POST /api/signup 注册、GET /api/me 获取我的资料、PUT /api/me 修改资料。")),
     "02/data/": E(
-      L("Tables about users. Only this repo changes them; every feature may read them.", "用户相关的表。只能在这个仓库里改，所有功能都能读。"),
-      L("users, roles, profiles.", "用户表、角色表、个人资料表。")),
+      L("Tables about users: parents, their children and roles. Only this repo changes them; every feature may read them.", "用户相关的表：家长、孩子、角色。只能在这个仓库里改，所有功能都能读。"),
+      L("users (parents), family_members (children), roles.", "users（家长）、family_members（孩子）、roles（角色）。")),
     "02/mock/": E(
       L("Fake users, at least one per role, and pretend sign-in: during development nobody needs a real account. Shared with every repo.", "假用户（每种角色至少一个）和模拟登录：开发时不用真的注册登录。共享给所有仓库。"),
       L("users.json holds user A, editor B and admin C; pick one to sign in as.", "users.json 里有普通用户 A、编辑 B、管理员 C，选一个就能以他的身份登录。")),
@@ -319,8 +331,9 @@
     g02: E(
       L("Signing in, users and roles, and checking who may open what.", "登录、用户和角色，以及检查谁能打开哪些页面。"),
       L("User A signs in with Google and is a regular user: they can submit forms but cannot open the admin pages.", "用户 A 用 Google 登录，是普通用户：可以提交表单，但打不开管理后台。")),
-    g03: E(L("One feature: a small, standalone product with its own repo. Main copies each feature in as its own folder; features are never nested inside each other.", "一个功能：一个独立的小产品，有自己的仓库。主仓库把每个功能复制进来，各自一个文件夹，互不嵌套。"),
-      L("The app has feature-a/ (a list) and feature-b/ (a map). They sit side by side in main, each built in its own repo.", "项目有 feature-a/（列表）和 feature-b/（地图）两个功能，在主仓库里并排放着，各自在自己的仓库里做。")),
+    g03: E(
+      L("One feature: a small app with its own repo, side by side with the others in main.", "一个功能：一个独立的小 App，有自己的仓库，在主仓库里和其他功能并排放着。"),
+      L("A recommend feature (feature-recommend) reads each child's age group and gender through login's access.ts, and decides what to show the parent. It can read them but never change them.", "比如推荐功能 feature-recommend：通过 login 的 access.ts 读取孩子的年龄段和性别，决定给家长推送什么内容。它只能读，不能改。")),
     g04: E(
       L("The site's list of web addresses, written by a script: for each address, which frame, which features and who may open it. Never edited by hand.", "网站的网址清单，由脚本自动生成：每个网址用哪个外框、放哪些功能、谁能打开。不用手改。"),
       L("The home page address = the frame + feature A on the left + feature B on the right.", "首页这个网址 = 外框 + 左边功能 A + 右边功能 B。")),

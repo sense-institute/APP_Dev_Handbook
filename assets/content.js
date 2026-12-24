@@ -58,13 +58,15 @@
       { n: "signup.tsx", d: L("Sign-up page.", "注册页。") },
       { n: "forgot-password.tsx", d: L("Forgot-password page.", "忘记密码页。") },
       { n: "account.tsx", d: L("Account settings page.", "账号设置页。") },
+      { n: "family.tsx", d: L("“My children” page: add, edit or remove a child.", "“我的孩子”页面：添加、修改、删除孩子信息。") },
     ] },
     { n: "design/", d: L("How the sign-in pages look.", "登录页面的样子。"), c: [
       { n: "styles/", d: L("Colors and type of the sign-in pages.", "登录页面的颜色和字体。") },
       { n: "ui/", d: L("Small parts: input boxes, sign-in button, role tag.", "小零件：输入框、登录按钮、角色标签。") },
     ] },
     { n: "function/", d: L("General account logic.", "账号的通用逻辑。"), c: [
-      { n: "account.ts", d: L("What an account holds: user name, email, password (stored encrypted), avatar.", "账号有哪些信息：用户名、邮箱、密码（加密保存）、头像。") },
+      { n: "account.ts", d: L("The parent's own account: user name, email, password (stored encrypted), avatar.", "家长本人的账号：用户名、邮箱、密码（加密保存）、头像。") },
+      { n: "family.ts", d: L("Family members under the account: each child's nickname, gender and age group.", "账号下的家庭成员：每个孩子的昵称、性别、年龄段。") },
       { n: "roles.ts", d: L("The roles and what each may do.", "有哪些角色，每个角色能做什么。") },
       { n: "signin/", d: L("Ways to sign in: email and password (required), Google (optional).", "登录方式：邮箱 + 密码（必须）、Google（可选）。") },
       { n: "signup.ts", d: L("Creating a new account.", "注册新账号。") },
@@ -73,7 +75,7 @@
       { n: "guard.ts", d: L("Checks whether the user may open a page.", "检查有没有权限打开页面。") },
       { n: "api/", d: L("Sign in, sign out, sign up, get and edit my profile.", "登录、退出、注册、获取和修改“我的资料”。") },
     ] },
-    { n: "data/", d: L("Tables about users. Only this repo changes them; every feature may read them.", "用户相关的表。只能在这个仓库里改，所有功能都能读。"), c: [
+    { n: "data/", d: L("Tables about users: parents, their children, roles. Only this repo changes them; every feature may read them.", "用户相关的表：家长、孩子、角色。只能在这个仓库里改，所有功能都能读。"), c: [
       { n: "tables.md", d: L("Notes on each user table.", "每张用户表的说明。") },
       { n: "schema.ts", d: L("The user tables written as code.", "用户表的代码定义。") },
       { n: "migrations/", d: L("Record of columns added. Made by a tool.", "加列记录，由工具自动生成。") },
