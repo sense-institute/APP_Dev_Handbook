@@ -1815,6 +1815,7 @@
       const info = (data.info || []).filter(Boolean);
       if (info.length) {
         const more = el("details", { class: "mp-more" });
+        if (info.some((b) => b.open)) more.open = true;
         more.innerHTML = `<summary>${esc(t(U.more))}</summary>`;
         info.forEach((b) => more.appendChild(block(b)));
         explain.appendChild(more);

@@ -37,7 +37,28 @@
   const copyNote = (src) => ({ note: L(`Automatic copy of ${SRC[src].copy}. Change it there; main overwrites this copy on every sync.`, `从 ${SRC[src].copy} 自动复制过来。要改就去那个仓库改；主仓库每次同步都会覆盖这里。`) });
 
   /* extra blocks for individual items, keyed by group id + path inside the group */
+  /* how the data files relate; shown open under every data folder */
+  const DATA_FLOW = [
+    { open: true, h: L("How these files fit together", "这几个文件的关系") },
+    { ol: [
+      L("**schema.ts** (written by hand): which tables exist and what each column holds, with a comment on each column. It is the only source.", "**schema.ts**（人写）：有哪些表、每列存什么，每列旁边写一句注释。它是唯一的来源。"),
+      L("After schema.ts changes, a tool makes **tables.md** (notes for people) and one new work order in **migrations/** (for the database on the server).", "schema.ts 一改，工具自动生成 **tables.md**（给人看的说明）和 **migrations/** 里的一张新工单（给服务器数据库）。"),
+      L("**mock/** holds fake rows with the same columns as schema.ts.", "**mock/** 按 schema.ts 的列编假数据。"),
+      L("**access.ts** reads and writes those tables: from mock/ on a developer's computer, from the server after release.", "**access.ts** 读写这些表：开发人员电脑上读 mock/，上线后读服务器。"),
+      L("On release, main runs the new work orders, so the tables on the server match schema.ts.", "上线时，主仓库执行新工单，服务器上的表就和 schema.ts 一样了。"),
+    ] },
+    { table: { head: [L("File", "文件"), L("Who makes it", "谁来写"), L("Who uses it", "给谁用")], rows: [
+      ["schema.ts", L("a person", "人"), L("the program and people", "程序和人")],
+      ["tables.md", L("a script", "脚本自动生成"), L("people", "人")],
+      ["migrations/", L("a tool", "工具自动生成"), L("the database on the server", "服务器数据库")],
+      ["mock/", L("a person (or AI)", "人（或 AI）"), L("development and automatic checks", "开发和自动检查")],
+      ["access.ts", L("a person", "人"), L("all other code", "其他所有代码")],
+    ] } },
+  ];
   const EXTRA = {
+    "02/data/": DATA_FLOW,
+    "03/data/": DATA_FLOW,
+    "05/schema.ts": DATA_FLOW,
     "01/pages/sitemap.ts": chap("2.3", [6, 7, 8]),
     "05/tables.md": sec("data", [8, 9, 10]),
     "05/mock/": sec("data", [11, 12]),
