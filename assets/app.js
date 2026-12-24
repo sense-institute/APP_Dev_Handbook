@@ -1750,7 +1750,7 @@
     function buildRepo(id) {
       const R = M.REPOS[id], T = HB.TREES[R.tree];
       const shared = HB.TREES.SHARED.c;
-      addRow("", `<b>${esc(R.name)}/</b>`, { kind: "root", name: R.name + "/", path: R.name + "/", type: "root", owner: R.owner, ex: X["g" + R.gid], where: t(U.toMain).replace("{f}", R.mainFolder) }, "root");
+      addRow("", `<b>${esc(R.name)}/</b>`, { kind: "root", name: R.name + "/", path: R.name + "/", type: "root", owner: R.owner, ex: X["g" + R.gid] }, "root");
       const walk = (items, prefix, rel, ctx) => {
         items.forEach((k, i) => {
           const last = i === items.length - 1, name = t(k.n), path = rel + name;
@@ -1766,7 +1766,7 @@
             data = { kind: "item", name, path: R.name + "/" + path, type: "dir", owner: "pm", where: t(U.fromMain).replace("{f}", "<app>-main"), ex: X["*:_shared/"], info: M.sharedInfo(R.name) };
           } else {
             data = { kind: "item", name, path: R.name + "/" + path, type: typeOf(name, k.c && k.c.length), owner: R.owner,
-              where: only ? t(U.onlyHere) : t(U.toMain).replace("{f}", R.mainFolder + path),
+              where: "",
               ex: X[`${R.gid}/${path}`] || X[`${R.gid}:${name}`] || X[`*:${name}`] || { say: k.d }, info: M.EXTRA[R.gid + "/" + path] || [] };
           }
           addRow(prefix + (last ? "└── " : "├── "), esc(name), data, data.type === "dir" ? "dir" : "file");

@@ -39,7 +39,6 @@
   /* extra blocks for individual items, keyed by group id + path inside the group */
   const EXTRA = {
     "01/pages/sitemap.ts": chap("2.3", [6, 7, 8]),
-    "03/feature.config.ts": sec("feature", [5, 6]),
     "05/tables.md": sec("data", [8, 9, 10]),
     "05/mock/": sec("data", [11, 12]),
     "05/migrations/": sec("data", [15, 16, 17]),

@@ -99,8 +99,8 @@
       L("The core of this repo: which pages the site has (sitemap.ts) and the skeleton of each page (views/). The two always match.", "这个仓库的核心：网站有哪些页面（sitemap.ts），以及每页的骨架（views/）。两者一一对应。"),
       L("sitemap.ts lists the home page with two parts; views/home.tsx draws a page with those two empty parts.", "sitemap.ts 里写了首页分两块；views/home.tsx 就画出一个留着这两个空位的页面。")),
     "01/pages/sitemap.ts": E(
-      L("Which parts each page has and which feature goes in each part. Main reads it to build the site: without it, nothing can be put together.", "每页分几块、每块放哪个功能。主仓库照着它拼出网站：没有它，网站就拼不起来。"),
-      L("The home page / has two parts: feature A on the left, feature B on the right.", "首页 / 分两块：左边放功能 A，右边放功能 B。")),
+      L("Every page of the site: its address, who may see it, and which small app's page goes in each part. Main reads it to build the site; without it nothing can be put together. Kept the same as preview/.", "网站每个页面的网址、谁能看、每块放哪个小 App 的哪个页面。主仓库照着它拼出网站：没有它，网站就拼不起来。和 preview/ 保持一致。"),
+      L("/ : everyone; left: feature A's list, right: feature B's map. /account : signed-in users; the whole page: login's account page.", "/ 首页：所有人能看；左边放功能 A 的列表，右边放功能 B 的地图。/account：登录后才能看；整页放 login 的账号设置页。")),
     "01/pages/views/": E(
       L("The skeleton of each page as code, built strictly from design/preview/: navigation bar, footer and the empty parts.", "每个页面骨架的代码，严格照着 design/preview/ 写：导航栏、页脚和空位。"),
       L("home.tsx: navigation bar on top, two empty parts called left and right, footer at the bottom.", "home.tsx：上面导航栏，中间两个空位 left 和 right，下面页脚。")),
@@ -135,26 +135,29 @@
       L("What this repo does: how people sign in, which roles exist, and what each role may do.", "这个仓库的说明：怎么登录、有哪些角色、每个角色能做什么。"),
       L("Sign in with email or Google; roles are user, editor and admin; only admins reach the admin pages.", "支持邮箱和 Google 登录；角色有普通用户、编辑、管理员；只有管理员能进后台。")),
     "02/pages/": E(
-      L("Which pages this small app has (config.ts) and each page's screen (views/).", "这个小 App 有哪些页面（config.ts），以及每页的画面（views/）。"),
-      L("config.ts lists /login; views/login.tsx draws the sign-in page.", "config.ts 里写了 /login；views/login.tsx 画出登录页。")),
-    "02/pages/config.ts": E(
-      L("This small app introducing itself to main: its pages, their addresses and who may see them. Where they go on the site is set by siteframe_vis; see _shared/preview/.", "这个小 App 交给主仓库的自我介绍：有哪些页面、什么网址、谁能看。放在网站哪个位置，由 siteframe_vis 决定，看 _shared/preview/。"),
-      L("/login and /signup: everyone; /account: signed-in users only.", "/login 和 /signup：所有人能看；/account：登录后才能看。")),
-    "02/pages/views/": E(
-      L("The full screen of each page.", "每个页面的完整画面。"),
-      L("The sign-in page = email box + password box + “Sign in” button + “Forgot password?” link.", "登录页 = 邮箱输入框 + 密码输入框 + “登录”按钮 + “忘记密码？”链接。")),
+      L("Each page of this small app, one file per page, built strictly from the top-level preview in _shared/preview/. File names match the names used there.", "这个小 App 的每个页面，一个页面一个文件，严格照着 _shared/preview/ 里的预览图做出来。文件名和预览图里写的名字一致。"),
+      L("The preview shows “login · sign-in page”; login.tsx builds exactly that page.", "预览图里写着“login · 登录页”，login.tsx 就照着它把登录页做出来。")),
+    "02/pages/login.tsx": E(
+      L("The sign-in page.", "登录页。"),
+      L("Email box + password box + “Sign in” button + “Forgot password?” link, as in the preview.", "邮箱输入框 + 密码输入框 + “登录”按钮 + “忘记密码？”链接，和预览图一样。")),
+    "02/pages/signup.tsx": E(
+      L("The sign-up page.", "注册页。"),
+      L("Email, password, repeat password, “Create account” button.", "邮箱、密码、再次输入密码、“注册”按钮。")),
+    "02/pages/forgot-password.tsx": E(
+      L("The forgot-password page.", "忘记密码页。"),
+      L("Enter your email; a reset link is sent.", "输入邮箱，系统发一封重设密码的邮件。")),
+    "02/pages/account.tsx": E(
+      L("The account settings page.", "账号设置页。"),
+      L("Change user name, avatar and password.", "修改用户名、头像和密码。")),
     "02/design/": E(
-      L("How the sign-in pages look: colors, type, small parts and previews.", "登录页面的样子：颜色、字体、小零件和预览图。"),
-      L("The sign-in button and input boxes are designed here.", "登录按钮、输入框都在这里设计。")),
+      L("The pieces the pages are built from: colors, type and small parts. How the pages look is set by the top-level preview.", "页面用到的样式和零件：颜色、字体、小零件。页面长什么样，以顶层的预览图为准。"),
+      L("The sign-in button and input boxes are made here, matching the preview.", "登录按钮、输入框在这里做，样子和预览图一致。")),
     "02/design/styles/": E(
       L("Colors and type of the sign-in pages; they may differ from the frame.", "登录页面的颜色和字体，可以和外框不同。"),
       L("The sign-in page uses a calm blue as its main color.", "登录页用沉稳的蓝色做主色。")),
     "02/design/ui/": E(
       L("Small parts used on the sign-in pages.", "登录页面上的小零件。"),
       L("An email box, a “Sign in with Google” button, a role tag showing “Admin”.", "邮箱输入框、“用 Google 登录”按钮、显示“管理员”的角色标签。")),
-    "02/design/preview/": E(
-      L("One HTML preview per page, to see the pages before building them.", "每个页面一张 HTML 预览图，动手前先看到大概的样子。"),
-      L("login.html shows the sign-in page with its boxes and buttons.", "login.html 是登录页的预览：输入框和按钮的位置一目了然。")),
     "02/function/": E(
       L("General account logic: what an account holds, roles, ways to sign in, sign-up, passwords, and checking permission.", "账号的通用逻辑：账号有哪些信息、角色、登录方式、注册、密码、检查权限。"),
       L("Pressing “Sign in”: check the password, remember who signed in, note their role.", "点“登录”后：检查密码、记住登录的是谁、记下这个人的角色。")),
@@ -200,9 +203,6 @@
     "03/README.md": E(
       L("The product description of this feature, in a fixed eight-part layout: what it does, for whom, which pages…", "这个功能的产品说明，按固定的 8 项写：做什么、给谁用、有哪些页面……"),
       L("feature-a/README.md: “Shows a searchable list of items. Users: everyone signed in. Pages: item list, item details…”", "feature-a/README.md：“显示一个可以搜索的条目列表。用户：所有登录用户。页面：条目列表、条目详情……”")),
-    "03/feature.config.ts": E(
-      L("This feature's basic facts: its pages, their addresses and who may see them. Where it goes on the site is set by siteframe_vis; see _shared/preview/.", "这个功能的基本信息：有哪些页面、什么网址、谁能看。放在网站哪个位置，由 siteframe_vis 决定，看 _shared/preview/。"),
-      L("Feature A: page /items; regular users and editors may see it.", "功能 A：页面 /items；普通用户和编辑都能看。")),
     "03/design/": E(L("How the feature looks, designed in this repo. Only display.", "功能的界面和视觉，在这个仓库里自己设计，只负责显示。"), L("The item cards, the filter bar, the item details page.", "条目卡片、筛选栏、条目详情页的样子。")),
     "03/design/ui/": E(L("The feature's own small parts.", "这个功能自己的小零件。"), L("One item card: picture, title, date, a small tag.", "一张条目卡片：图片、标题、日期、一个小标签。")),
     "03/design/views/": E(L("The feature's whole screens, filling the slot siteframe_vis left for it.", "这个功能的完整画面，填进 siteframe_vis 留的空位。"), L("The item list page = filter bar + a column of item cards + page buttons.", "“条目列表”整页 = 筛选栏 + 一列条目卡片 + 翻页按钮。")),
@@ -285,8 +285,8 @@
       L("Brings every sub-repo's newest content into main.", "把各子仓库的最新内容拉进主仓库。"),
       L("A change is merged in <app>-login; pull.ts copies the new login/ into main.", "<app>-login 合并了改动，pull.ts 把新的 login/ 复制进主仓库。")),
     "07/sync/generate.ts": E(
-      L("Builds app/ from the page map (pages/sitemap.ts) and every feature's basic facts (feature.config.ts).", "根据页面地图（pages/sitemap.ts）和各功能的基本信息（feature.config.ts），自动生成 app/。"),
-      L("A new feature writes its feature.config.ts; generate.ts adds its page to app/.", "新功能写好 feature.config.ts 后，generate.ts 就会在 app/ 里生成它的页面。")),
+      L("Builds app/ from the page map (pages/sitemap.ts): for each address, which small app's page goes where, and who may see it.", "根据页面地图（pages/sitemap.ts）自动生成 app/：每个网址放哪个小 App 的哪个页面、谁能看。"),
+      L("siteframe_vis adds a page to sitemap.ts; generate.ts adds it to app/.", "siteframe_vis 在 sitemap.ts 里加了一个页面，generate.ts 就会在 app/ 里生成它。")),
     "07/sync/push-shared.ts": E(
       L("Puts together each sub-repo's _shared/ folder and sends it out.", "整理好每个子仓库的 _shared/ 文件夹，发给它们。"),
       L("RULES.md changes; push-shared.ts puts the new rules into every sub-repo's _shared/RULES.md.", "RULES.md 一改，push-shared.ts 就把新规则放进所有子仓库的 _shared/RULES.md。")),
@@ -314,10 +314,10 @@
     g00: E(L("The first files everyone reads: what the project is, its rules, and the detailed notes.", "所有人最先读的文件：项目是什么、规则是什么，以及更详细的技术文档。"),
       L("A new developer joins: they read README to see the big picture, then RULES to know what they may and may not do.", "新开发者加入：先读 README 了解全貌，再读 RULES 知道哪些能做、哪些不能做。")),
     g01: E(
-      L("The site frame: which pages exist, how each page is split into parts, and the navigation bar and footer. It is built in <app>-siteframe_vis; main gets a copy.", "网站的外框：有哪些页面、每页分成哪几块，以及导航栏和页脚。在 <app>-siteframe_vis 里做，主仓库拿到的是复制品。"),
+      L("The site frame: which pages exist, how each page is split into parts, and the navigation bar and footer.", "网站的外框：有哪些页面、每页分成哪几块，以及导航栏和页脚。"),
       L("The home page has two parts: feature A on the left, feature B on the right.", "首页分左右两块：左边放功能 A，右边放功能 B。")),
     g02: E(
-      L("Signing in, users and roles, and checking who may open what. It is built in <app>-login; main gets a copy.", "登录、用户和角色，以及检查谁能打开哪些页面。在 <app>-login 里做，主仓库拿到的是复制品。"),
+      L("Signing in, users and roles, and checking who may open what.", "登录、用户和角色，以及检查谁能打开哪些页面。"),
       L("User A signs in with Google and is a regular user: they can submit forms but cannot open the admin pages.", "用户 A 用 Google 登录，是普通用户：可以提交表单，但打不开管理后台。")),
     g03: E(L("One feature: a small, standalone product with its own repo. Main copies each feature in as its own folder; features are never nested inside each other.", "一个功能：一个独立的小产品，有自己的仓库。主仓库把每个功能复制进来，各自一个文件夹，互不嵌套。"),
       L("The app has feature-a/ (a list) and feature-b/ (a map). They sit side by side in main, each built in its own repo.", "项目有 feature-a/（列表）和 feature-b/（地图）两个功能，在主仓库里并排放着，各自在自己的仓库里做。")),
@@ -325,7 +325,7 @@
       L("The site's list of web addresses, written by a script: for each address, which frame, which features and who may open it. Never edited by hand.", "网站的网址清单，由脚本自动生成：每个网址用哪个外框、放哪些功能、谁能打开。不用手改。"),
       L("The home page address = the frame + feature A on the left + feature B on the right.", "首页这个网址 = 外框 + 左边功能 A + 右边功能 B。")),
     g05: E(
-      L("Preloaded data, such as product info, and data collected automatically. Every feature may read it, none may change it. It is kept in <app>-data; main gets a copy.", "预装数据（比如产品信息）和自动采集来的数据：所有功能都能读，都不能改。在 <app>-data 里维护，主仓库拿到的是复制品。"),
+      L("Preloaded data, such as product info, and data collected automatically. Every feature may read it, none may change it.", "预装数据（比如产品信息）和自动采集来的数据：所有功能都能读，都不能改。"),
       L("Product info is loaded here once; feature A and feature B both read it.", "产品信息在这里提前装好，功能 A 和功能 B 都读它。")),
     g06: E(L("Everything that needs a secret key: outside services, the connection to the real database, and the list of keys. Only main has these.", "所有需要密钥的东西：外部服务、连接真实数据库的部分、密钥清单。只有主仓库有。"),
       L("Sending a confirmation email needs the email service's key, which only main holds. During development, sub-repos use a fake email sender.", "发确认邮件要用邮件服务的密钥，这个密钥只在主仓库里。子仓库开发时用的是假的发信器。")),

@@ -16,7 +16,6 @@
   const featureBody = () => [
     { n: "README.md", d: L("Product description, written with the feature README outline (chapter 3.4).", "产品说明，按功能 README 的结构写（见 3.4）。") },
     { n: "CLAUDE.md", d: L("Points Claude to README, _shared/README.md and _shared/RULES.md, then lists notes for this feature.", "让 Claude 先读 README、_shared/README.md、_shared/RULES.md，再列出这个功能的注意事项。") },
-    { n: "feature.config.ts", d: L("Feature manifest. Main reads it and plugs the feature into the site on its own.", "功能清单。主仓库读取它，把功能自动接入网站。") },
     { n: "design/", d: L("How the feature looks, designed by the feature team. It only displays.", "功能的界面和视觉，由功能开发团队自己设计，只负责显示。"), c: [
       { n: "ui/", d: L("The feature's own parts, designed by the feature team. Data comes in from outside; a part never fetches or decides.", "功能自己的界面零件，由功能开发团队自己设计。数据由外部传入，零件自己不取数据、不做判断。") },
       { n: "views/", d: L("Screens: ui parts arranged into the content that fills a siteframe_vis slot.", "画面：把 ui 零件摆成完整内容，填进 siteframe_vis 留出的板块位置。") },
@@ -36,7 +35,7 @@
   const visBody = () => [
     { n: "README.md", d: L("What this repo does: the pages of the site and how each page is split.", "这个仓库的说明：网站有哪些页面、每页怎么分块。") },
     { n: "pages/", d: L("The core: which pages the site has and the skeleton of each page.", "核心：网站有哪些页面，每页的骨架。"), c: [
-      { n: "sitemap.ts", d: L("Which parts each page has and which feature goes in each part. Main reads it.", "每页分几块、每块放哪个功能。主仓库会读它。") },
+      { n: "sitemap.ts", d: L("Every page: its address, who may see it, and which small app's page goes in each part. Main reads it.", "每个页面的网址、谁能看、每块放哪个小 App 的哪个页面。主仓库会读它。") },
       { n: "views/", d: L("The skeleton of each page: navigation bar, footer and empty parts.", "每个页面的骨架：导航栏、页脚、空位。") },
     ] },
     { n: "design/", d: L("How the frame looks.", "外框的样子。"), c: [
@@ -54,14 +53,15 @@
 
   const loginBody = () => [
     { n: "README.md", d: L("What this repo does: sign-in methods, roles and what each role may do.", "这个仓库的说明：登录方式、角色，以及每个角色能做什么。") },
-    { n: "pages/", d: L("Which pages this small app has, and each page's screen.", "这个小 App 有哪些页面，以及每页的画面。"), c: [
-      { n: "config.ts", d: L("Its pages, their addresses and who may see them. Main reads it.", "有哪些页面、网址、谁能看。主仓库会读它。") },
-      { n: "views/", d: L("Sign in, sign up, forgot password, account settings.", "登录、注册、忘记密码、账号设置。") },
+    { n: "pages/", d: L("Each page of this small app, built strictly from the top-level preview.", "这个小 App 的每个页面，严格照着顶层的预览图做出来。"), c: [
+      { n: "login.tsx", d: L("Sign-in page.", "登录页。") },
+      { n: "signup.tsx", d: L("Sign-up page.", "注册页。") },
+      { n: "forgot-password.tsx", d: L("Forgot-password page.", "忘记密码页。") },
+      { n: "account.tsx", d: L("Account settings page.", "账号设置页。") },
     ] },
     { n: "design/", d: L("How the sign-in pages look.", "登录页面的样子。"), c: [
       { n: "styles/", d: L("Colors and type of the sign-in pages.", "登录页面的颜色和字体。") },
       { n: "ui/", d: L("Small parts: input boxes, sign-in button, role tag.", "小零件：输入框、登录按钮、角色标签。") },
-      { n: "preview/", d: L("One HTML preview per page.", "每个页面一张 HTML 预览图。") },
     ] },
     { n: "function/", d: L("General account logic.", "账号的通用逻辑。"), c: [
       { n: "account.ts", d: L("What an account holds: user name, email, password (stored encrypted), avatar.", "账号有哪些信息：用户名、邮箱、密码（加密保存）、头像。") },
