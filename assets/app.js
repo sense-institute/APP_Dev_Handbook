@@ -1070,6 +1070,7 @@
   /* ---------- blocks ---------- */
   let hCount = 0;
   function block(b) {
+    if (b.svg) { const d = el("div", { class: "flow-fig" }); d.innerHTML = t(b.svg); return d; }
     if (b.p) return el("p", null, md(t(b.p)));
     if (b.h) return el("h3", { id: "h-" + (++hCount) }, md(t(b.h)));
     if (b.note) return el("div", { class: "note" }, md(t(b.note)));

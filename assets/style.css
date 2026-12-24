@@ -976,3 +976,12 @@ html[lang="zh-CN"] .mp-explain h3 { font-size: 14px; }
 .mp-doc th, .mp-doc td { border: 1px solid var(--lo); padding: 5px 8px; text-align: left; vertical-align: top; }
 .mp-doc th { color: var(--strong); font-weight: 500; background: #15161a; }
 .mp-doc code { font: 12px var(--mono); }
+.flow-fig { margin: 8px 0 14px; color: var(--mid); }
+.flow-fig svg { width: 100%; height: auto; display: block; }
+.ff-box rect { fill: #121316; stroke: var(--mid); stroke-width: 1; }
+.ff-box.key rect { stroke: var(--accent); fill: #161b26; }
+.ff-t { font: 500 14px var(--sans); fill: var(--strong); text-anchor: middle; }
+.ff-s { font: 12px var(--sans); fill: var(--muted); text-anchor: middle; }
+.ff-a { stroke: var(--mid); stroke-width: 1.2; }
+.ff-a.dash { stroke-dasharray: 4 4; }
+.ff-l { font: 12px var(--sans); fill: var(--muted); }
