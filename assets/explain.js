@@ -44,18 +44,15 @@
       L("Never store plain passwords; read and write data only through data/access.ts; a parent may only see their own children; any change to who may open what needs a smoke test; user tables only gain columns.", "不保存明文密码；读写数据只通过 data/access.ts；家长只能看到自己的孩子；改了权限一定要加冒烟测试；用户表只加列，不删不改名。")),
     "*:data_AI_README.md": E(
       L("Notes for AI that only apply to this repo. Everything general is in _shared/AI_README.md and _shared/RULES.md.", "只写这个仓库特有的 AI 注意事项；通用的内容在 _shared/AI_README.md 和 _shared/RULES.md 里。"),
-      L("Only preloaded and collected data lives here; when data changes, update tables.md and mock/ in the same PR.", "这里只放预装数据和采集来的数据；改了数据，在同一个 PR 里更新 tables.md 和 mock/。")),
+      L("Only preloaded and collected data lives here; when data changes, update schema.ts and mock/ in the same PR.", "这里只放预装数据和采集来的数据；改了数据，在同一个 PR 里更新 schema.ts 和 mock/。")),
     "*:feature-<name>_AI_README.md": E(
       L("Notes for AI that only apply to this repo. Everything general is in _shared/AI_README.md and _shared/RULES.md.", "只写这个仓库特有的 AI 注意事项；通用的内容在 _shared/AI_README.md 和 _shared/RULES.md 里。"),
       L("Table names start with the feature name; the feature goes only in the part of the page the page map gives it; copy code from _shared/ instead of importing it.", "表名以功能名开头；只放进页面地图给的那一块；用 _shared/ 里的代码要复制一份，不要直接引用。")),
     "*:assets/": E(
       L("Pictures and icons this repo uses. Main sends them to every repo's _shared/assets/<this repo>/, this repo included.", "这个仓库用到的图片和图标。主仓库会把它们发到每个仓库的 _shared/assets/<本仓库名>/，包括本仓库自己。"),
       L("Feature B wants to show feature A's icon: it finds it in _shared/assets/<feature-a>/ and uses it as it is.", "功能 B 想显示功能 A 的图标，在 _shared/assets/<feature-a>/ 里找到，原样使用就行。")),
-    "*:tables.md": E(
-      L("Notes on each table for people. Made automatically from the comments in schema.ts; never written by hand.", "每张表的文字说明，写给人看的。由脚本根据 schema.ts 里的注释自动生成，不用手写。"),
-      L("“users: one row per registered user. Columns: id, email, role, created_at.”", "“users 表：每个注册用户一行。列：id（编号）、email（邮箱）、role（角色）、created_at（注册时间）。”")),
     "*:schema.ts": E(
-      L("The only hand-written description of the tables: which columns each table has, with a short comment on each. The program creates the tables from it; tables.md is made from it.", "唯一手写的数据表说明：每张表有哪些列，每列旁边写一句注释。程序根据它建表，tables.md 也由它自动生成。"),
+      L("The only hand-written description of the tables: which columns each table has, with a short comment on each. The program creates the tables from it, and docs/data.md is made from it.", "唯一手写的数据表说明：每张表有哪些列，每列旁边写一句注释。程序根据它建表，docs/data.md 也由它自动生成。"),
       L("users: id, email, role, created_at; no two users share an email.", "users 表有 id、email、role、created_at 四列，邮箱不能重复。")),
     "*:migrations/": E(
       L("Work orders for the database on the server: each one says how to change the tables from the old shape to the new one, without losing the data already there. Made by a tool from schema.ts; never edited by hand.", "给服务器数据库的工单：每一张写着怎么把表从旧样子改成新样子，已有的数据不会丢。由工具根据 schema.ts 自动生成，不要手改。"),
@@ -170,11 +167,8 @@
     "02/pages/family.tsx": E(
       L("The “My children” page: add, edit or remove a child.", "“我的孩子”页面：添加、修改、删除孩子信息。"),
       L("After signing up, parents are invited to add their children here; they can skip it.", "注册后会引导家长来这里添加孩子，也可以先跳过。")),
-    "02/data/tables.md": E(
-      L("Notes on each user table for people, made automatically from schema.ts.", "每张用户表的文字说明，由脚本根据 schema.ts 自动生成。"),
-      L("“family_members: one row per child. Columns: parent_id (which parent), nickname, gender, age_group.”", "“family_members 表：每个孩子一行。列：parent_id（属于哪个家长）、nickname（昵称）、gender（性别）、age_group（年龄段）。”")),
     "02/data/schema.ts": E(
-      L("The user tables written as code, with a comment on each column. The only hand-written description of them.", "用户表的代码定义，每列旁边有一句注释。用户表唯一手写的说明。"),
+      L("The user tables written as code, with a comment on each column. The only hand-written description of them; people can read the comments directly.", "用户表的代码定义，每列旁边有一句注释。用户表唯一手写的说明，人也能直接看注释读懂。"),
       L("family_members: parent_id, nickname (not the real name), gender, age_group.", "family_members 表：parent_id、nickname（昵称，不是真名）、gender、age_group。")),
     "02/data/migrations/": E(
       L("Work orders for the user tables on the server, made by a tool.", "给服务器上用户表的工单，由工具自动生成。"),
@@ -237,9 +231,6 @@
     "03/data/": E(
       L("The feature's own tables. Their names start with the feature's name, and only this feature reads or writes them.", "这个功能自己的数据表，表名以功能名开头，只有这个功能读写。"),
       L("feature_a_records (who submitted what), feature_a_favorites (saved items).", "feature_a_records（提交记录表）、feature_a_favorites（收藏表）。")),
-    "03/data/tables.md": E(
-      L("Notes on this feature's tables: what each holds and what each column means. Written for people.", "这个功能的数据表说明：每张表存什么、每一列是什么意思。写给人看的。"),
-      L("“feature_a_records: one row per form sent. Columns: id, user_id, item_id, created_at.”", "“feature_a_records 表：每提交一次表单一行。列：id、user_id（谁提交的）、item_id（哪个条目）、created_at（提交时间）。”")),
     "03/data/schema.ts": E(
       L("This feature's tables written as code: which columns each table has.", "这个功能的数据表用代码写出来：每张表有哪些列。"),
       L("feature_a_records has id, user_id, item_id and created_at.", "feature_a_records 表有 id、user_id、item_id、created_at 四列。")),
@@ -265,9 +256,6 @@
     "04/api/<feature>/": E(
       L("Where every feature's endpoints start: login first checks whether the user may use it, then the feature's own code runs.", "各功能接口的入口：先由 login 检查用户有没有权限，通过后再交给功能自己的代码。"),
       L("A call to /api/items/… is checked by login, then handed to feature A.", "有人调用 /api/items/…，先由 login 检查权限，通过后交给功能 A 处理。")),
-    "05/tables.md": E(
-      L("Notes on each preloaded table: what it holds, what each column means. Written for people.", "每张预装数据表的文字说明：存什么、每一列是什么意思。写给人看的。"),
-      L("“products: one row per product. Columns: id, name, price, source (typed in / collected).”", "“products 表：每个产品一行。列：id（编号）、name（名称）、price（价格）、source（来源：手工整理 / 自动采集）。”")),
     "05/schema.ts": E(
       L("The preloaded tables written as code: which columns each table has.", "预装数据表用代码写出来：每张表有哪些列。"),
       L("products has id, name, price and source.", "products 表有 id、name、price、source 四列。")),
@@ -286,7 +274,7 @@
     "05/README.md": E(
       L("The preloaded data's description: which tables exist and which features read them.", "预装数据的说明：有哪些表、被哪些功能读取。"),
       L("products: read by feature A and feature B.", "products（产品信息表）：被功能 A 和功能 B 读取。")),
-    "05/tests/smoke/": E(L("Smoke tests for the preloaded data.", "预装数据的冒烟测试。"), L("Every table in schema.ts has notes in tables.md and fake data in mock/.", "schema.ts 里的每张表，在 tables.md 里都有说明，在 mock/ 里都有假数据。")),
+    "05/tests/smoke/": E(L("Smoke tests for the preloaded data.", "预装数据的冒烟测试。"), L("Every table and column in schema.ts has a comment, and fake data in mock/.", "schema.ts 里每张表、每一列都有注释，在 mock/ 里都有假数据。")),
 
     /* 06 */
     "06/external/": E(L("Code that talks to outside services, one file per service.", "和外部服务打交道的代码，每个服务一个文件。"), L("maps.ts asks a map service for distances; email.ts sends confirmation emails; storage.ts keeps uploaded pictures.", "maps.ts 调用地图服务算距离；email.ts 发确认邮件；storage.ts 存上传的图片。")),
