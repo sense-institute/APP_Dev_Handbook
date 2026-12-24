@@ -12,7 +12,7 @@
       L("The front page of the project. Anyone new reads this first.", "项目的“首页说明”，第一次接触项目的人先读它。"),
       L("Three parts: what the app is, who it is for and who funds it, with the site, staging and handbook links; a table of teams, sub-repos and managers; the rules for taking part (PR → smoke tests → manager merges → check on staging → update the work log on the portal and the README → Friday release).", "三部分：项目简介（做什么、给谁用、经费来源，附主站、测试站和手册网址）；团队与功能表（团队、子仓库、负责什么、manager）；参与规则（提 PR → 通过冒烟测试 → manager 合并 → 测试站检查 → 在 portal 更新工作日志和 README → 周五上线）。")),
     "00/RULES.md": E(
-      L("The rules everyone follows, in eleven short lines. A copy lands in every sub-repo's _shared/.", "所有人都要遵守的 11 条规则，每条一句话。会复制到每个子仓库的 _shared/ 里。"),
+      L("The rules everyone follows, in twelve short lines. A copy lands in every sub-repo's _shared/.", "所有人都要遵守的 12 条规则，每条一句话。会复制到每个子仓库的 _shared/ 里。"),
       L("For example: “never change another repo's code or tables”; “you may use datasets and code in _shared/, but copy code into your own repo instead of importing it, because its owner may change it at any time”.", "比如“禁止跨仓库修改别人的代码和数据表”“可以用 _shared/ 里别人的数据集和代码，但代码建议复制一份，不要直接引用，因为别人随时可能修改”。")),
     "*:data.md": E(
       L("The list of every table and its endpoints, copied from main's docs/data.md. Look here before asking for data: it may already be shared.", "全项目所有数据表和对应接口的目录，从主仓库的 docs/data.md 原样复制过来。需要数据时先查这里：也许已经共享了。"),
@@ -41,7 +41,7 @@
       L("preview/ is the standard: build pages/views/ strictly from it, label every empty part in preview/ with the small app that goes there, and keep sitemap.ts the same; before renaming or removing a part of a page, remind the user to raise it at the team meeting.", "preview/ 是标准：pages/views/ 严格照着它写；preview/ 里每个空位都要标明放哪个小 App，并和 sitemap.ts 保持一致；页面里的某一块要改名或删除，先提醒用户在组会上说明。")),
     "*:login_AI_README.md": E(
       L("Notes for AI that only apply to this repo. Everything general is in _shared/AI_README.md and _shared/RULES.md.", "只写这个仓库特有的 AI 注意事项；通用的内容在 _shared/AI_README.md 和 _shared/RULES.md 里。"),
-      L("Never store plain passwords; any change to who may open what needs a smoke test; user tables only gain columns.", "不保存明文密码；改了权限一定要加冒烟测试；用户表只加列，不删不改名。")),
+      L("Never store plain passwords; read and write data only through data/access.ts; a parent may only see their own children; any change to who may open what needs a smoke test; user tables only gain columns.", "不保存明文密码；读写数据只通过 data/access.ts；家长只能看到自己的孩子；改了权限一定要加冒烟测试；用户表只加列，不删不改名。")),
     "*:data_AI_README.md": E(
       L("Notes for AI that only apply to this repo. Everything general is in _shared/AI_README.md and _shared/RULES.md.", "只写这个仓库特有的 AI 注意事项；通用的内容在 _shared/AI_README.md 和 _shared/RULES.md 里。"),
       L("Only preloaded and collected data lives here; when data changes, update tables.md and mock/ in the same PR.", "这里只放预装数据和采集来的数据；改了数据，在同一个 PR 里更新 tables.md 和 mock/。")),
@@ -52,19 +52,19 @@
       L("Pictures and icons this repo uses. Main sends them to every repo's _shared/assets/<this repo>/, this repo included.", "这个仓库用到的图片和图标。主仓库会把它们发到每个仓库的 _shared/assets/<本仓库名>/，包括本仓库自己。"),
       L("Feature B wants to show feature A's icon: it finds it in _shared/assets/<feature-a>/ and uses it as it is.", "功能 B 想显示功能 A 的图标，在 _shared/assets/<feature-a>/ 里找到，原样使用就行。")),
     "*:tables.md": E(
-      L("Plain-words notes on each table: what it stores and what each column means. Written for people.", "数据表的文字说明：每张表存什么、每一列是什么意思。写给人看的。"),
-      L("“users: one row per registered person. Columns: id, email, role, created_at (sign-up date).”", "“users 表：每个注册用户一行。列：id（编号）、email（邮箱）、role（角色）、created_at（注册时间）。”")),
+      L("Notes on each table for people. Made automatically from the comments in schema.ts; never written by hand.", "每张表的文字说明，写给人看的。由脚本根据 schema.ts 里的注释自动生成，不用手写。"),
+      L("“users: one row per registered user. Columns: id, email, role, created_at.”", "“users 表：每个注册用户一行。列：id（编号）、email（邮箱）、role（角色）、created_at（注册时间）。”")),
     "*:schema.ts": E(
-      L("The same tables written as code: which columns each table has. The program creates the tables from it.", "同样的表用代码写出来：每张表有哪些列。程序根据它建表。"),
-      L("users has four columns: id, email, role, created_at; no two users share an email.", "users 表有 id、email、role、created_at 四列，邮箱不能重复。")),
+      L("The only hand-written description of the tables: which columns each table has, with a short comment on each. The program creates the tables from it; tables.md is made from it.", "唯一手写的数据表说明：每张表有哪些列，每列旁边写一句注释。程序根据它建表，tables.md 也由它自动生成。"),
+      L("users: id, email, role, created_at; no two users share an email.", "users 表有 id、email、role、created_at 四列，邮箱不能重复。")),
     "*:migrations/": E(
-      L("A record of every column added to the tables, one file per change, run in order. Made by a tool.", "数据表加列的记录，一次修改一个文件，按顺序执行。由工具自动生成，不手写。"),
-      L("0003_add_phone.sql: “add a phone column to users; it may be empty”.", "0003_add_phone.sql：“给 users 表加一列 phone（电话），可以为空”。")),
+      L("Work orders for the database on the server: each one says how to change the tables from the old shape to the new one, without losing the data already there. Made by a tool from schema.ts; never edited by hand.", "给服务器数据库的工单：每一张写着怎么把表从旧样子改成新样子，已有的数据不会丢。由工具根据 schema.ts 自动生成，不要手改。"),
+      L("0002_add_interest.sql: “add an interest column to family_members; it may be empty”. On release, main runs it once on the server.", "0002_add_interest.sql：“给 family_members 表加一列 interest（兴趣），可以为空”。上线时主仓库在服务器上执行一次。")),
     "*:access.ts": E(
-      L("All reading and writing of these tables goes through this file; no code connects to the database directly.", "读写这些表都通过这个文件，代码不直接连数据库。"),
-      L("Code calls getUser(42) to get user 42. During development the answer comes from fake data, after release from the real database; the calling code never changes.", "代码调用 getUser(42) 就拿到 42 号用户。开发时来自假数据，上线后来自真实数据库，调用它的代码一行不改。")),
+      L("The only way to read or write these tables. On a developer's computer it uses the fake data in mock/; on staging and production it uses the real database on the server. The calling code never changes.", "读写这些表的唯一窗口。在开发人员自己的电脑上，它读 mock/ 里的假数据；在测试站和主站，它读服务器上的真实数据库。调用它的代码一行不用改。"),
+      L("A page calls getUser(42): on your computer it gets fake user 42 from mock/, after release the real user 42.", "页面调用 getUser(42)：在你电脑上拿到的是 mock/ 里的假用户 42，上线后拿到的是真实的 42 号用户。")),
     "*:mock/": E(
-      L("Fake data that stands in for real data during development and testing.", "假数据，开发和测试时用来代替真实数据。"),
+      L("Fake data made up from schema.ts: same columns, invented values, never copied from real data. Used during development and automatic checks.", "根据 schema.ts 编出来的假数据：列和格式一样，内容是虚构的，绝不从真实数据复制。开发和自动检查时用。"),
       L("users.json holds five made-up people: user A, editor B, an admin…", "users.json 里写着 5 个编出来的人：普通用户 A、编辑 B、管理员……")),
     "*:tests/smoke/": E(
       L("Smoke tests: quick checks of the few things that must never break.", "“冒烟测试”：只检查最基本、最不能坏的几件事，很快跑完。"),
@@ -153,8 +153,8 @@
       L("The pieces the pages are built from: colors, type and small parts. How the pages look is set by the top-level preview.", "页面用到的样式和零件：颜色、字体、小零件。页面长什么样，以顶层的预览图为准。"),
       L("The sign-in button and input boxes are made here, matching the preview.", "登录按钮、输入框在这里做，样子和预览图一致。")),
     "02/design/styles/": E(
-      L("Colors and type of the sign-in pages; they may differ from the frame.", "登录页面的颜色和字体，可以和外框不同。"),
-      L("The sign-in page uses a calm blue as its main color.", "登录页用沉稳的蓝色做主色。")),
+      L("Colors and type of the sign-in pages, matching the top-level preview.", "登录页面的颜色和字体，和顶层的预览图一致。"),
+      L("The preview uses blue buttons; styles/ sets that blue once for all sign-in pages.", "预览图里按钮是蓝色，styles/ 里设定一次，所有登录页面都用这个蓝色。")),
     "02/design/ui/": E(
       L("Small parts used on the sign-in pages.", "登录页面上的小零件。"),
       L("An email box, a “Sign in with Google” button, a role tag showing “Admin”.", "邮箱输入框、“用 Google 登录”按钮、显示“管理员”的角色标签。")),
@@ -171,11 +171,17 @@
       L("The “My children” page: add, edit or remove a child.", "“我的孩子”页面：添加、修改、删除孩子信息。"),
       L("After signing up, parents are invited to add their children here; they can skip it.", "注册后会引导家长来这里添加孩子，也可以先跳过。")),
     "02/data/tables.md": E(
-      L("Notes on each user table: what it holds and what each column means. Written for people.", "每张用户表的说明：存什么、每一列是什么意思。写给人看的。"),
+      L("Notes on each user table for people, made automatically from schema.ts.", "每张用户表的文字说明，由脚本根据 schema.ts 自动生成。"),
       L("“family_members: one row per child. Columns: parent_id (which parent), nickname, gender, age_group.”", "“family_members 表：每个孩子一行。列：parent_id（属于哪个家长）、nickname（昵称）、gender（性别）、age_group（年龄段）。”")),
+    "02/data/schema.ts": E(
+      L("The user tables written as code, with a comment on each column. The only hand-written description of them.", "用户表的代码定义，每列旁边有一句注释。用户表唯一手写的说明。"),
+      L("family_members: parent_id, nickname (not the real name), gender, age_group.", "family_members 表：parent_id、nickname（昵称，不是真名）、gender、age_group。")),
+    "02/data/migrations/": E(
+      L("Work orders for the user tables on the server, made by a tool.", "给服务器上用户表的工单，由工具自动生成。"),
+      L("0002_add_interest.sql: add an interest column to family_members.", "0002_add_interest.sql：给 family_members 加一列 interest（兴趣）。")),
     "02/data/access.ts": E(
-      L("All reading and writing of user tables goes through this file. Other features read parents and children through it.", "读写用户表都通过这个文件。其他功能读取家长和孩子的信息，也通过它。"),
-      L("The recommend feature calls getChildren(parentId) and gets each child's age group and gender.", "推荐功能调用 getChildren(家长 id)，就拿到每个孩子的年龄段和性别。")),
+      L("The only way to read or write user tables. Other features read parents and children through it: fake data on a developer's computer, the real database on staging and production.", "读写用户表的唯一窗口。其他功能读家长和孩子的信息也都通过它：开发人员电脑上读假数据，测试站和主站读服务器上的真实数据库。"),
+      L("The recommend feature calls getChildren(parentId): during development it gets “Doudou, girl, 3–5” from mock/; after release, the real children of that parent. A parent only ever gets their own children.", "推荐功能调用 getChildren(家长 id)：开发时拿到 mock/ 里的“豆豆、女、3–5 岁”，上线后拿到这个家长真实的孩子。家长只能拿到自己的孩子。")),
     "02/function/roles.ts": E(
       L("The roles and what each may do. Main and every feature read it.", "有哪些角色，每个角色能做什么。主仓库和各功能都会读它。"),
       L("user: browse and submit; editor: also post items; admin: everything, including the admin pages.", "普通用户：浏览和提交；编辑：还能发布条目；管理员：全部，包括管理后台。")),
@@ -195,8 +201,8 @@
       L("Tables about users: parents, their children and roles. Only this repo changes them; every feature may read them.", "用户相关的表：家长、孩子、角色。只能在这个仓库里改，所有功能都能读。"),
       L("users (parents), family_members (children), roles.", "users（家长）、family_members（孩子）、roles（角色）。")),
     "02/mock/": E(
-      L("Fake users, at least one per role, and pretend sign-in: during development nobody needs a real account. Shared with every repo.", "假用户（每种角色至少一个）和模拟登录：开发时不用真的注册登录。共享给所有仓库。"),
-      L("users.json holds user A, editor B and admin C; pick one to sign in as.", "users.json 里有普通用户 A、编辑 B、管理员 C，选一个就能以他的身份登录。")),
+      L("Fake parents and children made up from schema.ts, at least one user per role, plus pretend sign-in. Never real people. Shared with every repo.", "根据 schema.ts 编出来的假家长和假孩子，每种角色至少一个用户，外加模拟登录。绝不是真实的人。共享给所有仓库。"),
+      L("users.json: user A, editor B, admin C; family_members.json: user A's child “Doudou, girl, 3–5”.", "users.json 里有普通用户 A、编辑 B、管理员 C；family_members.json 里有用户 A 的孩子“豆豆、女、3–5 岁”。")),
     "02/function/session.ts": E(
       L("Remembers who is signed in, so the user does not have to sign in again on every click.", "记住“现在登录的是谁”，用户不用每点一次都重新登录。"),
       L("User A signs in and opens “My records”; the site knows to show A's records and nobody else's.", "用户 A 登录后点开“我的记录”，网站知道要显示 A 的记录，而不是别人的。")),
@@ -206,9 +212,9 @@
     "02/playground/": E(
       L("A small shell that runs this repo on its own with pretend sign-in and fake data; no main needed.", "让这个仓库自己就能跑起来的小外壳：模拟登录 + 假数据，不需要主仓库。"),
       L("Run it, pick a fake user, and try signing in, signing out and editing the profile, without touching the real site.", "运行它，选一个假用户，就能试登录、退出和改资料，完全不碰真实网站。")),
-    "02/tests/smoke/": E(L("Smoke tests for login.", "登录的冒烟测试。"), L("Someone not signed in cannot open a members-only page; a regular user cannot open the admin pages.", "没登录的人进不了需要登录的页面；普通用户进不了管理后台。")),
-
-    /* 03 one feature */
+    "02/tests/smoke/": E(
+      L("Smoke tests for login.", "登录的冒烟测试。"),
+      L("Signed-out visitors cannot open members-only pages; a regular user cannot open the admin pages; a parent sees only their own children.", "没登录的人进不了需要登录的页面；普通用户进不了管理后台；家长只能看到自己的孩子。")),
     "03/<feature-a>/": E(
       L("One feature is one small, standalone product with its own repo. Copied into main, it is again one standalone folder.", "一个功能就是一个独立的小产品，有自己独立的仓库。复制到主仓库后，也是一个独立的文件夹。"),
       L("The list feature is feature-a/ and the map feature is feature-b/: two separate folders, neither inside the other.", "列表功能是 feature-a/，地图功能是 feature-b/，各自一个文件夹，互不嵌套。")),

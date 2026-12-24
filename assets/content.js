@@ -76,12 +76,12 @@
       { n: "api/", d: L("Sign in, sign out, sign up, get and edit my profile.", "登录、退出、注册、获取和修改“我的资料”。") },
     ] },
     { n: "data/", d: L("Tables about users: parents, their children, roles. Only this repo changes them; every feature may read them.", "用户相关的表：家长、孩子、角色。只能在这个仓库里改，所有功能都能读。"), c: [
-      { n: "tables.md", d: L("Notes on each user table.", "每张用户表的说明。") },
-      { n: "schema.ts", d: L("The user tables written as code.", "用户表的代码定义。") },
+      { n: "tables.md", d: L("Notes on each user table, made from schema.ts.", "每张用户表的说明，由 schema.ts 自动生成。") },
+      { n: "schema.ts", d: L("The user tables written as code, with a comment on each column.", "用户表的代码定义，每列有注释。") },
       { n: "migrations/", d: L("Record of columns added. Made by a tool.", "加列记录，由工具自动生成。") },
-      { n: "access.ts", d: L("All reading and writing of user tables goes through here.", "读写用户表都通过这个文件。") },
+      { n: "access.ts", d: L("The only way to read or write user tables: fake data in development, the real database after release.", "读写用户表的唯一窗口：开发时读假数据，上线后读真实数据库。") },
     ] },
-    { n: "mock/", d: L("Fake users (at least one per role) and pretend sign-in. Shared with every repo.", "假用户（每种角色至少一个）和模拟登录，共享给所有仓库。") },
+    { n: "mock/", d: L("Fake parents and children made up from schema.ts, plus pretend sign-in. Shared with every repo.", "根据 schema.ts 编的假家长、假孩子和模拟登录，共享给所有仓库。") },
     { n: "assets/", d: L("Pictures and icons of the sign-in pages. Shared as _shared/assets/login/.", "登录页面用到的图片和图标，以 _shared/assets/login/ 的形式共享。") },
     { n: "tests/smoke/", d: L("Signed-out visitors are blocked; each role reaches only its own pages.", "未登录访问会被拦截；每种角色只能进入自己有权限的页面。") },
   ];
