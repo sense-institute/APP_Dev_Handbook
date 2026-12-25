@@ -256,18 +256,27 @@
     "04/api/<feature>/": E(
       L("Where every feature's endpoints start: login first checks whether the user may use it, then the feature's own code runs.", "各功能接口的入口：先由 login 检查用户有没有权限，通过后再交给功能自己的代码。"),
       L("A call to /api/items/… is checked by login, then handed to feature A.", "有人调用 /api/items/…，先由 login 检查权限，通过后交给功能 A 处理。")),
-    "05/schema.ts": E(
+    "05/data/schema.ts": E(
       L("The preloaded tables written as code: which columns each table has.", "预装数据表用代码写出来：每张表有哪些列。"),
       L("products has id, name, price and source.", "products 表有 id、name、price、source 四列。")),
-    "05/migrations/": E(
+    "05/data/migrations/": E(
       L("A record of every column added to the preloaded tables, one file per change. Made by a tool.", "预装数据表加列的记录，一次修改一个文件。由工具自动生成。"),
       L("0002_add_category.sql: “add a category column to products”.", "0002_add_category.sql：“给 products 表加一列 category（类别）”。")),
-    "05/access.ts": E(
+    "05/data/access.ts": E(
       L("Every feature reads preloaded data through this file.", "所有功能都通过这个文件读取预装数据。"),
       L("Feature A calls getProducts() and gets the product list.", "功能 A 调用 getProducts()，就拿到产品列表。")),
-    "05/mock/": E(
+    "05/data/mock/": E(
       L("Fake preloaded data for development and tests, one file per table.", "开发和测试用的假预装数据，每张表一个文件。"),
       L("products.json holds 20 made-up products.", "products.json 里有 20 个编出来的产品。")),
+    "05/data/": E(
+      L("The same four things every repo's data/ has: schema.ts, migrations/, access.ts and mock/.", "和每个仓库的 data/ 一样的四样东西：schema.ts、migrations/、access.ts、mock/。"),
+      L("Feature A opens data/access.ts and calls getProducts().", "功能 A 打开 data/access.ts，调用 getProducts()。")),
+    "05/import/": E(
+      L("Scripts that load a spreadsheet the team prepared into the server database once. The spreadsheet itself stays out of GitHub.", "把团队整理好的表格一次性导入服务器数据库的脚本。表格本身不放进 GitHub。"),
+      L("The team finishes a product list in Excel; import/products.ts reads it on the server and writes it into products.", "团队在 Excel 里整理好产品清单，import/products.ts 在服务器上读取它，写进 products 表。")),
+    "05/sources.md": E(
+      L("One line per dataset: where it comes from, who prepared it, how often it updates, and whether it may be used publicly.", "每份数据一行：从哪来、谁整理的、多久更新、能不能公开使用。"),
+      L("products: from the team's spreadsheet, prepared by Wang, updated once a month, free to use.", "products：来自团队整理的表格，王同学整理，每月更新一次，可以公开使用。")),
     "05/collect/": E(
       L("Scripts that collect data automatically from outside sources. Main runs them on the server on a schedule; during development they run on fake data.", "自动采集数据的脚本，从外部来源抓取数据。由主仓库在服务器上定时运行；开发时用假数据测试。"),
       L("Once a week, a script fetches new products from an outside website and adds them to products.", "每周一次，脚本从外部网站抓取新产品，写进 products 表。")),
