@@ -215,19 +215,18 @@
     "03/README.md": E(
       L("The product description of this feature, in a fixed eight-part layout: what it does, for whom, which pages…", "这个功能的产品说明，按固定的 8 项写：做什么、给谁用、有哪些页面……"),
       L("feature-a/README.md: “Shows a searchable list of items. Users: everyone signed in. Pages: item list, item details…”", "feature-a/README.md：“显示一个可以搜索的条目列表。用户：所有登录用户。页面：条目列表、条目详情……”")),
-    "03/design/": E(L("How the feature looks, designed in this repo. Only display.", "功能的界面和视觉，在这个仓库里自己设计，只负责显示。"), L("The item cards, the filter bar, the item details page.", "条目卡片、筛选栏、条目详情页的样子。")),
+    "03/pages/": E(
+      L("The feature's pages, one file each, built to the place and look in _shared/preview/. A page only admins may see is an ordinary page here; sitemap.ts says who may see it.", "这个功能的页面，一个页面一个文件，按 _shared/preview/ 里的位置和样子来做。只给管理员看的页面也是普通页面，谁能看由 sitemap.ts 决定。"),
+      L("list.tsx (item list), detail.tsx (item details), review.tsx (review page, admins only).", "list.tsx（条目列表）、detail.tsx（条目详情）、review.tsx（审核页，只有管理员能看）。")),
+    "03/pages/<page>.tsx": E(
+      L("One page of this feature. It uses design/ui/ parts and calls function/ for the work.", "这个功能的一个页面，用 design/ui/ 里的零件拼出来，要做的事交给 function/。"),
+      L("list.tsx = filter bar + a column of item cards + page buttons.", "list.tsx = 筛选栏 + 一列条目卡片 + 翻页按钮。")),
+    "03/design/": E(L("How the feature looks.", "功能的样子。"), L("The colors of the item cards and the cards themselves.", "条目卡片的颜色，以及卡片本身。")),
+    "03/design/styles/": E(L("Colors, type and spacing, taken from _shared/preview/.", "颜色、字体、间距，照 _shared/preview/ 来。"), L("Card titles use the 18 px size shown in the preview.", "卡片标题用预览图里的 18 号字。")),
     "03/design/ui/": E(L("The feature's own small parts.", "这个功能自己的小零件。"), L("One item card: picture, title, date, a small tag.", "一张条目卡片：图片、标题、日期、一个小标签。")),
-    "03/design/views/": E(L("The feature's whole screens, filling the slot siteframe_vis left for it.", "这个功能的完整画面，填进 siteframe_vis 留的空位。"), L("The item list page = filter bar + a column of item cards + page buttons.", "“条目列表”整页 = 筛选栏 + 一列条目卡片 + 翻页按钮。")),
-    "03/design/styles.ts": E(L("The feature's own colors and type, not bound by the frame.", "这个功能自己的配色和字体，不受外框限制。"), L("Feature A uses warm orange as its accent and 18 px card titles.", "功能 A 用暖橙色做强调色，卡片标题用 18 号字。")),
-    "03/function/": E(L("The feature's logic: what happens, not what it looks like.", "功能的逻辑，只负责“怎么做”。"), L("Filter items by category, sort them by date, submit a form.", "按类别筛选条目、按日期排序、提交表单。")),
-    "03/function/logic/": E(L("Pure rules and sums. Touches neither the screen nor the database.", "纯粹的规则和计算，不碰界面，也不碰数据库。"), L("“Show only items in the chosen category”; “sort from newest to oldest”.", "“只显示所选类别的条目”；“按时间从新到旧排序”。")),
-    "03/function/state/": E(
-      L("Looks after the data on the screen: fetches it, has logic/ work out the result, and updates what is shown.", "管理页面上的数据：取数据、交给 logic/ 计算、更新显示。"),
-      L("A user changes the filter → new items are fetched → they are filtered and sorted → the list refreshes.", "用户改了筛选条件 → 重新取条目 → 过滤排序 → 列表刷新。")),
+    "03/function/": E(L("What the feature does, one file per job. It never draws anything.", "这个功能做的事，一件事一个文件，不负责显示。"), L("filter.ts filters items by category; favorite.ts saves an item.", "filter.ts 按类别筛选条目；favorite.ts 收藏一个条目。")),
+    "03/function/<job>.ts": E(L("One job of the feature.", "这个功能的一件事。"), L("filter.ts: “show only items in the chosen category, newest first”.", "filter.ts：“只显示所选类别的条目，按时间从新到旧”。")),
     "03/function/api/": E(L("The feature's endpoints, one file each.", "这个功能的接口，每个接口一个文件。"), L("GET /api/items returns the list; POST /api/items/123/submit sends a form for item 123.", "GET /api/items 返回条目列表；POST /api/items/123/submit 为第 123 号条目提交表单。")),
-    "03/admin/": E(
-      L("The feature's own management pages for admins. Main gathers every feature's admin pages into one admin area.", "这个功能自己的管理页面，给管理员用。主仓库会把各功能的管理页汇集到后台。"),
-      L("Item management: approve items that editors post, take down old ones.", "条目管理页：审核编辑新发布的条目、下架过期的条目。")),
     "03/data/": E(
       L("The feature's own tables. Their names start with the feature's name, and only this feature reads or writes them.", "这个功能自己的数据表，表名以功能名开头，只有这个功能读写。"),
       L("feature_a_records (who submitted what), feature_a_favorites (saved items).", "feature_a_records（提交记录表）、feature_a_favorites（收藏表）。")),
@@ -235,7 +234,7 @@
       L("This feature's tables written as code: which columns each table has.", "这个功能的数据表用代码写出来：每张表有哪些列。"),
       L("feature_a_records has id, user_id, item_id and created_at.", "feature_a_records 表有 id、user_id、item_id、created_at 四列。")),
     "03/data/migrations/": E(
-      L("A record of every column added to this feature's tables. Made by a tool.", "这个功能的数据表加列的记录。由工具自动生成。"),
+      L("Work orders for the server database: one file per change to this feature's tables. Made by a tool.", "给服务器数据库的工单：这个功能的表每改一次一个文件。由工具自动生成。"),
       L("0002_add_note.sql: “add a note column to feature_a_records”.", "0002_add_note.sql：“给 feature_a_records 加一列 note（备注）”。")),
     "03/data/access.ts": E(
       L("All reading and writing of this feature's tables goes through this file.", "读写这个功能的表都通过这个文件。"),
@@ -252,7 +251,6 @@
     "04/<page>/page.tsx": E(
       L("One file per address: which page sketch it uses, which feature goes in each slot, who may enter. A script writes it.", "一个网址一个文件：用哪个版面、每个空位放哪个功能、谁能进。由脚本自动写。"),
       L("app/page.tsx (the home page) = siteframe_vis's home layout + feature A on the left + feature B on the right.", "app/page.tsx（首页）= siteframe_vis 的首页版面 + 左边放功能 A + 右边放功能 B。")),
-    "04/admin/": E(L("The door to the admin area, gathering every feature's admin pages.", "管理后台的入口，把各功能自带的管理页面汇集到一起。"), L("Under /admin: tabs for feature A, feature B and users, each from a different repo.", "/admin 下有“功能 A 管理”“功能 B 管理”“用户管理”几个标签，分别来自不同的仓库。")),
     "04/api/<feature>/": E(
       L("Where every feature's endpoints start: login first checks whether the user may use it, then the feature's own code runs.", "各功能接口的入口：先由 login 检查用户有没有权限，通过后再交给功能自己的代码。"),
       L("A call to /api/items/… is checked by login, then handed to feature A.", "有人调用 /api/items/…，先由 login 检查权限，通过后交给功能 A 处理。")),
