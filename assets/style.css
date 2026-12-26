@@ -985,3 +985,7 @@ html[lang="zh-CN"] .mp-explain h3 { font-size: 14px; }
 .ff-a { stroke: var(--mid); stroke-width: 1.2; }
 .ff-a.dash { stroke-dasharray: 4 4; }
 .ff-l { font: 12px var(--sans); fill: var(--muted); }
+
+/* v15 data collection flow */
+.ff-a.real { stroke: var(--accent); }
+.ff-box.real rect { stroke: var(--accent); stroke-width: 1.5; }

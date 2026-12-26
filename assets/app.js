@@ -1762,7 +1762,7 @@
           if (ctx === "shared") {
             const from = (k.from || []).map((f) => "<app>-main/" + f).join(" + ");
             data = { kind: "item", name, path: R.name + "/_shared/" + path, type: typeOf(name, false), owner: "pm",
-              where: t(U.fromMain).replace("{f}", from) + (k.how && k.how !== "copy" ? " · " + t(k.how) : ""), ex: { say: k.d } };
+              where: t(U.fromMain).replace("{f}", from) + (k.how && k.how !== "copy" ? " · " + t(k.how) : ""), ex: { say: k.d }, info: M.EXTRA["shared/" + path] || [] };
           } else if (isShared) {
             data = { kind: "item", name, path: R.name + "/" + path, type: "dir", owner: "pm", where: t(U.fromMain).replace("{f}", "<app>-main"), ex: X["*:_shared/"], info: M.sharedInfo(R.name) };
           } else {
