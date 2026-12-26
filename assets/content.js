@@ -120,9 +120,8 @@
           { n: "<feature-b>/", src: "data", sh: "yes", d: L("Pulled from <feature-b>/data/.", "从 <feature-b>/data/ 自动拉取。") },
         ] },
       ] },
-      { n: "external", hub: "EXT", g: "ext", label: L("06 Database & keys", "06 数据库与密钥"), virtual: true, src: "main", d: L("The connection to the server database and the list of keys. Only main has these; nothing here is shared.", "连接服务器数据库的部分和密钥清单。只有主仓库有，这里的内容都不共享。"), c: [
-        { n: "database/", src: "main", sh: "no", d: L("Connects every access.ts to the real database on the server, on staging and production. Standalone runs use fake data instead.", "把各处的 access.ts 接到服务器上的真实数据库，用于测试站和主站。独立运行时用假数据代替。") },
-        { n: ".env.example", src: "main", d: L("Name and note for every key, with no real values. Real values live only in GitHub Secrets and on the server.", "所有密钥的名称和说明，不含真实值。真实值只在 GitHub Secrets 和服务器上。") },
+      { n: "external", hub: "EXT", g: "ext", label: L("06 database", "06 database"), virtual: true, src: "main", d: L("The connection to the server database. Only main has it; nothing here is shared. The list of keys is in docs/ops.md.", "连接服务器数据库的部分。只有主仓库有，这里的内容都不共享。密钥清单写在 docs/ops.md 里。"), c: [
+        { n: "database/", src: "main", sh: "no", d: L("Connects every access.ts to the server database: production to the real database, staging to the staging database. On release it also runs every repo\'s migrations/. It stores no data.", "把各仓库的 access.ts 接到服务器数据库：主站接正式数据库，测试站接测试数据库。上线时还负责执行各仓库的 migrations/。它自己不存数据。") },
       ] },
       { n: "ops", hub: "OPS", g: "ops", label: L("07 Release & automation", "07 上线与自动化"), virtual: true, src: "main", d: L("Sync, deploy and automatic checks.", "同步、部署和自动检查。"), c: [
         { n: "sync/", src: "main", d: L("Sync scripts between main and the sub-repos.", "主仓库与子仓库之间的同步脚本。"), c: [
@@ -133,8 +132,8 @@
         { n: "scripts/", src: "main", d: L("Server scripts.", "服务器脚本。"), c: [
           { n: "deploy.sh", src: "main", d: L("Back up the database, update code, run table changes, build, restart, check health. Any failed step rolls back.", "部署：备份数据库 → 更新代码 → 执行数据表变更 → 构建 → 重启 → 检查网站是否正常；任何一步失败自动回滚。") },
           { n: "migrate.ts", src: "main", d: L("Run core and feature table changes in order.", "依次执行核心表和各功能表的变更。") },
-          { n: "copy-to-staging.sh", src: "main", d: L("Every day, replace the staging database with a fresh copy of the production database.", "每天用正式数据库的最新副本替换测试数据库。") },
-          { n: "backup.sh", src: "main", d: L("Back up the production database.", "备份正式数据库。") },
+          { n: "fill-staging.ts", src: "main", d: L("Fill the staging database with the fake data from _shared/mock/.", "用 _shared/mock/ 的假数据填充测试数据库。") },
+          { n: "backup.sh", src: "main", d: L("Back up the production database every night and keep three copies: 1, 3 and 7 days.", "每晚备份正式数据库，保留 1 天、3 天、7 天三份。") },
         ] },
         { n: ".github/workflows/", src: "main", d: L("Automatic jobs run by GitHub.", "GitHub 自动运行的任务。"), c: [
           { n: "sync.yml", src: "main", d: L("A sub-repo merges → pull → generate → push to dev.", "任一子仓库合并改动 → 拉取 → 生成 → 推送到 dev 分支。") },
@@ -275,7 +274,7 @@
         data: { t: "<app>-feature-data", s: L("automatic", "自动"), d: L("Every feature's tables gathered automatically; features read each other's data here.", "自动汇总所有功能的数据表；功能之间通过这里读取彼此的数据。") },
         fb: { t: "<app>-feature-b", s: L("team B", "功能 B 团队"), d: L("Same structure as feature A, built by another team. The two never depend on each other.", "与功能 A 结构相同，由另一个团队开发，二者互不依赖。") },
         main: { t: "<app>-main", s: L("owner · assembles everything · keys · data bridge · deploy · monitoring", "负责人 · 汇总全部代码 · 密钥 · 数据连接 · 部署 · 监控"), d: L("The only complete project. Pulls every sub-repo, runs all smoke tests, deploys, and opens an Issue in the sub-repo at fault when a test fails.", "唯一完整的项目。拉取所有子仓库，运行全部冒烟测试，负责部署；测试失败时在出问题的子仓库自动开 Issue。") },
-        staging: { t: L("Staging", "测试站"), s: L("dev branch · daily copy of real data", "dev 分支 · 真实数据的每日副本"), d: L("Runs on a copy of the production database made every day, so the team sees real results. Nothing done here touches production.", "使用每天复制的正式数据库副本，团队能看到真实效果；在这里的任何操作都不会影响主站。") },
+        staging: { t: L("Staging", "测试站"), s: L("dev branch · fake data", "dev 分支 · 假数据"), d: L("Runs on its own database filled with fake data, so nothing done here touches real data.", "使用自己的测试数据库，里面是假数据；在这里的任何操作都不会碰到真实数据。") },
         prod: { t: L("Production", "主站"), s: L("main branch · real data", "main 分支 · 真实数据"), d: L("Real users. Deployed only after the owner approves; features switch to real data on their own.", "真实用户使用。负责人批准后才部署；功能自动切换到真实数据。") },
       },
       up: L("solid: code up to main", "实线：代码汇总到主仓库"), down: L("dashed: _shared/ back down", "虚线：_shared/ 推送回子仓库"), approve: L("owner approves", "负责人批准"),
@@ -293,8 +292,8 @@
       code: L("feature code", "功能代码"),
       targets: {
         standalone: { t: L("JSON fake data", "JSON 假数据"), s: "data/mock/ + _shared/mock/", by: L("feature repo's mock adapter", "功能仓库自带的模拟适配器") },
-        staging: { t: L("Copy of production", "正式数据库副本"), s: L("copied every day", "每天复制一次"), by: L("main's external database/", "主仓库的 database/ 连接") },
-        prod: { t: L("Production database", "正式数据库"), s: L("real data", "真实数据"), by: L("main's external database/", "主仓库的 database/ 连接") },
+        staging: { t: L("Staging database", "测试数据库"), s: L("filled with fake data", "假数据填充"), by: L("main's database/", "主仓库的 database/ 连接") },
+        prod: { t: L("Production database", "正式数据库"), s: L("real data", "真实数据"), by: L("main's database/", "主仓库的 database/ 连接") },
       },
       readout: L("served by", "提供者") },
     pipe: { fig: L("FIG. 5", "图 5"), title: L("DAILY DEVELOPMENT", "日常开发流程"),
@@ -448,7 +447,7 @@
     ] } },
     { h: L("Storage on the server", "服务器上的存储结构") },
     { tree: "SERVER" },
-    { p: L("Staging runs on real data, but on its own copy: every day the staging database is replaced with a fresh copy of production. Anything done on staging stays in the copy and never reaches real data. Exact paths are recorded in main's `docs/ops.md`.", "测试站用的是真实数据，但是一份副本：每天用正式数据库的最新副本替换测试数据库。在测试站上的任何操作都只改动副本，不会影响真实数据。具体路径记录在主仓库的 `docs/ops.md`。") },
+    { p: L("Staging runs on its own database filled with the fake data from _shared/mock/, completely apart from real data. Backups of the real database are taken every night and three are kept: one under a day old, one under 3 days, one under 7 days. Exact paths are recorded in main's `docs/ops.md`.", "测试站用自己的测试数据库，里面是 _shared/mock/ 的假数据，和真实数据完全分开。正式数据库每晚备份一次，只留三份：1 天内、3 天内、7 天内各一份。具体路径记录在主仓库的 `docs/ops.md`。") },
     { h: L("Who owns which tables", "数据表的归属") },
     { table: { head: [L("Kind", "类型"), L("Names", "命名"), L("Defined in", "定义在哪"), L("Changes structure and writes", "谁能改结构和写入"), L("Reads", "谁能读")], rows: [
       [L("User core tables", "用户类核心表"), "`users`, `roles`, `profiles`…", L("login repo `data/`", "login 仓库的 `data/`"), L("Login team", "登录开发团队"), L("Every feature", "所有功能")],
@@ -578,14 +577,14 @@
   /* ---------- server tree for the data section ---------- */
   const SERVER = { n: L("server", "服务器"), d: L("One machine, two isolated sites.", "一台服务器，两个隔离的站点。"), c: [
     { n: L("<production folder>/", "<主站目录>/"), d: L("Production, deployed from main's main branch.", "主站，来自主仓库 main 分支。"), c: [
-      { n: "data/app.db", d: L("Production database: real data.", "正式数据库：真实数据。") },
+      { n: L("<production database>", "<正式数据库>"), d: L("Real data.", "真实数据。") },
       { n: ".env.local", d: L("Production keys.", "主站密钥。") },
     ] },
     { n: L("<staging folder>/", "<测试站目录>/"), d: L("Staging, deployed from main's dev branch.", "测试站，来自主仓库 dev 分支。"), c: [
-      { n: "data/app.db", d: L("Staging database: a copy of the production database, replaced every day.", "测试数据库：正式数据库的副本，每天替换一次。") },
+      { n: L("<staging database>", "<测试数据库>"), d: L("Filled with the fake data from _shared/mock/; never holds real data.", "用 _shared/mock/ 的假数据填充，不放任何真实数据。") },
       { n: ".env.local", d: L("Staging keys.", "测试站密钥。") },
     ] },
-    { n: L("<backup folder>/", "<备份目录>/"), d: L("Production backups: one every night, the last 3 days kept.", "正式数据库备份：每晚自动备份一份，保留最近 3 天。") },
+    { n: L("<backup folder>/", "<备份目录>/"), d: L("Production backups: one every night, three kept: under 1 day, under 3 days and under 7 days old.", "正式数据库备份：每晚备份一次，只留三份：1 天内、3 天内、7 天内各一份。") },
   ] };
 
 
@@ -774,7 +773,7 @@ export default guard(["user", "admin"], () => (
     ["feat", "03", "features/", L("Copies of every feature repo", "各功能仓库的副本"), L("feature teams", "各功能开发团队")],
     ["app", "04", "app/", L("Site index, generated", "网站目录，自动生成"), L("script", "脚本")],
     ["data", "05", "feature-data/", L("Copy of the feature data repo", "功能数据汇总仓库的副本"), L("automatic", "自动")],
-    ["ext", "06", "database/ · .env.example", L("Database connection, keys", "数据库连接、密钥"), L("main", "主仓库")],
+    ["ext", "06", "database/", L("Database connection", "数据库连接"), L("main", "主仓库")],
     ["ops", "07", "sync/ · scripts/ · .github/", L("Sync, deploy, automatic checks", "同步、部署、自动检查"), L("main", "主仓库")],
   ];
 

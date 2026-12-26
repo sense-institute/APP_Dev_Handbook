@@ -989,3 +989,6 @@ html[lang="zh-CN"] .mp-explain h3 { font-size: 14px; }
 /* v15 data collection flow */
 .ff-a.real { stroke: var(--accent); }
 .ff-box.real rect { stroke: var(--accent); stroke-width: 1.5; }
+.ff-dot { fill: var(--mid); }
+.ff-dot.real { fill: var(--accent); }
+@media (prefers-reduced-motion: reduce) { .ff-dots { display: none; } }

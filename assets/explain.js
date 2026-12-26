@@ -27,8 +27,8 @@
       L("Every table in the project and every column of each table, with its endpoints. Made by a script from each repo's schema.ts; nobody writes it by hand. Sent to every repo as _shared/data.md.", "全项目所有数据表、每张表的列和对应接口，由脚本根据各仓库的 schema.ts 自动生成，不用手写。会发到每个仓库的 _shared/data.md。"),
       L("Part one lists every table (with a “personal info” column); part two lists each table's columns, for example family_members: parent_id, nickname, gender, age_group.", "第一部分列出所有表（其中“含个人信息”一列标出要小心的表）；第二部分列出每张表的列，比如 family_members：parent_id、nickname、gender、age_group。")),
     "00/docs/ops.md": E(
-      L("Notes on running the server: where it is, how to release, how to roll back, where backups are.", "运维笔记：服务器在哪、怎么上线、出问题怎么退回、备份放在哪。"),
-      L("“Server at x.x.x.x; roll back with …; database backed up every night at 2 a.m., last 3 days kept.”", "比如“服务器地址 x.x.x.x；回滚命令是 ……；数据库每晚 2 点备份，保留最近 3 天”。")),
+      L("Notes on running the server: where it is, how to release, how to roll back, backups, and the list of keys.", "运维笔记：服务器在哪、怎么上线、出问题怎么退回、备份，以及密钥清单。"),
+      L("“Server at x.x.x.x; roll back with …; backups kept for 1, 3 and 7 days; keys: DATABASE_URL (database address), MAP_API_KEY (map service).”", "比如“服务器地址 x.x.x.x；回滚命令是 ……；备份保留 1 天、3 天、7 天三份；密钥：DATABASE_URL（数据库地址）、MAP_API_KEY（地图服务）”。")),
 
     /* _shared/ in every sub-repo */
     "*:_shared/": E(
@@ -284,13 +284,8 @@
 
     /* 06 */
     "06/database/": E(
-      L("Connects the website to the real database. During development features use fake data instead.", "让网站连上真实数据库。开发时各功能用假数据，不用它。"),
-      L("Staging connects to the daily copy of the database, production to the real one; the feature code is the same.", "测试站连的是每天复制的数据库副本，主站连的是正式数据库，功能代码完全一样。")),
-    "06/.env.example": E(
-      L("A blank form listing every secret key: which keys are needed and what each is for, without the real values.", "密钥清单的“空白表格”：列出需要哪些密钥、每个做什么用，但不写真实的值。"),
-      L("MAP_API_KEY= (key for the map service), DATABASE_URL= (where the database is). The real values live only on the server and in GitHub Secrets.", "MAP_API_KEY=（地图服务的密钥）、DATABASE_URL=（数据库地址）。真实的值只存在服务器和 GitHub Secrets 里。")),
-
-    /* 07 */
+      L("Connects every repo's access.ts to the server database: production to the real database, staging to the staging database. On release it also runs every repo's migrations/. It stores no data and does not choose between fake and real data; access.ts does that.", "把各仓库的 access.ts 接到服务器数据库：主站接正式数据库，测试站接测试数据库。上线时还负责执行各仓库的 migrations/。它不存数据，也不决定用假数据还是真实数据，那是 access.ts 决定的。"),
+      L("After release, feature A calls listRecords(); access.ts reads the records from the production database through database/. On staging the same code reads the fake data in the staging database.", "上线后功能 A 调用 listRecords()，access.ts 经过 database/ 从正式数据库读出记录；同一段代码在测试站读的是测试数据库里的假数据。")),
     "07/sync/": E(L("The scripts that carry things between main and the sub-repos.", "在主仓库和子仓库之间“搬东西”的脚本。"), L("A sub-repo changed → bring it in; the rules changed → send them out.", "子仓库有更新 → 拉进来；规则有更新 → 推出去。")),
     "07/sync/pull.ts": E(
       L("Brings every sub-repo's newest content into main.", "把各子仓库的最新内容拉进主仓库。"),
@@ -301,16 +296,15 @@
     "07/sync/push-shared.ts": E(
       L("Puts together each sub-repo's _shared/ folder and sends it out.", "整理好每个子仓库的 _shared/ 文件夹，发给它们。"),
       L("RULES.md changes; push-shared.ts puts the new rules into every sub-repo's _shared/RULES.md.", "RULES.md 一改，push-shared.ts 就把新规则放进所有子仓库的 _shared/RULES.md。")),
-    "07/scripts/": E(L("Scripts that run on the server.", "在服务器上运行的脚本。"), L("Deploying, backing up, copying the database every day.", "部署、备份、每天复制数据库。")),
+    "07/scripts/": E(L("Scripts that run on the server.", "在服务器上运行的脚本。"), L("Deploying, backing up, filling the staging database.", "部署、备份、填充测试数据库。")),
     "07/scripts/deploy.sh": E(
       L("Releases the site in one go: backs up first, then updates the site; if anything fails, it goes back to the last version.", "一键上线：先备份，再更新网站；出错就自动退回上一版。"),
       L("Every Friday the production release runs this.", "每周五主站更新时，跑的就是它。")),
     "07/scripts/migrate.ts": E(
       L("Adds the new columns from every migrations/ folder to the real database, in order.", "按顺序把各处 migrations/ 里新加的列，真正加到数据库里。"),
       L("<app>-login added a phone column; on release, migrate.ts adds it to the real database.", "<app>-login 加了“电话”一列，上线时 migrate.ts 把这一列真正加到数据库里。")),
-    "07/scripts/copy-to-staging.sh": E(L("Every day, copies the real database for the staging site, replacing yesterday's copy.", "每天把正式数据库复制一份给测试站，覆盖前一天的副本。"), L("It runs at 3 a.m., so staging shows real data up to yesterday.", "每天凌晨 3 点执行，测试站上看到的就是截至昨天的真实数据。")),
-    "07/scripts/collect/": E(L("Programs that gather data on their own (optional).", "自动采集数据的程序（可选）。"), L("Once a week, a script fetches new records from an outside website and adds them to a table.", "每周一次，脚本自动从外部网站抓取新数据，写进数据表。")),
-    "07/scripts/backup.sh": E(L("Backs up the real database.", "备份正式数据库。"), L("Every night at 2 a.m. it saves one copy of the real database and keeps the last 3 days: one copy per day. On the 4th night the oldest copy is deleted.", "每晚 2 点自动备份一份正式数据库，保留最近 3 天，每天一份；第 4 天生成新备份时，自动删掉最旧的那份。")),
+    "07/scripts/fill-staging.ts": E(L("Fills the staging database with the fake data from _shared/mock/, so staging never holds real data.", "用 _shared/mock/ 的假数据填充测试数据库，测试站上永远没有真实数据。"), L("After a new column is added, it refills staging so the fake data has the new column too.", "加了新列以后重新填充一次，测试站的假数据里也就有了这一列。")),
+    "07/scripts/backup.sh": E(L("Backs up the real database every night and keeps three copies.", "每晚备份正式数据库，只留三份。"), L("Three copies at any time: one under 1 day old, one under 3 days, one under 7 days. If data goes wrong, go back a day, a few days or a week.", "任何时候都有三份：1 天内、3 天内、7 天内各一份。数据出问题时，可以退回到一天前、几天前或一周前。")),
     "07/.github/workflows/": E(L("Automatic jobs on GitHub: they run by themselves when their moment comes.", "GitHub 上的“自动任务”：条件一到就自己运行，不用人动手。"), L("Someone merges a change → sync runs → staging is deployed.", "有人合并了改动 → 自动同步 → 自动部署测试站。")),
     "07/.github/workflows/sync.yml": E(
       L("As soon as a sub-repo merges a change, pulls it into main and updates staging.", "子仓库一合并改动，就自动拉进主仓库，并更新测试站。"),
@@ -339,8 +333,8 @@
     g05: E(
       L("Every feature's tables, gathered automatically. Features read each other's data here, read-only.", "所有功能的数据表，自动汇总在这里。功能之间通过这里只读地使用彼此的数据。"),
       L("Feature D needs the records of features A and B, and reads both here.", "功能 D 要用功能 A 和功能 B 的记录，就在这里读。")),
-    g06: E(L("The connection to the server database and the list of every key. Only main has these.", "连接服务器数据库的部分，以及所有密钥的清单。只有主仓库有。"),
-      L("On staging and production, every access.ts reaches the server database through database/; the database address comes from the keys on the server.", "在测试站和主站，各处的 access.ts 都通过 database/ 连到服务器数据库；数据库地址来自服务器上的密钥。")),
+    g06: E(L("The connection to the server database. Only main has it.", "连接服务器数据库的部分，只有主仓库有。"),
+      L("On staging and production, every access.ts reaches the server database through database/.", "在测试站和主站，各处的 access.ts 都通过 database/ 连到服务器数据库。")),
     g07: E(
       L("Scripts and automatic tasks: bring sub-repo changes into main, publish the site, back up the database, run checks.", "脚本和自动任务：把子仓库的更新拉进主仓库、发布网站、备份数据库、自动检查。"),
       L("A change is merged at 10:00 → main pulls it in → staging updates → the developer checks it and updates the work log on the portal → Friday it goes live.", "10:00 合并改动 → 主仓库拉取 → 测试站更新 → 开发者检查后在 portal 更新工作日志 → 周五上线。")),
