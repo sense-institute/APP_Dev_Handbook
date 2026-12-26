@@ -274,10 +274,10 @@
       L("feature_b_favorites: the items each user saved in feature B.", "feature_b_favorites：用户在功能 B 里收藏的条目。")),
     "03/data/collect/": E(
       L("Optional. Scripts that fetch data on a schedule from outside websites or APIs and write it through access.ts into tables defined in schema.ts. During development they write into fake data; on the server, into the real database.", "可选。定期从外部网站或 API 抓取数据的脚本，通过 access.ts 写进 schema.ts 里定义的表。开发时写进假数据，在服务器上写进真实数据库。"),
-      L("Once a week, a script fetches new activities from an outside website and writes them into feature_a_activities.", "每周一次，脚本从外部网站抓取新活动，写进 feature_a_activities 表。")),
+      L("Every day, AI reads event websites and writes family activities into feature_a_activities; every hour, a weather API fills feature_a_weather.", "每天由 AI 读活动网站，把亲子活动写进 feature_a_activities；每小时从天气 API 取一次天气，写进 feature_a_weather。")),
     "03/data/import/": E(
       L("Optional. Scripts that load a spreadsheet the team prepared, through access.ts, into tables defined in schema.ts. The spreadsheet itself stays out of GitHub.", "可选。把团队整理好的表格通过 access.ts 导入 schema.ts 里定义的表。表格本身不放进 GitHub。"),
-      L("The team finishes a product list in Excel; import/products.ts loads it into feature_a_products on the server.", "团队在 Excel 里整理好产品清单，import/products.ts 在服务器上把它导入 feature_a_products 表。")),
+      L("A partner shop sends a spreadsheet of toys and books; import/products.ts matches its columns to feature_a_products and loads it.", "合作商家发来玩具、绘本的表格，import/products.ts 把表格的列对上 feature_a_products，再导入进去。")),
     "03/data/sources.md": E(
       L("One line per table: where its data comes from and whether it may be used publicly.", "每张表一行：数据从哪来、能不能公开使用。"),
       L("feature_a_records: users; feature_a_activities: collected weekly from an outside website, free to use.", "feature_a_records：用户产生；feature_a_activities：每周从外部网站采集，可以公开使用。")),
