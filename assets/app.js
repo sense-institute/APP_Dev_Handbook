@@ -648,7 +648,7 @@
     if (n.startsWith(".env")) return "key";
     if (is("adapter", "database")) return "plug";
     if (is("pipeline", "collect")) return "conveyor";
-    if (is("export-shared.ts", "pull.ts", "push-shared.ts", "generate.ts")) return "export";
+    if (is("export-shared.ts", "pull.ts", "push-shared.ts", "generate-app.ts", "generate-data.ts")) return "export";
     if (is("scripts") || /\.(sh)$/.test(n) || is("migrate.ts")) return "terminal";
     if (is("docs")) return "docs";
     if (n.endsWith(".md")) return "doc";

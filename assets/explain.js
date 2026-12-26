@@ -290,9 +290,12 @@
     "07/sync/pull.ts": E(
       L("Brings every sub-repo's newest content into main.", "把各子仓库的最新内容拉进主仓库。"),
       L("A change is merged in <app>-login; pull.ts copies the new login/ into main.", "<app>-login 合并了改动，pull.ts 把新的 login/ 复制进主仓库。")),
-    "07/sync/generate.ts": E(
-      L("Builds app/ from the page map (pages/sitemap.ts): for each address, which small app's page goes where, and who may see it. It also builds docs/data.md from every repo's schema.ts.", "根据页面地图（pages/sitemap.ts）自动生成 app/：每个网址放哪个小 App 的哪个页面、谁能看。同时根据各仓库的 schema.ts 生成 docs/data.md。"),
-      L("siteframe_vis adds a page to sitemap.ts; generate.ts adds it to app/.", "siteframe_vis 在 sitemap.ts 里加了一个页面，generate.ts 就会在 app/ 里生成它。")),
+    "07/sync/generate-app.ts": E(
+      L("Builds app/ from the page map (pages/sitemap.ts): for each address, which small app's page goes where, and who may see it.", "根据页面地图（pages/sitemap.ts）自动生成 app/：每个网址放哪个小 App 的哪个页面、谁能看。"),
+      L("siteframe_vis adds a page to sitemap.ts; generate-app.ts adds it to app/.", "siteframe_vis 在 sitemap.ts 里加了一个页面，generate-app.ts 就会在 app/ 里生成它。")),
+    "07/sync/generate-data.ts": E(
+      L("Builds docs/data.md from the schema.ts of login and every feature, so the table list always matches the real tables.", "根据 login 和各功能的 schema.ts 生成 docs/data.md，让表的目录永远和真实的表对得上。"),
+      L("Feature A adds a column to schema.ts; after the next sync, data.md shows the new column.", "功能 A 在 schema.ts 里加了一列，下次同步后 data.md 里就多了这一列。")),
     "07/sync/gather-data.ts": E(
       L("Copies a feature's data/ into <app>-feature-data whenever that feature merges a change.", "某个功能一合并改动，就把它的 data/ 复制进 <app>-feature-data。"),
       L("Feature A adds a column; a few minutes later <app>-feature-data/data/<feature-a>/ has it, and push-shared.ts sends the new fake data to every repo.", "功能 A 加了一列，几分钟后 <app>-feature-data/data/<feature-a>/ 里也有了，再由 push-shared.ts 把新的假数据发到每个仓库。")),
