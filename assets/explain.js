@@ -283,7 +283,6 @@
       L("feature_a_records: users; feature_a_activities: collected weekly from an outside website, free to use.", "feature_a_records：用户产生；feature_a_activities：每周从外部网站采集，可以公开使用。")),
 
     /* 06 */
-    "06/external/": E(L("Code that talks to outside services, one file per service.", "和外部服务打交道的代码，每个服务一个文件。"), L("maps.ts asks a map service for distances; email.ts sends confirmation emails; storage.ts keeps uploaded pictures.", "maps.ts 调用地图服务算距离；email.ts 发确认邮件；storage.ts 存上传的图片。")),
     "06/database/": E(
       L("Connects the website to the real database. During development features use fake data instead.", "让网站连上真实数据库。开发时各功能用假数据，不用它。"),
       L("Staging connects to the daily copy of the database, production to the real one; the feature code is the same.", "测试站连的是每天复制的数据库副本，主站连的是正式数据库，功能代码完全一样。")),
@@ -340,8 +339,8 @@
     g05: E(
       L("Every feature's tables, gathered automatically. Features read each other's data here, read-only.", "所有功能的数据表，自动汇总在这里。功能之间通过这里只读地使用彼此的数据。"),
       L("Feature D needs the records of features A and B, and reads both here.", "功能 D 要用功能 A 和功能 B 的记录，就在这里读。")),
-    g06: E(L("Everything that needs a secret key: outside services, the connection to the real database, and the list of keys. Only main has these.", "所有需要密钥的东西：外部服务、连接真实数据库的部分、密钥清单。只有主仓库有。"),
-      L("Sending a confirmation email needs the email service's key, which only main holds. During development, sub-repos use a fake email sender.", "发确认邮件要用邮件服务的密钥，这个密钥只在主仓库里。子仓库开发时用的是假的发信器。")),
+    g06: E(L("The connection to the server database and the list of every key. Only main has these.", "连接服务器数据库的部分，以及所有密钥的清单。只有主仓库有。"),
+      L("On staging and production, every access.ts reaches the server database through database/; the database address comes from the keys on the server.", "在测试站和主站，各处的 access.ts 都通过 database/ 连到服务器数据库；数据库地址来自服务器上的密钥。")),
     g07: E(
       L("Scripts and automatic tasks: bring sub-repo changes into main, publish the site, back up the database, run checks.", "脚本和自动任务：把子仓库的更新拉进主仓库、发布网站、备份数据库、自动检查。"),
       L("A change is merged at 10:00 → main pulls it in → staging updates → the developer checks it and updates the work log on the portal → Friday it goes live.", "10:00 合并改动 → 主仓库拉取 → 测试站更新 → 开发者检查后在 portal 更新工作日志 → 周五上线。")),

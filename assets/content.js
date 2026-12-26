@@ -120,8 +120,7 @@
           { n: "<feature-b>/", src: "data", sh: "yes", d: L("Pulled from <feature-b>/data/.", "从 <feature-b>/data/ 自动拉取。") },
         ] },
       ] },
-      { n: "external", hub: "EXT", g: "ext", label: L("06 External services & database", "06 外部服务与数据库"), virtual: true, src: "main", d: L("Outside services, the database connection and their keys. Nothing here is shared.", "外部服务、数据库连接和密钥，这里的内容都不共享。"), c: [
-        { n: "external/", src: "main", sh: "no", d: L("Code that calls outside services such as maps, AI, email and file storage. One file per service; keys come from environment variables.", "调用外部服务的代码，例如地图、AI、邮件、图片存储。每个服务一个文件，统一从环境变量读取密钥。") },
+      { n: "external", hub: "EXT", g: "ext", label: L("06 Database & keys", "06 数据库与密钥"), virtual: true, src: "main", d: L("The connection to the server database and the list of keys. Only main has these; nothing here is shared.", "连接服务器数据库的部分和密钥清单。只有主仓库有，这里的内容都不共享。"), c: [
         { n: "database/", src: "main", sh: "no", d: L("Connects every access.ts to the real database on the server, on staging and production. Standalone runs use fake data instead.", "把各处的 access.ts 接到服务器上的真实数据库，用于测试站和主站。独立运行时用假数据代替。") },
         { n: ".env.example", src: "main", d: L("Name and note for every key, with no real values. Real values live only in GitHub Secrets and on the server.", "所有密钥的名称和说明，不含真实值。真实值只在 GitHub Secrets 和服务器上。") },
       ] },
@@ -387,7 +386,7 @@
     { ul: [
       L("Other features' code and tables: features never depend on each other.", "其他功能的代码和数据表：功能之间互不依赖。"),
       L("`docs/ops.md`: servers, deploy, backups, monitoring accounts.", "`docs/ops.md`：服务器、部署、备份、监控账号。"),
-      L("`.env`, keys, and the code in `external/`.", "`.env`、密钥，以及 `external/` 里外部服务的实现。"),
+      L("`.env` and keys.", "`.env` 和密钥。"),
       L("Sync scripts, deploy scripts and workflows.", "同步脚本、部署脚本、workflow。"),
       L("Real data.", "真实数据。"),
     ] },
@@ -717,8 +716,8 @@ export default guard(["user", "admin"], () => (
         { p: L("Main's `data/` is an automatic copy of the shared data repo (chapter 3.5), like `siteframe_vis/` and `login/`. The connection to the real database sits in External services (2.5). The rest of this chapter covers data across the whole project.", "主仓库的 `data/` 是共用数据仓库的自动复制（见 3.5），和 `siteframe_vis/`、`login/` 一样。连接真实数据库的部分放在外部服务（见 2.5）。本章其余部分讲整个项目的数据规则。") },
         { tree: "MAIN", node: "data" },
       ].concat(dataBlocks) },
-      { id: "2.5", who: ["owner"], title: L("External services and the database connection", "外部服务与数据库连接"), blocks: [
-        { p: L("Every outside service (maps, AI, email, file storage) is called from main's `external/`, the real database is reached through main's `database/`, and every key lives only in GitHub Secrets and on the server. Sub-repos never see either; their mock adapters stand in during standalone runs.", "所有外部服务（地图、AI、邮件、图片存储）都从主仓库的 `external/` 调用，真实数据库通过主仓库的 `database/` 连接，所有密钥只存在 GitHub Secrets 和服务器上。子仓库看不到这两样东西；独立运行时由模拟适配器代替。") },
+      { id: "2.5", who: ["owner"], title: L("Database connection and keys", "数据库连接与密钥"), blocks: [
+        { p: L("The real database is reached through main's `database/`, and every key lives only in GitHub Secrets and on the server. A repo that calls an outside service writes that code itself and reads the key from an environment variable; during development it uses a fake answer.", "真实数据库通过主仓库的 `database/` 连接，所有密钥只存在 GitHub Secrets 和服务器上。哪个仓库要调用外部服务，就在自己仓库里写调用代码，从环境变量读密钥；开发时用假的返回结果。") },
         { tree: "MAIN", node: "external" },
       ] },
       { id: "2.6", who: ["owner"], title: L("Release, automation and monitoring", "上线、自动化与监控"), blocks: [
@@ -775,7 +774,7 @@ export default guard(["user", "admin"], () => (
     ["feat", "03", "features/", L("Copies of every feature repo", "各功能仓库的副本"), L("feature teams", "各功能开发团队")],
     ["app", "04", "app/", L("Site index, generated", "网站目录，自动生成"), L("script", "脚本")],
     ["data", "05", "feature-data/", L("Copy of the feature data repo", "功能数据汇总仓库的副本"), L("automatic", "自动")],
-    ["ext", "06", "external/ · database/", L("Outside services, database connection, keys", "外部服务、数据库连接、密钥"), L("main", "主仓库")],
+    ["ext", "06", "database/ · .env.example", L("Database connection, keys", "数据库连接、密钥"), L("main", "主仓库")],
     ["ops", "07", "sync/ · scripts/ · .github/", L("Sync, deploy, automatic checks", "同步、部署、自动检查"), L("main", "主仓库")],
   ];
 
