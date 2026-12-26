@@ -27,7 +27,7 @@
     vis: { ink: "var(--accent)", tag: L("auto-copy ← <app>-siteframe_vis", "自动复制 ← <app>-siteframe_vis"), copy: "<app>-siteframe_vis" },
     login: { ink: "var(--accent)", tag: L("auto-copy ← <app>-login", "自动复制 ← <app>-login"), copy: "<app>-login" },
     feature: { ink: "var(--accent)", tag: L("auto-copy ← <app>-feature-*", "自动复制 ← <app>-feature-*"), copy: "<app>-feature-*" },
-    data: { ink: "var(--accent)", tag: L("auto-copy ← <app>-data", "自动复制 ← <app>-data"), copy: "<app>-data" },
+    data: { ink: "var(--accent)", tag: L("auto-copy ← <app>-feature-data", "自动复制 ← <app>-feature-data"), copy: "<app>-feature-data" },
     shared: { ink: "var(--accent)", tag: L("pushed by main · read-only", "主仓库推送 · 只读") },
   };
   const OWNER = {
@@ -51,12 +51,17 @@
   ];
   const EXTRA = {
     "02/data/": DATA_FLOW,
+    "05/data/": [
+      { open: true, h: L("How the gathering works", "自动汇总怎么运作") },
+      { ol: [
+        L("A feature merges a change to its data/.", "某个功能合并了 data/ 的改动。"),
+        L("<app>-feature-data pulls its schema.ts, access.ts and mock/ automatically.", "<app>-feature-data 自动拉取它的 schema.ts、access.ts、mock/。"),
+        L("Main sends them to every repo's _shared/mock/feature-data/.", "主仓库把它们推送到每个仓库的 _shared/mock/feature-data/。"),
+        L("Other features read the fake data during development; after release the same read functions read the real data on the server.", "其他功能开发时读假数据；上线后，同样的读取方法读服务器上的真实数据。"),
+      ] },
+    ],
     "03/data/": DATA_FLOW,
-    "05/data/schema.ts": DATA_FLOW,
     "01/pages/sitemap.ts": chap("2.3", [6, 7, 8]),
-    "05/data/mock/": sec("data", [11, 12]),
-    "05/data/migrations/": sec("data", [15, 16, 17]),
-    "05/data/access.ts": sec("data", [0, 1]),
     "06/database/": sec("data", [2, 3, 4]),
     "07/sync/push-shared.ts": chap("4.2", [2, 3, 4]).concat(sec("shared", [2, 3])),
     "07/scripts/copy-to-staging.sh": sec("data", [4]),
@@ -72,7 +77,7 @@
       { id: "vis", n: L("Screen and face", "屏幕和表盘"), f: "01 siteframe_vis/", sub: true },
       { id: "login", n: L("Fingerprint sensor", "屏下指纹传感器"), f: "02 login/", sub: true },
       { id: "feat", n: L("App modules", "功能模组"), f: "03 <feature-a>/", sub: true },
-      { id: "data", n: L("Preloaded data (product info, etc.)", "预装数据（产品信息等）"), f: "04 data/", sub: true },
+      { id: "data", n: L("Data hub (every module's data)", "数据中心（汇总各模组的数据）"), f: "04 feature-data/", sub: true },
       { id: "app", n: L("Logic board", "主板"), f: "05 app/" },
       { id: "ext", n: L("Bluetooth", "蓝牙"), f: L("06 External services", "06 外部服务与数据库") },
     ],
@@ -87,8 +92,8 @@
         p: L("Right under the screen, it knows who is using the watch. The first time you record a fingerprint, it stores the owner: registering writes the user tables.", "就在屏幕下面，认出是谁在用这块表；第一次录指纹时存下主人资料：注册时写进用户表。") },
       { scene: 0, mode: "open", on: ["feat"], h: L("App modules → <feature-a>/", "功能模组 → <feature-a>/"),
         p: L("Steps, alarm, a list, a map: each feature is one module. It shows in the place the face keeps for it and keeps its own records.", "计步、闹钟、列表、地图：每个功能是一个模组，显示在表盘给它留的位置，各自记自己的数据。") },
-      { scene: 0, mode: "open", on: ["data"], h: L("Preloaded data → data/", "预装数据（产品信息等）→ data/"),
-        p: L("Data put in at the factory, like product info, time zones and maps: every module can read it, none can change it. For us: the offline data we import, such as product info, venues and school lists.", "出厂时就装好的数据，比如产品信息、时区表、地图：每个模组都能读，但都不能改。对我们来说就是导入的离线数据，比如产品信息、场地、学校名单。") },
+      { scene: 0, mode: "open", on: ["data"], h: L("Data hub → feature-data/", "数据中心 → feature-data/"),
+        p: L("Every module's records are copied here automatically; a module that needs another module's data reads it here and never touches that module. For us: every feature's tables, gathered for the other features.", "每个模组记下的数据都自动汇总到这里；一个模组要用别的模组的数据，就来这里读，不碰对方。在网站里就是所有功能的数据表，汇总起来给其他功能用。") },
       { scene: 0, mode: "open", on: ["app"], h: L("Logic board → app/", "主板 → app/"),
         p: L("Wires screen, modules and sensors together. Press the crown and the board decides which module opens; on the site, the address decides which page.", "把屏幕、模组、传感器连起来。按下表冠，主板决定打开哪个模组；网站里就是网址决定显示哪一页。") },
       { scene: 0, mode: "open", on: ["ext"], h: L("Bluetooth → 06", "蓝牙 → 06"),
@@ -96,7 +101,7 @@
       { scene: 0, mode: "open", on: ["docs", "flow"], h: L("Manual and assembly line → 00, 07", "说明书和流水线 → 00、07"),
         p: L("Not inside the watch. The manual tells everyone the rules; the assembly line brings new parts in from the factories, fits them, and sends the watch out.", "不在表里面。说明书告诉大家规则；流水线把各工厂送来的新零件运进来、装好，再把表送出去。") },
       { scene: 1, mode: "open", on: ["app", "login", "feat", "data", "vis"], route: ["app", "login", "app", "feat", "data", "feat", "vis"], h: L("Press the crown", "按下表冠"),
-        p: L("User A opens /items. The board routes it, the fingerprint says “regular user”, feature A’s module reads the list with the preloaded product info, and the screen shows it.", "用户 A 打开 /items：主板接到请求，指纹确认是普通用户，功能 A 的模组读出条目列表和预装的产品信息，屏幕显示出来。") },
+        p: L("User A opens /items. The board routes it, the fingerprint says “regular user”, feature A’s module reads the list together with feature B’s data from the data hub, and the screen shows it.", "用户 A 打开 /items：主板接到请求，指纹确认是普通用户，功能 A 的模组读出条目列表，再从数据中心读到功能 B 的数据，屏幕显示出来。") },
       { scene: 1, mode: "closed", on: ["vis"], screen: true, h: L("The screen shows the list", "屏幕显示条目列表"),
         p: L("User A only sees the finished screen. All the parts worked together in under a second.", "用户 A 只看到拼好的屏幕，所有零件在不到一秒内一起完成了这件事。") },
       { scene: 2, mode: "incoming", on: ["vis", "feat", "data", "login", "flow"], h: L("Parts arrive from the factories", "零件从工厂送来"),
@@ -115,8 +120,8 @@
       folder: "login/", items: copyOf(HB.TREES.LOGIN_REPO) },
     { id: "03", no: "03", title: L("<feature-a>/", "<feature-a>/"), src: "feature", owner: "feature", d: featureCopy.c[0].d,
       folder: "<feature-a>/", items: copyOf(HB.TREES.FEATURE_REPO) },
-    { id: "05", no: "04", title: L("data/", "data/"), src: "data", owner: "login", d: hub("data/").d,
-      folder: "data/", items: copyOf(HB.TREES.DATA_REPO) },
+    { id: "05", no: "04", title: L("feature-data/", "feature-data/"), src: "data", owner: "script", d: hub("feature-data/").d,
+      folder: "feature-data/", items: copyOf(HB.TREES.DATA_REPO) },
     /* app/: address entry points generated by a script from every sub-repo folder (Next.js needs it at the top level) */
     { id: "04", no: "05", title: L("app/", "app/"), src: "gen", owner: "script", d: hub("app/").d,
       info: chap("2.3", [0, 2, 3, 4, 5, 6, 7, 8, 9]), folder: "app/", items: hub("app/").c },
@@ -156,24 +161,11 @@
       { h: L("Can use, never change", "可以用，不能改") },
       { ul: [L("Everything in `_shared/`.", "`_shared/` 里的全部内容。")] },
     ] },
-    { id: "login", groups: ["02", "05"], blocks: [
-      { p: L("Looks after who you are and what you may do, and every table that more than one feature uses.", "负责“你是谁、你能做什么”，以及所有不止一个功能要用的共用表。") },
+    { id: "login", groups: ["02"], blocks: [
+      { p: L("Looks after who you are and what you may do, and the user tables.", "负责“你是谁、你能做什么”，以及用户相关的表。") },
       { h: L("Looks after", "负责") },
       { ul: [
         L("02 login/, in the `<app>-login` repo: sign-in, roles, the gatekeeper, and user tables (users, roles, profiles).", "02 login/，在 `<app>-login` 仓库里：登录、角色、门卫，以及用户相关的表（用户、角色、个人资料）。"),
-        L("04 data/, in the `<app>-data` repo: the shared tables. Only the login developer changes their columns, writes into them, and builds the screens that collect that data.", "04 data/，在 `<app>-data` 仓库里：共用表。只有登录开发能改表头、写入数据，并设计收集这些数据的界面。"),
-      ] },
-      { h: L("Data, in one line each", "数据分工，一句话") },
-      { ul: [
-        L("Shared tables (04 data/): the login developer.", "共用表（04 data/）：登录开发负责。"),
-        L("User tables (02 login/data/): the login developer.", "用户表（02 login/data/）：登录开发负责。"),
-        L("A feature's own tables (03 <feature>/data/): that feature's developer, in their own repo.", "某个功能自己的表（03 <功能>/data/）：那个功能的开发，在自己的仓库里负责。"),
-      ] },
-      { h: L("When a feature needs new shared information", "功能需要新的共用信息时") },
-      { ol: [
-        L("The feature developer asks you for it.", "功能开发向你提出需求。"),
-        L("You add the column or table in `<app>-data`, update `tables.md` and `mock/`, and add the field to the collection screen.", "你在 `<app>-data` 里加列或加表，更新 `tables.md` 和 `mock/`，并在收集界面上加上这一项。"),
-        L("Main copies it in; the feature starts reading it.", "主仓库自动复制过来，功能开始读取。"),
       ] },
     ] },
     { id: "feature", groups: ["03"], blocks: [
@@ -185,11 +177,11 @@
       ] },
       { h: L("Can read, never change", "可以读，不能改") },
       { ul: [
-        L("Shared tables (04 data/) and user tables: ask the login developer for anything new.", "共用表（04 data/）和用户表：需要新信息时向登录开发提出。"),
+        L("User tables, and other features' tables through 04 feature-data/.", "用户表，以及通过 04 feature-data/ 读到的其他功能的表。"),
         L("Everything in `_shared/`.", "`_shared/` 里的全部内容。"),
       ] },
       { h: L("Never", "不能做") },
-      { ul: [L("Reference another feature's code or tables.", "引用其他功能的代码或数据表。")] },
+      { ul: [L("Reference another feature's code, or read its tables directly instead of through feature-data/.", "引用其他功能的代码，或者绕过 feature-data/ 直接读它的表。")] },
     ] },
   ];
 
@@ -199,13 +191,13 @@
     subs: [
       { repo: "<app>-siteframe_vis", who: L("site frame", "全站外框") },
       { repo: "<app>-login", who: L("sign-in + user data", "登录 + 用户数据") },
-      { repo: "<app>-data", who: L("preloaded data", "预装数据") },
+      { repo: "<app>-feature-data", who: L("feature data", "功能数据汇总") },
       { repo: "<app>-feature-x", who: L("one feature", "一个功能") },
     ],
     upLabel: L("copied into main automatically", "自动复制到主仓库"),
     downLabel: L("main sends _shared/ back (read-only)", "主仓库推送 _shared/（只读）"),
     mainWho: L("main repo · assembles everything", "主仓库 · 总装"),
-    copied: L("Copied in", "复制进来的"), copiedList: L("siteframe_vis/  login/  data/  <feature-a>/", "siteframe_vis/  login/  data/  <feature-a>/"),
+    copied: L("Copied in", "复制进来的"), copiedList: L("siteframe_vis/  login/  feature-data/  <feature-a>/", "siteframe_vis/  login/  feature-data/  <feature-a>/"),
     own: L("Main's own", "主仓库自己的"), ownList: L("Main_docs · external services & database · auto_workflow", "Main_docs · 外部服务与数据库 · auto_workflow"),
     gen: L("Written by script", "脚本自动生成"), genList: L("app/ (from siteframe_vis + every feature)", "app/（根据 siteframe_vis 和各功能生成）"),
     staging: L("Staging", "测试站"), stagingWhen: L("updates on every change", "每次改动自动更新"),
@@ -217,7 +209,7 @@
     main: { name: "<app>-main", owner: "pm", gid: "root" },
     vis: { name: "<app>-siteframe_vis", owner: "web", gid: "01", tree: "VIS_REPO", mainFolder: "siteframe_vis/" },
     login: { name: "<app>-login", owner: "login", gid: "02", tree: "LOGIN_REPO", mainFolder: "login/" },
-    data: { name: "<app>-data", owner: "login", gid: "05", tree: "DATA_REPO", mainFolder: "data/" },
+    data: { name: "<app>-feature-data", owner: "script", gid: "05", tree: "DATA_REPO", mainFolder: "feature-data/" },
     feature: { name: "<app>-feature-x", owner: "feature", gid: "03", tree: "FEATURE_REPO", mainFolder: "<feature-a>/" },
   };
   const TEAM_REPO = { pm: "main", web: "vis", login: "login", feature: "feature" };

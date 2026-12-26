@@ -12,7 +12,7 @@
       L("The front page of the project. Anyone new reads this first.", "项目的“首页说明”，第一次接触项目的人先读它。"),
       L("Three parts: what the app is, who it is for and who funds it, with the site, staging and handbook links; a table of teams, sub-repos and managers; the rules for taking part (PR → smoke tests → manager merges → check on staging → update the work log on the portal and the README → Friday release).", "三部分：项目简介（做什么、给谁用、经费来源，附主站、测试站和手册网址）；团队与功能表（团队、子仓库、负责什么、manager）；参与规则（提 PR → 通过冒烟测试 → manager 合并 → 测试站检查 → 在 portal 更新工作日志和 README → 周五上线）。")),
     "00/RULES.md": E(
-      L("The rules everyone follows, in twelve short lines. A copy lands in every sub-repo's _shared/.", "所有人都要遵守的 12 条规则，每条一句话。会复制到每个子仓库的 _shared/ 里。"),
+      L("The rules everyone follows, in thirteen short lines. A copy lands in every sub-repo's _shared/.", "所有人都要遵守的 13 条规则，每条一句话。会复制到每个子仓库的 _shared/ 里。"),
       L("For example: “never change another repo's code or tables”; “you may use datasets and code in _shared/, but copy code into your own repo instead of importing it, because its owner may change it at any time”.", "比如“禁止跨仓库修改别人的代码和数据表”“可以用 _shared/ 里别人的数据集和代码，但代码建议复制一份，不要直接引用，因为别人随时可能修改”。")),
     "*:data.md": E(
       L("Every table in the project and every column of each table, made from each repo's schema.ts. Before building, look here to see which data exists and what each column holds.", "全项目所有数据表和每张表的列，由各仓库的 schema.ts 自动生成。开发前先看这里：有哪些数据、每一列存什么。"),
@@ -32,7 +32,7 @@
 
     /* _shared/ in every sub-repo */
     "*:_shared/": E(
-      L("The shared cupboard inside each sub-repo, filled by main: project intro, rules, the page templates, notes and fake data for the preloaded data. Use it; never change it.", "每个子仓库里的“公共资料柜”，由主仓库自动放进来：项目说明、规则、页面样板、预装数据说明和假数据等。只能看和用，不能改。"),
+      L("The shared cupboard inside each sub-repo, filled by main: project intro, rules, the page templates, and the fake data of login and every feature. Use it; never change it.", "每个子仓库里的“公共资料柜”，由主仓库自动放进来：项目说明、规则、页面样板、login 和所有功能的假数据等。只能看和用，不能改。"),
       L("A developer who wants to know “which slots does the home page have?” opens _shared/preview/home.html. To test with fake users, they use _shared/mock/login/.", "想知道“首页有哪几个空位”，打开 _shared/preview/home.html 就行；要用假用户测试，直接用 _shared/mock/login/。")),
 
     /* names that mean the same everywhere */
@@ -42,9 +42,9 @@
     "*:login_AI_README.md": E(
       L("Notes for AI that only apply to this repo. Everything general is in _shared/AI_README.md and _shared/RULES.md.", "只写这个仓库特有的 AI 注意事项；通用的内容在 _shared/AI_README.md 和 _shared/RULES.md 里。"),
       L("Never store plain passwords; read and write data only through data/access.ts; a parent may only see their own children; any change to who may open what needs a smoke test; user tables only gain columns.", "不保存明文密码；读写数据只通过 data/access.ts；家长只能看到自己的孩子；改了权限一定要加冒烟测试；用户表只加列，不删不改名。")),
-    "*:data_AI_README.md": E(
+    "*:feature-data_AI_README.md": E(
       L("Notes for AI that only apply to this repo. Everything general is in _shared/AI_README.md and _shared/RULES.md.", "只写这个仓库特有的 AI 注意事项；通用的内容在 _shared/AI_README.md 和 _shared/RULES.md 里。"),
-      L("Only preloaded and collected data lives here; when data changes, update schema.ts and mock/ in the same PR.", "这里只放预装数据和采集来的数据；改了数据，在同一个 PR 里更新 schema.ts 和 mock/。")),
+      L("Everything here is pulled automatically; never edit data/ by hand. To change a table, change it in its feature repo.", "这里的内容都是自动拉取的，不手动修改 data/。要改表，去对应的功能仓库改。")),
     "*:feature-<name>_AI_README.md": E(
       L("Notes for AI that only apply to this repo. Everything general is in _shared/AI_README.md and _shared/RULES.md.", "只写这个仓库特有的 AI 注意事项；通用的内容在 _shared/AI_README.md 和 _shared/RULES.md 里。"),
       L("Table names start with the feature name; the feature goes only in the part of the page the page map gives it; copy code from _shared/ instead of importing it.", "表名以功能名开头；只放进页面地图给的那一块；用 _shared/ 里的代码要复制一份，不要直接引用。")),
@@ -254,34 +254,37 @@
     "04/api/<feature>/": E(
       L("Where every feature's endpoints start: login first checks whether the user may use it, then the feature's own code runs.", "各功能接口的入口：先由 login 检查用户有没有权限，通过后再交给功能自己的代码。"),
       L("A call to /api/items/… is checked by login, then handed to feature A.", "有人调用 /api/items/…，先由 login 检查权限，通过后交给功能 A 处理。")),
-    "05/data/schema.ts": E(
-      L("The preloaded tables written as code: which columns each table has.", "预装数据表用代码写出来：每张表有哪些列。"),
-      L("products has id, name, price and source.", "products 表有 id、name、price、source 四列。")),
-    "05/data/migrations/": E(
-      L("A record of every column added to the preloaded tables, one file per change. Made by a tool.", "预装数据表加列的记录，一次修改一个文件。由工具自动生成。"),
-      L("0002_add_category.sql: “add a category column to products”.", "0002_add_category.sql：“给 products 表加一列 category（类别）”。")),
-    "05/data/access.ts": E(
-      L("Every feature reads preloaded data through this file.", "所有功能都通过这个文件读取预装数据。"),
-      L("Feature A calls getProducts() and gets the product list.", "功能 A 调用 getProducts()，就拿到产品列表。")),
-    "05/data/mock/": E(
-      L("Fake preloaded data for development and tests, one file per table.", "开发和测试用的假预装数据，每张表一个文件。"),
-      L("products.json holds 20 made-up products.", "products.json 里有 20 个编出来的产品。")),
-    "05/data/": E(
-      L("The same four things every repo's data/ has: schema.ts, migrations/, access.ts and mock/.", "和每个仓库的 data/ 一样的四样东西：schema.ts、migrations/、access.ts、mock/。"),
-      L("Feature A opens data/access.ts and calls getProducts().", "功能 A 打开 data/access.ts，调用 getProducts()。")),
-    "05/import/": E(
-      L("Scripts that load a spreadsheet the team prepared into the server database once. The spreadsheet itself stays out of GitHub.", "把团队整理好的表格一次性导入服务器数据库的脚本。表格本身不放进 GitHub。"),
-      L("The team finishes a product list in Excel; import/products.ts reads it on the server and writes it into products.", "团队在 Excel 里整理好产品清单，import/products.ts 在服务器上读取它，写进 products 表。")),
-    "05/sources.md": E(
-      L("One line per dataset: where it comes from, who prepared it, how often it updates, and whether it may be used publicly.", "每份数据一行：从哪来、谁整理的、多久更新、能不能公开使用。"),
-      L("products: from the team's spreadsheet, prepared by Wang, updated once a month, free to use.", "products：来自团队整理的表格，王同学整理，每月更新一次，可以公开使用。")),
-    "05/collect/": E(
-      L("Scripts that collect data automatically from outside sources. Main runs them on the server on a schedule; during development they run on fake data.", "自动采集数据的脚本，从外部来源抓取数据。由主仓库在服务器上定时运行；开发时用假数据测试。"),
-      L("Once a week, a script fetches new products from an outside website and adds them to products.", "每周一次，脚本从外部网站抓取新产品，写进 products 表。")),
     "05/README.md": E(
-      L("The preloaded data's description: which tables exist and which features read them.", "预装数据的说明：有哪些表、被哪些功能读取。"),
-      L("products: read by feature A and feature B.", "products（产品信息表）：被功能 A 和功能 B 读取。")),
-    "05/tests/smoke/": E(L("Smoke tests for the preloaded data.", "预装数据的冒烟测试。"), L("Every table and column in schema.ts has a comment, and fake data in mock/.", "schema.ts 里每张表、每一列都有注释，在 mock/ 里都有假数据。")),
+      L("Generated list of every feature table: which feature it comes from and which features read it. Look here before stopping or changing a feature.", "自动生成的功能表目录：来自哪个功能、被哪些功能读取。停掉或修改一个功能之前先看这里。"),
+      L("feature_a_records: from feature A, read by feature D.", "feature_a_records：来自功能 A，被功能 D 读取。")),
+    "05/data/": E(
+      L("Every feature's data/, pulled here automatically, one folder per feature. Nobody edits it by hand.", "每个功能的 data/ 自动拉取到这里，一个功能一个文件夹，没有人手动修改。"),
+      L("Feature A merges a new column; a few minutes later data/<feature-a>/ has it too.", "功能 A 合并了一个新列，几分钟后 data/<feature-a>/ 里也有了。")),
+    "05/data/<feature-a>/": E(
+      L("Copy of feature A's data/: its tables, how to read them, and its fake data.", "功能 A 的 data/ 的副本：它的表、读取方法和假数据。"),
+      L("Feature D needs feature A's records, so it reads them from here.", "功能 D 要用功能 A 的记录，就从这里读。")),
+    "05/data/<feature-a>/schema.ts": E(
+      L("Feature A's tables and the comment on every column, copied from feature A.", "功能 A 的表和每一列的注释，从功能 A 复制过来。"),
+      L("feature_a_records has id, user_id, item_id and created_at.", "feature_a_records 表有 id、user_id、item_id、created_at 四列。")),
+    "05/data/<feature-a>/access.ts": E(
+      L("The read functions other features use for feature A's data. Read only: writing stays with feature A.", "其他功能读取功能 A 数据的方法。只能读，写入只能由功能 A 自己做。"),
+      L("Feature D calls listRecords() and gets feature A's records.", "功能 D 调用 listRecords()，就拿到功能 A 的记录。")),
+    "05/data/<feature-a>/mock/": E(
+      L("Feature A's fake data, used by other features during development.", "功能 A 的假数据，其他功能开发时用。"),
+      L("feature_a_records.json holds 20 made-up records.", "feature_a_records.json 里有 20 条编出来的记录。")),
+    "05/data/<feature-b>/": E(
+      L("Copy of feature B's data/, the same structure as feature A's.", "功能 B 的 data/ 的副本，结构和功能 A 的一样。"),
+      L("feature_b_favorites: the items each user saved in feature B.", "feature_b_favorites：用户在功能 B 里收藏的条目。")),
+    "05/tests/smoke/": E(L("Checks that the gathered data still works.", "检查汇总的数据还能用。"), L("Every feature's read functions return its fake data.", "每个功能的读取方法都能读到它的假数据。")),
+    "03/data/collect/": E(
+      L("Optional. Scripts that fetch data on a schedule, from outside websites or APIs, and write it to the server. Main runs them on the server.", "可选。定期从外部网站或 API 抓取数据、写进服务器的脚本，由主仓库在服务器上运行。"),
+      L("Once a week, a script fetches new activities from an outside website and writes them into feature_a_activities.", "每周一次，脚本从外部网站抓取新活动，写进 feature_a_activities 表。")),
+    "03/data/import/": E(
+      L("Optional. Scripts that load a spreadsheet the team prepared into the server. The spreadsheet itself stays out of GitHub.", "可选。把团队整理好的表格导入服务器的脚本。表格本身不放进 GitHub。"),
+      L("The team finishes a product list in Excel; import/products.ts loads it into feature_a_products on the server.", "团队在 Excel 里整理好产品清单，import/products.ts 在服务器上把它导入 feature_a_products 表。")),
+    "03/data/sources.md": E(
+      L("One line per table: where its data comes from and whether it may be used publicly.", "每张表一行：数据从哪来、能不能公开使用。"),
+      L("feature_a_records: users; feature_a_activities: collected weekly from an outside website, free to use.", "feature_a_records：用户产生；feature_a_activities：每周从外部网站采集，可以公开使用。")),
 
     /* 06 */
     "06/external/": E(L("Code that talks to outside services, one file per service.", "和外部服务打交道的代码，每个服务一个文件。"), L("maps.ts asks a map service for distances; email.ts sends confirmation emails; storage.ts keeps uploaded pictures.", "maps.ts 调用地图服务算距离；email.ts 发确认邮件；storage.ts 存上传的图片。")),
@@ -339,8 +342,8 @@
       L("The site's list of web addresses, written by a script: for each address, which frame, which features and who may open it. Never edited by hand.", "网站的网址清单，由脚本自动生成：每个网址用哪个外框、放哪些功能、谁能打开。不用手改。"),
       L("The home page address = the frame + feature A on the left + feature B on the right.", "首页这个网址 = 外框 + 左边功能 A + 右边功能 B。")),
     g05: E(
-      L("Preloaded data, such as product info, and data collected automatically. Every feature may read it, none may change it.", "预装数据（比如产品信息）和自动采集来的数据：所有功能都能读，都不能改。"),
-      L("Product info is loaded here once; feature A and feature B both read it.", "产品信息在这里提前装好，功能 A 和功能 B 都读它。")),
+      L("Every feature's tables, gathered automatically. Features read each other's data here, read-only.", "所有功能的数据表，自动汇总在这里。功能之间通过这里只读地使用彼此的数据。"),
+      L("Feature D needs the records of features A and B, and reads both here.", "功能 D 要用功能 A 和功能 B 的记录，就在这里读。")),
     g06: E(L("Everything that needs a secret key: outside services, the connection to the real database, and the list of keys. Only main has these.", "所有需要密钥的东西：外部服务、连接真实数据库的部分、密钥清单。只有主仓库有。"),
       L("Sending a confirmation email needs the email service's key, which only main holds. During development, sub-repos use a fake email sender.", "发确认邮件要用邮件服务的密钥，这个密钥只在主仓库里。子仓库开发时用的是假的发信器。")),
     g07: E(
