@@ -26,8 +26,8 @@
       { n: "api/", d: L("Endpoints the pages call to read or submit data, one file per endpoint.", "页面向服务器要数据、交数据的入口，每个接口一个文件。") },
     ] },
     { n: "data/", d: L("This feature's own tables, each name starting with the feature name, plus their fake data. Every table is pulled automatically into <app>-feature-data so other features can read it.", "这个功能自己的数据表（表名以功能名开头）和假数据。每张表都会自动汇总到 <app>-feature-data，供其他功能读取。"), c: dataKids(true).concat([
-      { n: "collect/", d: L("Optional. Automatic collection: scripts that fetch data from outside websites or APIs on a schedule and write it straight into this feature's tables on the server, in the columns schema.ts sets.", "可选。自动采集：定期从外部网站或 API 抓取数据，按 schema.ts 的列直接写进服务器上这个功能的表。") },
-      { n: "import/", d: L("Optional. Manual import: scripts that load prepared data straight into this feature's tables on the server, in the columns schema.ts sets. Only the scripts live here, never the data.", "可选。手工导入：把整理好的数据按 schema.ts 的列直接写进服务器上这个功能的表。这里只放脚本，不放数据本身。") },
+      { n: "collect/", d: L("Optional. Automatic collection: scripts that fetch data from outside websites or APIs on a schedule and write it, through access.ts, into this feature's tables on the server, in the columns schema.ts sets.", "可选。自动采集：定期从外部网站或 API 抓取数据，按 schema.ts 的列、通过 access.ts 写进服务器上这个功能的表。") },
+      { n: "import/", d: L("Optional. Manual import: scripts that load prepared data, through access.ts, into this feature's tables on the server, in the columns schema.ts sets. Only the scripts live here, never the data.", "可选。手工导入：把整理好的数据按 schema.ts 的列、通过 access.ts 写进服务器上这个功能的表。这里只放脚本，不放数据本身。") },
       { n: "sources.md", d: L("Where each table's data comes from: users, automatic collection, manual import or an outside API, and whether it may be used publicly.", "每张表的数据从哪来：用户产生、自动采集、手工导入还是外部 API，以及能不能公开使用。") },
     ]) },
     { n: "assets/", d: L("Pictures and icons this feature uses. Shared as _shared/assets/<feature-a>/.", "这个功能用到的图片和图标，以 _shared/assets/<feature-a>/ 的形式共享。") },
