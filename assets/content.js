@@ -187,11 +187,11 @@
     const kids = body.slice();
     const readme = kids.findIndex((k) => k.n === "README.md");
     const at = readme >= 0 ? readme + 1 : 0;
-    const top = [repoExtras.claude(opts.claude, opts.ai), repoExtras.shared()];
+    const top = opts.ai ? [repoExtras.claude(opts.claude, opts.ai), repoExtras.shared()] : [repoExtras.shared()];
     if (opts.lead) top.push(...opts.lead);
     kids.splice(at, kids[at] && kids[at].n === "CLAUDE.md" ? 1 : 0, ...top);
     if (opts.playground) kids.push(repoExtras.playground(opts.playground));
-    kids.push(repoExtras.ci());
+    if (!opts.noCi) kids.push(repoExtras.ci());
     return { n: name, d, c: kids };
   };
 
@@ -214,10 +214,8 @@
       ] },
       { n: "<feature-b>/", d: L("Copy of <feature-b>/data/, same structure.", "<feature-b>/data/ 的副本，结构相同。") },
     ] },
-    { n: "tests/smoke/", d: L("Every feature's read functions return its fake data.", "每个功能的读取方法都能读到它的假数据。") },
   ], {
-    ai: "feature-data",
-    claude: L("Everything here is pulled automatically; do not edit data/ by hand. To change a table, change it in its feature repo.", "这里的内容都是自动拉取的，不手动修改 data/。要改表，去对应的功能仓库改。"),
+    noCi: true,
   });
   const FEATURE_REPO = withExtras("<app>-feature-<name>/", L("One feature repo. Every feature repo has this exact structure.", "一个功能仓库，所有功能仓库结构完全相同。"), featureBody(), {
     ai: "feature-<name>",

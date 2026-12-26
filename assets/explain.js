@@ -42,9 +42,6 @@
     "*:login_AI_README.md": E(
       L("Notes for AI that only apply to this repo. Everything general is in _shared/AI_README.md and _shared/RULES.md.", "只写这个仓库特有的 AI 注意事项；通用的内容在 _shared/AI_README.md 和 _shared/RULES.md 里。"),
       L("Never store plain passwords; read and write data only through data/access.ts; a parent may only see their own children; any change to who may open what needs a smoke test; user tables only gain columns.", "不保存明文密码；读写数据只通过 data/access.ts；家长只能看到自己的孩子；改了权限一定要加冒烟测试；用户表只加列，不删不改名。")),
-    "*:feature-data_AI_README.md": E(
-      L("Notes for AI that only apply to this repo. Everything general is in _shared/AI_README.md and _shared/RULES.md.", "只写这个仓库特有的 AI 注意事项；通用的内容在 _shared/AI_README.md 和 _shared/RULES.md 里。"),
-      L("Everything here is pulled automatically; never edit data/ by hand. To change a table, change it in its feature repo.", "这里的内容都是自动拉取的，不手动修改 data/。要改表，去对应的功能仓库改。")),
     "*:feature-<name>_AI_README.md": E(
       L("Notes for AI that only apply to this repo. Everything general is in _shared/AI_README.md and _shared/RULES.md.", "只写这个仓库特有的 AI 注意事项；通用的内容在 _shared/AI_README.md 和 _shared/RULES.md 里。"),
       L("Table names start with the feature name; the feature goes only in the part of the page the page map gives it; copy code from _shared/ instead of importing it.", "表名以功能名开头；只放进页面地图给的那一块；用 _shared/ 里的代码要复制一份，不要直接引用。")),
@@ -275,7 +272,6 @@
     "05/data/<feature-b>/": E(
       L("Copy of feature B's data/, the same structure as feature A's.", "功能 B 的 data/ 的副本，结构和功能 A 的一样。"),
       L("feature_b_favorites: the items each user saved in feature B.", "feature_b_favorites：用户在功能 B 里收藏的条目。")),
-    "05/tests/smoke/": E(L("Checks that the gathered data still works.", "检查汇总的数据还能用。"), L("Every feature's read functions return its fake data.", "每个功能的读取方法都能读到它的假数据。")),
     "03/data/collect/": E(
       L("Optional. Scripts that fetch data on a schedule, from outside websites or APIs, and write it to the server. Main runs them on the server.", "可选。定期从外部网站或 API 抓取数据、写进服务器的脚本，由主仓库在服务器上运行。"),
       L("Once a week, a script fetches new activities from an outside website and writes them into feature_a_activities.", "每周一次，脚本从外部网站抓取新活动，写进 feature_a_activities 表。")),
