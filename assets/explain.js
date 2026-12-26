@@ -273,10 +273,10 @@
       L("Copy of feature B's data/, the same structure as feature A's.", "功能 B 的 data/ 的副本，结构和功能 A 的一样。"),
       L("feature_b_favorites: the items each user saved in feature B.", "feature_b_favorites：用户在功能 B 里收藏的条目。")),
     "03/data/collect/": E(
-      L("Optional. Scripts that fetch data on a schedule, from outside websites or APIs, and write it to the server. Main runs them on the server.", "可选。定期从外部网站或 API 抓取数据、写进服务器的脚本，由主仓库在服务器上运行。"),
+      L("Optional. Scripts that fetch data on a schedule from outside websites or APIs and write it through access.ts into tables defined in schema.ts. During development they write into fake data; on the server, into the real database.", "可选。定期从外部网站或 API 抓取数据的脚本，通过 access.ts 写进 schema.ts 里定义的表。开发时写进假数据，在服务器上写进真实数据库。"),
       L("Once a week, a script fetches new activities from an outside website and writes them into feature_a_activities.", "每周一次，脚本从外部网站抓取新活动，写进 feature_a_activities 表。")),
     "03/data/import/": E(
-      L("Optional. Scripts that load a spreadsheet the team prepared into the server. The spreadsheet itself stays out of GitHub.", "可选。把团队整理好的表格导入服务器的脚本。表格本身不放进 GitHub。"),
+      L("Optional. Scripts that load a spreadsheet the team prepared, through access.ts, into tables defined in schema.ts. The spreadsheet itself stays out of GitHub.", "可选。把团队整理好的表格通过 access.ts 导入 schema.ts 里定义的表。表格本身不放进 GitHub。"),
       L("The team finishes a product list in Excel; import/products.ts loads it into feature_a_products on the server.", "团队在 Excel 里整理好产品清单，import/products.ts 在服务器上把它导入 feature_a_products 表。")),
     "03/data/sources.md": E(
       L("One line per table: where its data comes from and whether it may be used publicly.", "每张表一行：数据从哪来、能不能公开使用。"),
