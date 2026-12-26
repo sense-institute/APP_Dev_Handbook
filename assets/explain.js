@@ -273,11 +273,11 @@
       L("Copy of feature B's data/, the same structure as feature A's.", "功能 B 的 data/ 的副本，结构和功能 A 的一样。"),
       L("feature_b_favorites: the items each user saved in feature B.", "feature_b_favorites：用户在功能 B 里收藏的条目。")),
     "03/data/collect/": E(
-      L("Optional. Scripts that fetch data on a schedule from outside websites or APIs and write it through access.ts into tables defined in schema.ts. During development they write into fake data; on the server, into the real database.", "可选。定期从外部网站或 API 抓取数据的脚本，通过 access.ts 写进 schema.ts 里定义的表。开发时写进假数据，在服务器上写进真实数据库。"),
-      L("Every day, AI reads event websites and writes family activities into feature_a_activities; every hour, a weather API fills feature_a_weather.", "每天由 AI 读活动网站，把亲子活动写进 feature_a_activities；每小时从天气 API 取一次天气，写进 feature_a_weather。")),
+      L("Optional. Scripts that fetch data on a schedule and write it straight into the server database, in the columns schema.ts sets. Two kinds: data collected by AI, and data from public APIs.", "可选。定期抓取数据、按 schema.ts 的列直接写进服务器数据库的脚本。数据分两种：AI 收集的，和公开 API 提供的。"),
+      L("Every day AI collects family activities into feature_a_activities; every hour a weather API fills feature_a_weather.", "每天由 AI 收集亲子活动，写进 feature_a_activities；每小时从天气 API 取一次天气，写进 feature_a_weather。")),
     "03/data/import/": E(
-      L("Optional. Scripts that load a spreadsheet the team prepared, through access.ts, into tables defined in schema.ts. The spreadsheet itself stays out of GitHub.", "可选。把团队整理好的表格通过 access.ts 导入 schema.ts 里定义的表。表格本身不放进 GitHub。"),
-      L("A partner shop sends a spreadsheet of toys and books; import/products.ts matches its columns to feature_a_products and loads it.", "合作商家发来玩具、绘本的表格，import/products.ts 把表格的列对上 feature_a_products，再导入进去。")),
+      L("Optional. Scripts that load prepared data straight into the server database, in the columns schema.ts sets. Two kinds: data users made in the feature, and our own shop's data.", "可选。把整理好的数据按 schema.ts 的列直接导入服务器数据库的脚本。数据分两种：用户在功能里产生的，和自有商城的。"),
+      L("Toy-sharing records go into feature_a_toy_shares; our shop's product list goes into feature_a_shop_items.", "玩具共享信息导入 feature_a_toy_shares；自有商城的商品清单导入 feature_a_shop_items。")),
     "03/data/sources.md": E(
       L("One line per table: where its data comes from and whether it may be used publicly.", "每张表一行：数据从哪来、能不能公开使用。"),
       L("feature_a_records: users; feature_a_activities: collected weekly from an outside website, free to use.", "feature_a_records：用户产生；feature_a_activities：每周从外部网站采集，可以公开使用。")),
