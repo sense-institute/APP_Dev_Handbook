@@ -291,8 +291,11 @@
       L("Brings every sub-repo's newest content into main.", "把各子仓库的最新内容拉进主仓库。"),
       L("A change is merged in <app>-login; pull.ts copies the new login/ into main.", "<app>-login 合并了改动，pull.ts 把新的 login/ 复制进主仓库。")),
     "07/sync/generate.ts": E(
-      L("Builds app/ from the page map (pages/sitemap.ts): for each address, which small app's page goes where, and who may see it.", "根据页面地图（pages/sitemap.ts）自动生成 app/：每个网址放哪个小 App 的哪个页面、谁能看。"),
+      L("Builds app/ from the page map (pages/sitemap.ts): for each address, which small app's page goes where, and who may see it. It also builds docs/data.md from every repo's schema.ts.", "根据页面地图（pages/sitemap.ts）自动生成 app/：每个网址放哪个小 App 的哪个页面、谁能看。同时根据各仓库的 schema.ts 生成 docs/data.md。"),
       L("siteframe_vis adds a page to sitemap.ts; generate.ts adds it to app/.", "siteframe_vis 在 sitemap.ts 里加了一个页面，generate.ts 就会在 app/ 里生成它。")),
+    "07/sync/gather-data.ts": E(
+      L("Copies a feature's data/ into <app>-feature-data whenever that feature merges a change.", "某个功能一合并改动，就把它的 data/ 复制进 <app>-feature-data。"),
+      L("Feature A adds a column; a few minutes later <app>-feature-data/data/<feature-a>/ has it, and push-shared.ts sends the new fake data to every repo.", "功能 A 加了一列，几分钟后 <app>-feature-data/data/<feature-a>/ 里也有了，再由 push-shared.ts 把新的假数据发到每个仓库。")),
     "07/sync/push-shared.ts": E(
       L("Puts together each sub-repo's _shared/ folder and sends it out.", "整理好每个子仓库的 _shared/ 文件夹，发给它们。"),
       L("RULES.md changes; push-shared.ts puts the new rules into every sub-repo's _shared/RULES.md.", "RULES.md 一改，push-shared.ts 就把新规则放进所有子仓库的 _shared/RULES.md。")),
@@ -312,7 +315,7 @@
     "07/.github/workflows/push-shared.yml": E(L("When shared content changes, send it to every sub-repo's _shared/.", "共享内容一变，就自动推到所有子仓库的 _shared/。"), L("home.html is updated in <app>-siteframe_vis; every repo's _shared/preview/home.html updates by itself.", "<app>-siteframe_vis 更新了 home.html，所有仓库的 _shared/preview/home.html 自动更新。")),
     "07/.github/workflows/check.yml": E(L("Automatic checks: does the code build, do the smoke tests pass?", "自动检查：代码能不能打包成功、冒烟测试能不能通过。"), L("Someone deletes a file by mistake and the build breaks; this turns red.", "有人不小心删了一个文件导致报错，这里就会变红。")),
     "07/.github/workflows/notify.yml": E(L("When a check fails, opens an Issue (a to-do note) in the sub-repo at fault, so the right person hears about it.", "检查失败时，自动在出问题的子仓库开一个 Issue（问题单），通知对应的人。"), L("Feature A's test fails → an Issue “smoke test failed” appears in feature A's repo.", "功能 A 的测试没通过 → 功能 A 的仓库里自动出现一条“测试失败”的 Issue。")),
-    "07/.github/workflows/deploy-staging.yml": E(L("Deploys the staging site automatically.", "自动部署测试站。"), L("A few minutes after main updates, staging runs the newest version and developers can check it there.", "主仓库一更新，几分钟后测试站就是最新版本，开发者可以上去检查。")),
+    "07/.github/workflows/deploy-staging.yml": E(L("Deploys the staging site automatically, runs the new migrations/ on the staging database and refills it with fake data.", "自动部署测试站，在测试数据库上执行新的 migrations/，再重新填充假数据。"), L("A few minutes after main updates, staging runs the newest version and developers can check it there.", "主仓库一更新，几分钟后测试站就是最新版本，开发者可以上去检查。")),
     "07/.github/workflows/deploy-prod.yml": E(
       L("Releases production automatically every Friday.", "每周五自动更新主站。"),
       L("Everything merged this week goes live to real users on Friday.", "本周合并的所有改动，周五自动上线给真实用户。")),

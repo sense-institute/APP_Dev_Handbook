@@ -126,12 +126,13 @@
       { n: "ops", hub: "OPS", g: "ops", label: L("07 Release & automation", "07 上线与自动化"), virtual: true, src: "main", d: L("Sync, deploy and automatic checks.", "同步、部署和自动检查。"), c: [
         { n: "sync/", src: "main", d: L("Sync scripts between main and the sub-repos.", "主仓库与子仓库之间的同步脚本。"), c: [
           { n: "pull.ts", src: "main", d: L("Upstream: pull the newest code of siteframe_vis, login, feature-data and every feature.", "上行：拉取 siteframe_vis、login、feature-data 和各功能仓库的最新代码。") },
-          { n: "generate.ts", src: "main", d: L("Build app/ from the site map and feature manifests; merge docs/data.md.", "根据页面地图和功能清单生成 app/，并汇总 docs/data.md。") },
+          { n: "generate.ts", src: "main", d: L("Build app/ from the site map (siteframe_vis pages/sitemap.ts); build docs/data.md from every repo's schema.ts.", "根据页面地图（siteframe_vis 的 pages/sitemap.ts）生成 app/；根据各仓库的 schema.ts 生成 docs/data.md。") },
+          { n: "gather-data.ts", src: "main", d: L("When a feature merges, copy its data/ (schema.ts, access.ts, mock/) into <app>-feature-data.", "某个功能合并后，把它的 data/（schema.ts、access.ts、mock/）复制进 <app>-feature-data。") },
           { n: "push-shared.ts", src: "main", d: L("Downstream: build each sub-repo's _shared/, including the fake data of login and every feature, and push it.", "下行：生成每个子仓库的 _shared/（包括 login 和所有功能的假数据）并推送过去。") },
         ] },
         { n: "scripts/", src: "main", d: L("Server scripts.", "服务器脚本。"), c: [
           { n: "deploy.sh", src: "main", d: L("Back up the database, update code, run table changes, build, restart, check health. Any failed step rolls back.", "部署：备份数据库 → 更新代码 → 执行数据表变更 → 构建 → 重启 → 检查网站是否正常；任何一步失败自动回滚。") },
-          { n: "migrate.ts", src: "main", d: L("Run core and feature table changes in order.", "依次执行核心表和各功能表的变更。") },
+          { n: "migrate.ts", src: "main", d: L("Run the migrations/ of login and every feature in order.", "依次执行 login 和各功能的 migrations/。") },
           { n: "fill-staging.ts", src: "main", d: L("Fill the staging database with the fake data from _shared/mock/.", "用 _shared/mock/ 的假数据填充测试数据库。") },
           { n: "backup.sh", src: "main", d: L("Back up the production database every night and keep three copies: 1, 3 and 7 days.", "每晚备份正式数据库，保留 1 天、3 天、7 天三份。") },
         ] },
@@ -140,7 +141,7 @@
           { n: "push-shared.yml", src: "main", d: L("Shared content changed → push it to every sub-repo.", "共享内容有变化 → 下行同步到所有子仓库。") },
           { n: "check.yml", src: "main", d: L("Build check plus the smoke tests of siteframe_vis, login and every feature.", "编译检查，加上 siteframe_vis、login 和所有功能的冒烟测试。") },
           { n: "notify.yml", src: "main", d: L("A test fails → open an Issue in the sub-repo at fault.", "测试失败 → 在出问题的子仓库里自动开 Issue。") },
-          { n: "deploy-staging.yml", src: "main", d: L("dev updated → deploy staging and apply new table changes to its copy of the database.", "dev 更新 → 部署测试站，并把新的表结构变更执行在测试站的数据库副本上。") },
+          { n: "deploy-staging.yml", src: "main", d: L("dev updates → deploy staging, run the new migrations/ on the staging database, then refill it with fake data.", "dev 更新 → 部署测试站，在测试数据库上执行新的 migrations/，再重新填充假数据。") },
           { n: "deploy-prod.yml", src: "main", d: L("Every Friday on a schedule → deploy production.", "每周五定时 → 部署主站。") },
         ] },
       ] },
